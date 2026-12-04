@@ -1,5 +1,6 @@
-"""Outils partagés par le nettoyage : chemins et écriture des tables."""
+"""Outils partagés par le nettoyage : chemins, écriture des tables et affichage."""
 
+import sys
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[2]
@@ -8,6 +9,15 @@ PROPRE = RACINE / "data" / "processed"
 
 # Les 10 départements du Grand Est (région 44 au COG)
 REGION_GRAND_EST = "44"
+
+
+def sortie_utf8(*flux):
+    """Écrit les messages en UTF-8. Sous Windows, une console ou une redirection en cp1252 ne sait pas écrire
+    « ≤ » ou « → » : sans ça, le nettoyage plante au milieu, à l'affichage d'une règle (#99).
+    Par défaut : la sortie et les erreurs."""
+    for f in flux or (sys.stdout, sys.stderr):
+        if hasattr(f, "reconfigure") and (f.encoding or "").lower().replace("-", "") != "utf8":
+            f.reconfigure(encoding="utf-8")
 
 
 class SourceManquante(Exception):

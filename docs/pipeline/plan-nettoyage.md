@@ -15,7 +15,7 @@ data/raw/            data/processed/                  data/processed/
 
 - **Étape 1, nettoyer :** chaque source est lue, corrigée (formats, codes, dates) et contrôlée avec ses règles. Une ligne reste une ligne de la source : un feu reste un feu, un bulletin reste un bulletin.
 - **Étape 2, consolider :** on croise les tables propres pour fabriquer les tables de travail demandées dans #37.
-- Le brut ne se touche jamais. On peut tout refaire depuis `data/raw/` avec une seule commande : `python -m src.nettoyage`.
+- Le brut ne se touche jamais. On peut tout refaire depuis `data/raw/` avec une seule commande : `python -m src.nettoyage`. S'il y a plusieurs exports BDIFF sous `data/raw/bdiff/` (par ex. un ancien export du 67), le nettoyage s'arrête au lieu d'en prendre un au hasard : on donne le bon avec `python -m src.nettoyage --bdiff CHEMIN`. Les messages s'écrivent en UTF-8, même dans une console Windows qui ne l'est pas.
 - Relancer deux fois donne le même résultat (pas de ligne en double).
 - Chaque étape passe par la **barrière de qualité** de `src/qualite` (#49) : une règle bloquante en échec arrête tout, une alerte est comptée dans le rapport.
 - À chaque lancement, un rapport : lignes lues, gardées, marquées, par règle et par source.
