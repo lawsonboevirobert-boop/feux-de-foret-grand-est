@@ -235,11 +235,11 @@ RETURN c & " sur " & n
 Accueil : part involontaire =
 CALCULATE ( [Part involontaire (causes connues)], ALL ( Calendrier ), ALL ( Departements ), ALL ( Causes ) )
 
-// Les versions texte, toutes sur le même modèle. Exemple :
+// Les versions texte, toutes sur le même modèle (l'espace fine des milliers devient une espace normale, plus lisible). Exemple :
 
 Nb feux (texte) =
 -- Nb feux, ou le mot qui dit pourquoi il n'y a pas de valeur
 VAR v = [Nb feux]
-RETURN IF ( ISBLANK ( v ), [Raison du vide], FORMAT ( v, "#,0", "fr-FR" ) )
+RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "#,0", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
 // Les autres : Évolution vs N-1 (texte), Surface brûlée (ha) (texte), Part hors juin-septembre (texte), Part cause connue (texte), Nb causes connues (texte), Part involontaire (causes connues) (texte), Jours de renfort (texte), Taux couverts (Météo des forêts) (texte), Précision (texte), Jours de renfort sans feu (texte), Secteurs prioritaires 67, 2024-2025 (texte), Jours de renfort (FWI) (texte), Départs couverts (FWI) (texte), Taux couverts (FWI) (texte), Précision (FWI) (texte)
