@@ -1,6 +1,7 @@
 """Nettoie les données brutes dans data/processed/.
 
     python -m src.nettoyage            # toutes les étapes déjà codées
+    python -m src.nettoyage --bdiff data/raw/bdiff/mon_export.csv   # si plusieurs exports BDIFF
 
 Dans l'ordre : le COG (communes et passage des anciens codes), la BDIFF (feux.csv), la Météo
 des forêts, les interventions des SIS, le calendrier (fériés, vacances), les détections FIRMS 2026,
@@ -13,7 +14,9 @@ Les contrôles passent par la barrière de src/qualite : s'arrête avec le code 
 bloquante échoue (ou si un fichier brut manque, ou si son schéma n'est pas celui attendu).
 """
 
+import argparse
 import sys
+from pathlib import Path
 
 import pandas as pd
 
@@ -21,7 +24,7 @@ from ..qualite.__main__ import trouver_csv
 from ..qualite.bdiff import lire_bdiff, regles_bdiff
 from ..qualite.regles import QualiteBloquante, barriere, executer
 from . import bd_foret, bdiff, calendrier, cog, commune_maille, copernicus, firms, interventions_sis, meteo_des_forets, tables
-from .commun import REGION_GRAND_EST, SourceManquante, ecrire_csv
+from .commun import REGION_GRAND_EST, SourceManquante, ecrire_csv, sortie_utf8
 
 
 def afficher(rapport):
@@ -216,10 +219,24 @@ def construire_tables(feux, population, mdf, cal, firms_jour, firms_jusqu_au, fw
     print(f"  barrière passée, alertes : {', '.join(alertes) or 'aucune'}")
 
 
-def main():
+def lire_arguments(argv=None):
+    parser = argparse.ArgumentParser(description="Nettoie les données brutes dans data/processed/.")
+    parser.add_argument(
+        "--bdiff", type=Path,
+        help="l'export CSV de la BDIFF à prendre, s'il y en a plusieurs sous data/raw/bdiff/ (par défaut : le seul qui s'y trouve)",
+    )
+    args = parser.parse_args(argv)
+    if args.bdiff and not args.bdiff.is_file():
+        parser.error(f"--bdiff : fichier introuvable : {args.bdiff}")
+    return args
+
+
+def main(argv=None):
+    sortie_utf8()
+    args = lire_arguments(argv)
     try:
         passage = nettoyer_cog()
-        feux, population = nettoyer_bdiff(passage)
+        feux, population = nettoyer_bdiff(passage, args.bdiff)
         mdf = nettoyer_meteo_des_forets()
         nettoyer_interventions_sis()
         cal = nettoyer_calendrier()
