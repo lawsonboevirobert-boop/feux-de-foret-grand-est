@@ -72,6 +72,26 @@ Calculés le 25/11/2026 avec `python -m src.q4`, après le commit du protocole. 
 - en 2021 et 2024, saisons fraîches et humides, le FWI ne dépasse jamais le seuil : aucun jour de renfort, et le budget n'est pas dépensé. 2021 a pourtant 70 départs saisis, presque tous des jours où le FWI était bas
 - 2020 et 2022 font plus de la moitié des départs de la période (349 sur 614) : le résultat dépend surtout de ces deux étés
 
+### Quand le budget s'épuise (analyse faite après le calcul)
+
+Le protocole (partie 2) supposait qu'une saison chaude au printemps pouvait épuiser le budget avant l'été. Les données disent autre chose : avec la règle recommandée, les 20 jours partent en plein été, et il n'en reste plus pour le pic d'août et de septembre.
+
+| Saison | Budget épuisé le | Départs des jours au-dessus du seuil, après l'épuisement |
+|---|---|---|
+| 2017 | 29/08 | 0 |
+| 2018 | 14/07 | 3 |
+| 2019 | 18/07 | 19 |
+| 2020 | 09/07 | 85 |
+| 2021 | jamais (0 jour) | 0 |
+| 2022 | 01/08 | 46 |
+| 2023 | 11/07 | 4 |
+| 2024 | jamais (0 jour) | 0 |
+| 2025 | jamais (11 jours) | 0 |
+
+- sur 2017-2025, **157 départs** tombent un jour où le FWI dépasse le seuil, mais après l'épuisement du budget : plus que les 97 couverts. 2020 et 2022 en font 131
+- avec 20 jours, un été chaud laisse donc la région sans renfort dès la mi-juillet. Le budget réel du SDIS (#41) change beaucoup le résultat : c'est la donnée qui compte le plus
+- calcul et dates de Firas sur #103, refaits avec `src/q4/regles.py`
+
 ### Le 67, pour information
 
 63 départs sur 2017-2025 : la règle recommandée en couvre 19, le seuil fixe 39 (avec 396 jours), le seuil fixe avec plafond 15.
