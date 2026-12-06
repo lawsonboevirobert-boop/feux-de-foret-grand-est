@@ -4,10 +4,10 @@
   "position": {
     "x": 225,
     "y": 465,
-    "z": 9,
+    "z": 10,
     "width": 1045,
     "height": 245,
-    "tabOrder": 9
+    "tabOrder": 10
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -69,6 +69,21 @@
         "isDefaultSort": true
       }
     },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -83,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Feux par cause (87 % non renseignée)'"
+                  "Value": "'Feux par cause (87 % sans cause saisie)'"
                 }
               }
             }

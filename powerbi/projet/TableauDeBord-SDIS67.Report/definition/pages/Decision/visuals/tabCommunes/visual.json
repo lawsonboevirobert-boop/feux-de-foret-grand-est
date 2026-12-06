@@ -4,10 +4,10 @@
   "position": {
     "x": 540,
     "y": 480,
-    "z": 9,
+    "z": 10,
     "width": 730,
     "height": 230,
-    "tabOrder": 9
+    "tabOrder": 10
   },
   "visual": {
     "visualType": "tableEx",
@@ -42,6 +42,20 @@
               },
               "queryRef": "Communes.Secteur prioritaire 67",
               "nativeQueryRef": "Secteur prioritaire 67"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Communes"
+                    }
+                  },
+                  "Property": "Liste 2027"
+                }
+              },
+              "queryRef": "Communes.Liste 2027",
+              "nativeQueryRef": "Liste 2027"
             },
             {
               "field": {
@@ -93,7 +107,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Communes les plus touchées (choisir le Bas-Rhin)'"
+                  "Value": "'Communes les plus touchées : choisir le Bas-Rhin (secteurs 2020-2023 mesurés en 2024-2025, et liste 2027)'"
                 }
               }
             }

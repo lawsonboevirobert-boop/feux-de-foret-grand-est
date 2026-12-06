@@ -12,20 +12,28 @@ table Incendies
 	measure 'Nb feux de 1 ha ou plus' = CALCULATE ( [Nb feux], Incendies[Surface (ha)] >= 1 )
 		formatString: 0
 
-	measure 'Nb feux N-1' = CALCULATE ( [Nb feux], SAMEPERIODLASTYEAR ( Calendrier[Date] ) )
-		formatString: 0
-
 	measure 'Évolution vs N-1' =
-			-- règle P1 : on ne compare que les départements renseignés les deux années
+			-- l'année choisie, ou sans choix la dernière année qui a des feux, comparée à l'année d'avant.
+			-- Règle P1 : on ne compare que les départements renseignés les deux années
+			VAR annee = CALCULATE ( MAX ( Incendies[Année] ) )
 			VAR deps =
 			    FILTER (
 			        VALUES ( Departements[Code département] ),
-			        NOT ISBLANK ( [Nb feux] ) && NOT ISBLANK ( [Nb feux N-1] )
+			        NOT ISBLANK ( CALCULATE ( [Nb feux], Calendrier[Année] = annee ) )
+			            && NOT ISBLANK ( CALCULATE ( [Nb feux], Calendrier[Année] = annee - 1 ) )
 			    )
-			VAR n = SUMX ( deps, [Nb feux] )
-			VAR n1 = SUMX ( deps, [Nb feux N-1] )
-			RETURN IF ( NOT HASONEVALUE ( Calendrier[Année] ) || ISBLANK ( n1 ), BLANK (), DIVIDE ( n - n1, n1 ) )
+			VAR n = SUMX ( deps, CALCULATE ( [Nb feux], Calendrier[Année] = annee ) )
+			VAR n1 = SUMX ( deps, CALCULATE ( [Nb feux], Calendrier[Année] = annee - 1 ) )
+			RETURN IF ( ISBLANK ( n1 ), BLANK (), DIVIDE ( n - n1, n1 ) )
 		formatString: +0%;-0%;0%
+
+	measure 'Titre évolution' =
+			VAR annee = CALCULATE ( MAX ( Incendies[Année] ) )
+			RETURN IF (
+			    ISBLANK ( [Évolution vs N-1] ),
+			    "Évolution : année d'avant non renseignée",
+			    "Évolution " & annee & " / " & ( annee - 1 )
+			)
 
 	measure 'Années renseignées' = DISTINCTCOUNT ( Incendies[Année] )
 		formatString: 0
@@ -63,8 +71,10 @@ table Incendies
 		formatString: 0
 
 	measure 'Feux couverts' =
+			-- 0 s'il y a des feux pendant la publication mais aucun couvert ; vide s'il n'y en a aucun
 			VAR s = [Seuil choisi]
-			RETURN CALCULATE ( [Nb feux], Incendies[Niveau Météo des forêts] >= s )
+			RETURN IF ( ISBLANK ( [Feux pendant la publication] ), BLANK (),
+			    CALCULATE ( [Nb feux], Incendies[Niveau Météo des forêts] >= s ) + 0 )
 		formatString: 0
 
 	measure 'Taux couverts (Météo des forêts)' = DIVIDE ( [Feux couverts], [Feux pendant la publication] )
@@ -92,6 +102,38 @@ table Incendies
 		formatString: 0
 
 	measure 'Part dans les secteurs prioritaires' = DIVIDE ( CALCULATE ( [Nb feux], Communes[Secteur prioritaire 67] = TRUE () ), [Nb feux] )
+		formatString: 0.0%
+
+	measure 'Seuil FWI choisi' = SELECTEDVALUE ( SeuilFWI[Seuil FWI], 23.039392380902445 )
+		formatString: 0.00
+
+	measure 'Jours de renfort (FWI)' =
+			-- jours de mars à octobre où le FWI du Grand Est dépasse le seuil : les mêmes pour tous les départements.
+			-- Un vrai 0 (saison fraîche) s'affiche 0
+			VAR s = [Seuil FWI choisi]
+			RETURN COUNTROWS ( FILTER ( Calendrier, Calendrier[Saison des feux] = "Mars à octobre" && Calendrier[FWI Grand Est] > s ) ) + 0
+		formatString: 0
+
+	measure 'Départs couverts (FWI)' =
+			-- vide pour une période sans aucun feu saisi (règle P1), 0 si des feux sont saisis mais aucun n'est couvert
+			VAR s = [Seuil FWI choisi]
+			RETURN IF ( ISBLANK ( [Nb feux] ), BLANK (),
+			    CALCULATE ( [Nb feux], FILTER ( Calendrier, Calendrier[Saison des feux] = "Mars à octobre" && Calendrier[FWI Grand Est] > s ) ) + 0 )
+		formatString: 0
+
+	measure 'Taux couverts (FWI)' =
+			-- sur tous les départs de la période, novembre à février compris (fiche de Lawson, kpi/02)
+			DIVIDE ( [Départs couverts (FWI)], [Nb feux] )
+		formatString: 0.0%
+
+	measure 'Jours de renfort avec feu (FWI)' =
+			VAR s = [Seuil FWI choisi]
+			RETURN IF ( ISBLANK ( [Nb feux] ), BLANK (), COUNTROWS ( FILTER ( Calendrier,
+			    Calendrier[Saison des feux] = "Mars à octobre" && Calendrier[FWI Grand Est] > s
+			        && CALCULATE ( COUNTROWS ( Incendies ) ) > 0 ) ) + 0 )
+		formatString: 0
+
+	measure 'Précision (FWI)' = DIVIDE ( [Jours de renfort avec feu (FWI)], [Jours de renfort (FWI)] )
 		formatString: 0.0%
 
 	column 'Année'
@@ -147,22 +189,41 @@ table Incendies
 	partition Incendies = m
 		mode: import
 		source =
-				// Table de faits (chargée) : une ligne = un feu.
+				// Table de faits (chargée) : fait_feu, une ligne = un feu. 735 feux : le pipeline a déjà retiré
+				// le doublon de Haguenau (règle B3) et mis « inconnue » quand la cause est vide (règle B9).
 				// On ajoute le niveau de la Météo des forêts du jour du feu, dans son département
 				// (vide si le feu est parti hors de la période de publication, ou avant juin 2024).
 				let
-				    // Table.Buffer : chaque fichier est lu une seule fois
-				    Source = Table.Buffer(BDIFF_propre),
-				    MdF = Table.Buffer(MDF_propre),
-				    Fusion = Table.NestedJoin(Source, {"Date", "Code département"}, MdF, {"Date", "Code département"}, "MdF", JoinKind.LeftOuter),
-				    AjoutNiveau = Table.ExpandTableColumn(Fusion, "MdF", {"Niveau"}, {"Niveau Météo des forêts"}),
-				    Types = Table.TransformColumnTypes(AjoutNiveau, {{"Niveau Météo des forêts", Int64.Type}}),
-				    // le même niveau en libellé, pour les graphiques
-				    Libelles = {"1 - faible", "2 - modéré", "3 - élevé", "4 - très élevé"},
-				    AjoutLibelle = Table.AddColumn(Types, "Niveau du jour", each
-				        if [Niveau Météo des forêts] = null then "Pas de bulletin" else Libelles{[Niveau Météo des forêts] - 1},
-				        type text)
+				    // minimisation (regles.md, partie 4) : ni le code commune d'origine, ni la date de chargement
+				    Source = Table.SelectColumns(LireEtoile("fait_feu"),
+				        {"date", "departement", "code_commune_2026", "cause", "surface_parcourue_ha", "surface_foret_ha"}),
+				    Vides = Table.ReplaceValue(Source, "", null, Replacer.ReplaceValue, {"surface_parcourue_ha", "surface_foret_ha"}),
+				    // même libellé que la dimension Causes : « Non renseignée »
+				    Libelle = Table.ReplaceValue(Vides, "inconnue", "Non renseignée", Replacer.ReplaceValue, {"cause"}),
+				    Types = Table.TransformColumnTypes(Libelle, {
+				        {"date", type date}, {"departement", type text}, {"code_commune_2026", type text}, {"cause", type text},
+				        {"surface_parcourue_ha", type number}, {"surface_foret_ha", type number}
+				    }, "en-US"),
+				    Renommer = Table.RenameColumns(Types, {
+				        {"date", "Date"}, {"departement", "Code département"}, {"code_commune_2026", "Code commune"},
+				        {"cause", "Cause"}, {"surface_parcourue_ha", "Surface (ha)"}, {"surface_foret_ha", "Surface forêt (ha)"}
+				    }),
+				    AjoutAnnee = Table.AddColumn(Renommer, "Année", each Date.Year([Date]), Int64.Type),
+				    Publies = Table.SelectRows(JoursDepartement, each [Niveau] <> null),
+				    Fusion = Table.NestedJoin(AjoutAnnee, {"Date", "Code département"}, Publies, {"Date", "Code département"}, "Jour", JoinKind.LeftOuter),
+				    AjoutNiveau = Table.ExpandTableColumn(Fusion, "Jour", {"Niveau"}, {"Niveau Météo des forêts"}),
+				    // le même niveau en libellé, pour les graphiques : « 2 - modéré », avec les libellés de dim_niveau
+				    Niveaux = LireEtoile("dim_niveau"),
+				    Libelles = Record.FromList(Niveaux[libelle], Niveaux[niveau]),
+				    AjoutLibelle = Table.AddColumn(AjoutNiveau, "Niveau du jour", each
+				        if [Niveau Météo des forêts] = null then "Pas de bulletin"
+				        else Text.From([Niveau Météo des forêts]) & " - " & Record.Field(Libelles, Text.From([Niveau Météo des forêts])),
+				        type text),
+				    Final = Table.SelectColumns(AjoutLibelle, {
+				        "Année", "Date", "Code département", "Code commune", "Surface (ha)", "Surface forêt (ha)", "Cause",
+				        "Niveau Météo des forêts", "Niveau du jour"
+				    })
 				in
-				    AjoutLibelle
+				    Final
 
 	annotation PBI_ResultType = Table

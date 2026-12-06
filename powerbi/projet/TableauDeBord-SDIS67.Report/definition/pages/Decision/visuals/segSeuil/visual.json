@@ -4,10 +4,10 @@
   "position": {
     "x": 10,
     "y": 70,
-    "z": 1,
+    "z": 2,
     "width": 200,
     "height": 180,
-    "tabOrder": 1
+    "tabOrder": 2
   },
   "visual": {
     "visualType": "slicer",
@@ -34,6 +34,19 @@
       }
     },
     "objects": {
+      "header": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "selection": [
         {
           "properties": {

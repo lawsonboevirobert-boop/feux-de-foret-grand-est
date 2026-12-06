@@ -4,10 +4,10 @@
   "position": {
     "x": 485,
     "y": 70,
-    "z": 5,
+    "z": 6,
     "width": 230,
     "height": 110,
-    "tabOrder": 5
+    "tabOrder": 6
   },
   "visual": {
     "visualType": "card",
@@ -32,6 +32,48 @@
           ]
         }
       }
+    },
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Incendies"
+                    }
+                  },
+                  "Property": "Titre évolution"
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

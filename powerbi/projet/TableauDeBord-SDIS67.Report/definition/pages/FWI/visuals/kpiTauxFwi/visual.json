@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "kpiTauxFwi",
+  "position": {
+    "x": 755,
+    "y": 70,
+    "z": 7,
+    "width": 255,
+    "height": 110,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Incendies"
+                    }
+                  },
+                  "Property": "Taux couverts (FWI)"
+                }
+              },
+              "queryRef": "Incendies.Taux couverts (FWI)",
+              "nativeQueryRef": "Taux couverts (FWI)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

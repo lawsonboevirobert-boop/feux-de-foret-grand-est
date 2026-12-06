@@ -4,10 +4,10 @@
   "position": {
     "x": 225,
     "y": 195,
-    "z": 8,
+    "z": 9,
     "width": 640,
     "height": 515,
-    "tabOrder": 8
+    "tabOrder": 9
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -69,6 +69,21 @@
         "isDefaultSort": true
       }
     },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -83,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Feux par année (les années absentes ne sont pas renseignées)'"
+                  "Value": "'Feux saisis par année (une barre absente : aucun département renseigné cette année-là)'"
                 }
               }
             }
