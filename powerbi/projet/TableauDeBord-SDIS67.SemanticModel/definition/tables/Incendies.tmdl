@@ -97,8 +97,10 @@ table Incendies
 		formatString: 0.0%
 
 	measure 'Jours au-dessus du seuil 2024-2026' =
+			-- 2026 comprise, de juin à septembre (en 2026 les bulletins ont commencé le 28 mai)
 			VAR s = [Seuil choisi]
-			RETURN CALCULATE ( COUNTROWS ( MeteoForets ), MeteoForets[Niveau] >= s )
+			RETURN CALCULATE ( COUNTROWS ( MeteoForets ), MeteoForets[Niveau] >= s,
+			    Calendrier[Période Météo des forêts] = "Juin à septembre" ) + 0
 		formatString: 0
 
 	measure 'Part dans les secteurs prioritaires' = DIVIDE ( CALCULATE ( [Nb feux], Communes[Secteur prioritaire 67] = TRUE () ), [Nb feux] )
@@ -144,6 +146,15 @@ table Incendies
 
 	measure 'Feux saisis dans le Bas-Rhin' = CALCULATE ( [Nb feux], Departements[Code département] = "67" )
 		formatString: 0
+
+	measure 'Message 2026' =
+			-- s'affiche seulement quand 2026 est choisie dans le segment des années
+			IF (
+			    ISFILTERED ( Calendrier[Année] ) && 2026 IN VALUES ( Calendrier[Année] ),
+			    "2026 n'a pas encore de feux : la BDIFF ne diffuse pas les années en cours de saisie, 2026 sortira en 2027. "
+			        & "La Météo des forêts (juin à septembre) et le FWI (jusqu'en août) couvrent 2026.",
+			    ""
+			)
 
 	column 'Année'
 		dataType: int64

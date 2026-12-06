@@ -4,10 +4,10 @@
   "position": {
     "x": 232,
     "y": 200,
-    "z": 8,
+    "z": 9,
     "width": 1032,
     "height": 252,
-    "tabOrder": 8
+    "tabOrder": 9
   },
   "visual": {
     "visualType": "tableEx",
@@ -57,7 +57,7 @@
               },
               "queryRef": "Incendies.Feux pendant la publication",
               "nativeQueryRef": "Feux pendant la publication",
-              "displayName": "Feux pendant le bulletin"
+              "displayName": "Feux au bulletin"
             },
             {
               "field": {
@@ -103,6 +103,21 @@
               "queryRef": "Incendies.Précision",
               "nativeQueryRef": "Précision",
               "displayName": "Précision"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Incendies"
+                    }
+                  },
+                  "Property": "Jours au-dessus du seuil 2024-2026"
+                }
+              },
+              "queryRef": "Incendies.Jours au-dessus du seuil 2024-2026",
+              "nativeQueryRef": "Jours au-dessus du seuil 2024-2026",
+              "displayName": "Jours, avec 2026"
             }
           ]
         }
@@ -115,7 +130,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "267D"
+                  "Value": "206D"
                 }
               }
             }
@@ -129,7 +144,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "133D"
+                  "Value": "114D"
                 }
               }
             }
@@ -143,7 +158,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "186D"
+                  "Value": "160D"
                 }
               }
             }
@@ -157,7 +172,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "133D"
+                  "Value": "114D"
                 }
               }
             }
@@ -171,7 +186,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "133D"
+                  "Value": "114D"
                 }
               }
             }
@@ -185,13 +200,27 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "133D"
+                  "Value": "114D"
                 }
               }
             }
           },
           "selector": {
             "metadata": "Incendies.Précision"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "160D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Incendies.Jours au-dessus du seuil 2024-2026"
           }
         }
       ],
@@ -447,7 +476,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Par département, juin à septembre 2024-2025 (jours x département)'"
+                  "Value": "'Par département, juin à septembre : feux 2024-2025, et jours au niveau choisi 2024-2026'"
                 }
               }
             },
