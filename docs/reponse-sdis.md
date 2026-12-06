@@ -77,9 +77,9 @@ Pour 2027, avec la même règle, classées sur les départs de mars à octobre 2
 
 ## 4. Contre quoi faire de la prévention
 
-Quand la cause d'un feu est connue, elle est involontaire (travaux, particuliers) dans 60 % des cas (58 sur 97, Grand Est 2006-2025). La malveillance en fait 20 %, les causes accidentelles (lignes électriques, véhicules) 19 %. La part involontaire reste entre 57 % et 62 % quand on retire les Ardennes, qu'on ne garde que les feux de 1 ha ou plus, ou qu'on se limite à 2019-2025.
+Quand la cause d'un feu est connue, elle est involontaire (travaux, particuliers) dans 60 % des cas (58 sur 97, Grand Est 2006-2025). La malveillance en fait 20 %, les causes accidentelles (lignes électriques, véhicules) 19 %. La part involontaire reste entre 57 % et 63 % quand on retire les Ardennes, qu'on ne garde que les feux de 1 ha ou plus, ou qu'on se limite à 2019-2025. Ces parts portent sur les 97 feux de cause connue et ne valent pas pour les 87 % restants : les gros feux ont plus souvent une cause saisie (17,6 % des feux de 1 ha ou plus, contre 11,5 % des plus petits).
 
-- premier levier : la prévention auprès des particuliers et des entreprises de travaux
+- premier levier : la prévention auprès des entreprises de travaux (33 causes connues sur 97, 34 %), puis des particuliers (25, 26 %)
 - limite forte : la cause n'est saisie que pour 13 % des feux du Grand Est, et pour 13 feux du Bas-Rhin seulement. Faire renseigner la cause dans la BDIFF après chaque intervention est la condition pour suivre ce levier
 - nous ne publions jamais la cause par commune : avec la date, elle permettrait de reconnaître un feu de malveillance dans une petite commune
 
