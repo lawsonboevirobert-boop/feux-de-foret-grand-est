@@ -1,9 +1,10 @@
 {
   "name": "HETIC",
-  "dataColors": ["#1F4A3B", "#8FD1B0", "#E4572E", "#C9DDD3", "#3A3F3C"],
+  "dataColors": ["#1F4A3B", "#8FD1B0", "#4F8A6E", "#C9DDD3", "#2E6B53"],
   "background": "#FFFFFF",
   "foreground": "#3A3F3C",
   "tableAccent": "#1F4A3B",
   "good": "#1F4A3B",
-  "bad": "#E4572E"
+  "neutral": "#8FD1B0",
+  "bad": "#3A3F3C"
 }
