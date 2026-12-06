@@ -67,7 +67,7 @@ Détail dans `docs/analyse/analyse-globale.md`.
 | | Question | Hypothèse | Chiffrée ? |
 |---|---|---|---|
 | Q1 / H1 | Où et quand partent les feux dans le 67 ? | ils se concentrent sur une minorité de communes ou massifs | oui (fiche de Firas) : 27 % des départs dans 10 communes en 2024-2025, à mesurer sur 2026-2027 |
-| Q2 / H2 | Quelle part des feux a une cause humaine ? | une partie a une cause humaine | oui (fiche de Denis) : la cause involontaire fait 57 % à 62 % des causes connues |
+| Q2 / H2 | Quelle part des feux a une cause humaine ? | une partie a une cause humaine | oui (fiche de Denis) : la cause involontaire fait 57 % à 63 % des causes connues |
 | Q3 / H3 | Le type de jour, l'historique du secteur et la part de résineux aident-ils à prévoir les départs, en plus de l'indice ? | une règle qui les combine avec l'indice couvre au moins 20 % de départs en plus, à jours de renfort égaux | oui : non validée (#99) |
 | Q4 / H4 | Pour chaque seuil : jours de renfort, départs couverts, fausses alertes, feux manqués, coût ? | le budget ne couvre qu'une partie des jours à risque | limite tant que le SDIS n'a pas donné son budget (#41) ; la règle qui le tient : #103 |
 | Q5 / H5 | L'indice se comporte-t-il dans le 67 comme ailleurs ? | le bon seuil n'est pas le même d'un département à l'autre | oui (fiche de Franck) : réfutée, − 10 % |
