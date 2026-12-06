@@ -206,82 +206,87 @@ table Incendies
 	measure 'Nb feux (texte)' =
 			-- Nb feux, ou le mot qui dit pourquoi il n'y a pas de valeur
 			VAR v = [Nb feux]
-			RETURN IF ( ISBLANK ( v ), [Raison du vide], FORMAT ( v, "#,0", "fr-FR" ) )
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "#,0", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
 	measure 'Évolution vs N-1 (texte)' =
 			-- Évolution vs N-1, ou le mot qui dit pourquoi il n'y a pas de valeur
 			VAR v = [Évolution vs N-1]
-			RETURN IF ( ISBLANK ( v ), "non comparable", FORMAT ( v, "+0 %;-0 %;0 %", "fr-FR" ) )
+			RETURN IF ( ISBLANK ( v ), "non comparable", SUBSTITUTE ( FORMAT ( v, "+0 %;-0 %;0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
 	measure 'Surface brûlée (ha) (texte)' =
 			-- Surface brûlée (ha), ou le mot qui dit pourquoi il n'y a pas de valeur
 			VAR v = [Surface brûlée (ha)]
-			RETURN IF ( ISBLANK ( v ), [Raison du vide], FORMAT ( v, "#,0.0", "fr-FR" ) )
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "#,0.0", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
 	measure 'Part hors juin-septembre (texte)' =
 			-- Part hors juin-septembre, ou le mot qui dit pourquoi il n'y a pas de valeur
 			VAR v = [Part hors juin-septembre]
-			RETURN IF ( ISBLANK ( v ), [Raison du vide], FORMAT ( v, "0.0 %", "fr-FR" ) )
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
 	measure 'Part cause connue (texte)' =
 			-- Part cause connue, ou le mot qui dit pourquoi il n'y a pas de valeur
 			VAR v = [Part cause connue]
-			RETURN IF ( ISBLANK ( v ), [Raison du vide], FORMAT ( v, "0.0 %", "fr-FR" ) )
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
 	measure 'Nb causes connues (texte)' =
 			-- Nb causes connues, ou le mot qui dit pourquoi il n'y a pas de valeur
 			VAR v = [Nb causes connues]
-			RETURN IF ( ISBLANK ( v ), [Raison du vide], FORMAT ( v, "#,0", "fr-FR" ) )
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "#,0", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
 	measure 'Part involontaire (causes connues) (texte)' =
 			-- Part involontaire (causes connues), ou le mot qui dit pourquoi il n'y a pas de valeur
 			VAR v = [Part involontaire (causes connues)]
-			RETURN IF ( ISBLANK ( v ), IF ( NOT ISBLANK ( [Nb feux] ), "trop peu de causes", [Raison du vide] ), FORMAT ( v, "0.0 %", "fr-FR" ) )
+			RETURN IF ( ISBLANK ( v ), IF ( NOT ISBLANK ( [Nb feux] ), "trop peu de causes", [Raison du vide] ), SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
 	measure 'Jours de renfort (texte)' =
 			-- Jours de renfort, ou le mot qui dit pourquoi il n'y a pas de valeur
 			VAR v = [Jours de renfort]
-			RETURN IF ( ISBLANK ( v ), [Raison du vide], FORMAT ( v, "#,0", "fr-FR" ) )
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "#,0", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
 	measure 'Taux couverts (Météo des forêts) (texte)' =
 			-- Taux couverts (Météo des forêts), ou le mot qui dit pourquoi il n'y a pas de valeur
 			VAR v = [Taux couverts (Météo des forêts)]
-			RETURN IF ( ISBLANK ( v ), IF ( [Feux pendant la publication] = 0, "aucun feu", [Raison du vide] ), FORMAT ( v, "0.0 %", "fr-FR" ) )
+			RETURN IF ( ISBLANK ( v ), IF ( [Feux pendant la publication] = 0, "aucun feu", [Raison du vide] ), SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
 	measure 'Précision (texte)' =
 			-- Précision, ou le mot qui dit pourquoi il n'y a pas de valeur
 			VAR v = [Précision]
-			RETURN IF ( ISBLANK ( v ), IF ( [Jours de renfort] = 0, "aucun jour", [Raison du vide] ), FORMAT ( v, "0.0 %", "fr-FR" ) )
+			RETURN IF ( ISBLANK ( v ), IF ( [Jours de renfort] = 0, "aucun jour", [Raison du vide] ), SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
 	measure 'Jours de renfort sans feu (texte)' =
 			-- Jours de renfort sans feu, ou le mot qui dit pourquoi il n'y a pas de valeur
 			VAR v = [Jours de renfort sans feu]
-			RETURN IF ( ISBLANK ( v ), [Raison du vide], FORMAT ( v, "#,0", "fr-FR" ) )
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "#,0", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
 	measure 'Secteurs prioritaires 67, 2024-2025 (texte)' =
 			-- Secteurs prioritaires 67, 2024-2025, ou le mot qui dit pourquoi il n'y a pas de valeur
 			VAR v = [Secteurs prioritaires 67, 2024-2025]
-			RETURN IF ( ISBLANK ( v ), [Raison du vide], FORMAT ( v, "0.0 %", "fr-FR" ) )
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
+
+	measure 'Surface des 10 secteurs prioritaires (texte)' =
+			-- Surface des 10 secteurs prioritaires, ou le mot qui dit pourquoi il n'y a pas de valeur
+			VAR v = [Surface des 10 secteurs prioritaires]
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
 	measure 'Jours de renfort (FWI) (texte)' =
 			-- Jours de renfort (FWI), ou le mot qui dit pourquoi il n'y a pas de valeur
 			VAR v = [Jours de renfort (FWI)]
-			RETURN IF ( ISBLANK ( v ), [Raison du vide], FORMAT ( v, "#,0", "fr-FR" ) )
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "#,0", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
 	measure 'Départs couverts (FWI) (texte)' =
 			-- Départs couverts (FWI), ou le mot qui dit pourquoi il n'y a pas de valeur
 			VAR v = [Départs couverts (FWI)]
-			RETURN IF ( ISBLANK ( v ), [Raison du vide], FORMAT ( v, "#,0", "fr-FR" ) )
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "#,0", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
 	measure 'Taux couverts (FWI) (texte)' =
 			-- Taux couverts (FWI), ou le mot qui dit pourquoi il n'y a pas de valeur
 			VAR v = [Taux couverts (FWI)]
-			RETURN IF ( ISBLANK ( v ), [Raison du vide], FORMAT ( v, "0.0 %", "fr-FR" ) )
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
 	measure 'Précision (FWI) (texte)' =
 			-- Précision (FWI), ou le mot qui dit pourquoi il n'y a pas de valeur
 			VAR v = [Précision (FWI)]
-			RETURN IF ( ISBLANK ( v ), IF ( [Jours de renfort (FWI)] = 0, "aucun jour", [Raison du vide] ), FORMAT ( v, "0.0 %", "fr-FR" ) )
+			RETURN IF ( ISBLANK ( v ), IF ( [Jours de renfort (FWI)] = 0, "aucun jour", [Raison du vide] ), SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
 	column 'Année'
 		dataType: int64

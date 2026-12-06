@@ -382,7 +382,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Feux partis un jour de bulletin, selon le niveau du jour (juin à septembre, depuis 2024)'"
+                  "Value": "'Feux partis un jour de bulletin, par niveau du jour'"
                 }
               }
             },

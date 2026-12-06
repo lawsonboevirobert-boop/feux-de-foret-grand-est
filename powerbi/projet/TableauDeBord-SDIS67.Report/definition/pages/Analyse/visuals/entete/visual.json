@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Météo des forêts : juin à septembre, depuis juin 2024. La cause n'est saisie que pour 13 % des feux : la part involontaire se lit sur les causes connues, et reste vide sous 20 causes connues.",
+                    "value": "Météo des forêts : juin à septembre, depuis juin 2024. La cause n'est saisie que pour 13 % des feux : la part involontaire se lit sur les causes connues, et affiche « trop peu de causes » sous 20 causes connues.",
                     "textStyle": {
                       "fontWeight": "normal",
                       "fontSize": "9pt",

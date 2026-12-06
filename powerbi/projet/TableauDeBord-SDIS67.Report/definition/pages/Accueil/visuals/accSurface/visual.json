@@ -23,11 +23,11 @@
                       "Entity": "Incendies"
                     }
                   },
-                  "Property": "Surface des 10 secteurs prioritaires"
+                  "Property": "Surface des 10 secteurs prioritaires (texte)"
                 }
               },
-              "queryRef": "Incendies.Surface des 10 secteurs prioritaires",
-              "nativeQueryRef": "Surface des 10 secteurs prioritaires",
+              "queryRef": "Incendies.Surface des 10 secteurs prioritaires (texte)",
+              "nativeQueryRef": "Surface des 10 secteurs prioritaires (texte)",
               "displayName": "de la surface du département"
             }
           ]
