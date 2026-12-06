@@ -90,6 +90,7 @@ Grand Est, test 2023-2025, 123 départs :
 - **le critère :** au moins 28 départs avec 19 jours au plus. La règle combinée couvre plus de départs parce qu'elle déclenche 5,5 fois plus de jours. **H3 n'est pas validée**
 - **à jours égaux** (diagnostic, il suppose de connaître la saison) : 24 départs contre 23, soit + 4 %, loin des + 20 %. Même sans le problème du nombre de jours, la règle ne choisit pas mieux les jours que le FWI seul
 - **la surface :** ses 19 meilleurs jours tombent sur de plus gros feux (154 ha contre 59). C'est un diagnostic fait après coup, et quelques feux font l'essentiel de la surface : à ne pas sur-lire
+- **les années de calage des deux seuils :** le seuil du FWI seul est calé sur 2017-2022, celui de la règle combinée sur 2018-2022 (les saisons qui ont le calendrier scolaire). Calé lui aussi sur 2018-2022, le FWI seul a un seuil de 24,1 et couvre 18 départs avec 17 jours : le verdict ne change pas (vérification demandée par Firas sur #99)
 
 ### Pourquoi la règle déclenche autant de jours (analyse faite après le test)
 
