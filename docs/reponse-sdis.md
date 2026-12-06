@@ -2,7 +2,7 @@
 
 Pour la direction du SDIS du Bas-Rhin. Équipe du projet HETIC EU01 (Grand Est) : Lawson Robert, Denis Wilson-Bahun, Franck Kevin Tambou, Firas.
 
-Version de travail du 25/11/2026, à finaliser pour le 11/12/2026.
+Version de travail du 06/12/2026, à finaliser pour le 11/12/2026.
 
 Vous nous avez posé deux questions : où concentrer vos moyens contre les départs de feu, et à partir de quel niveau de la Météo des forêts lancer le dispositif renforcé, sachant que le budget ne permet pas de renforcer partout tout l'été. Nos réponses s'appuient sur les données publiques de 2006 à 2026 : la base des incendies de forêt (BDIFF), la Météo des forêts, l'indice FWI de Copernicus, la BD Forêt de l'IGN et les statistiques d'interventions des SIS. Les montants en euros attendent vos chiffres (partie 5).
 
