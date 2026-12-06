@@ -4,10 +4,10 @@
   "position": {
     "x": 1018,
     "y": 88,
-    "z": 8,
+    "z": 9,
     "width": 246,
     "height": 96,
-    "tabOrder": 8
+    "tabOrder": 9
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Incendies"
                     }
                   },
-                  "Property": "Part involontaire (causes connues)"
+                  "Property": "Part involontaire (causes connues) (texte)"
                 }
               },
-              "queryRef": "Incendies.Part involontaire (causes connues)",
-              "nativeQueryRef": "Part involontaire (causes connues)",
+              "queryRef": "Incendies.Part involontaire (causes connues) (texte)",
+              "nativeQueryRef": "Part involontaire (causes connues) (texte)",
               "displayName": "Involontaire, sur les causes connues"
             }
           ]
@@ -35,6 +35,19 @@
       }
     },
     "objects": {
+      "wordWrap": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
       "labels": [
         {
           "properties": {

@@ -4,10 +4,10 @@
   "position": {
     "x": 232,
     "y": 468,
-    "z": 10,
+    "z": 11,
     "width": 300,
     "height": 236,
-    "tabOrder": 10
+    "tabOrder": 11
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Incendies"
                     }
                   },
-                  "Property": "Secteurs prioritaires 67, 2024-2025"
+                  "Property": "Secteurs prioritaires 67, 2024-2025 (texte)"
                 }
               },
-              "queryRef": "Incendies.Secteurs prioritaires 67, 2024-2025",
-              "nativeQueryRef": "Secteurs prioritaires 67, 2024-2025",
+              "queryRef": "Incendies.Secteurs prioritaires 67, 2024-2025 (texte)",
+              "nativeQueryRef": "Secteurs prioritaires 67, 2024-2025 (texte)",
               "displayName": "Bas-Rhin, 2024-2025"
             }
           ]
@@ -35,6 +35,19 @@
       }
     },
     "objects": {
+      "wordWrap": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
       "labels": [
         {
           "properties": {

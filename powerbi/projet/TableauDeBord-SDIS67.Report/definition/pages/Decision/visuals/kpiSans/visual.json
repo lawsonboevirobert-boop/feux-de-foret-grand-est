@@ -4,10 +4,10 @@
   "position": {
     "x": 1018,
     "y": 88,
-    "z": 8,
+    "z": 9,
     "width": 246,
     "height": 96,
-    "tabOrder": 8
+    "tabOrder": 9
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Incendies"
                     }
                   },
-                  "Property": "Jours de renfort sans feu"
+                  "Property": "Jours de renfort sans feu (texte)"
                 }
               },
-              "queryRef": "Incendies.Jours de renfort sans feu",
-              "nativeQueryRef": "Jours de renfort sans feu",
+              "queryRef": "Incendies.Jours de renfort sans feu (texte)",
+              "nativeQueryRef": "Jours de renfort sans feu (texte)",
               "displayName": "Jours de renfort sans feu"
             }
           ]
@@ -35,6 +35,19 @@
       }
     },
     "objects": {
+      "wordWrap": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
       "labels": [
         {
           "properties": {

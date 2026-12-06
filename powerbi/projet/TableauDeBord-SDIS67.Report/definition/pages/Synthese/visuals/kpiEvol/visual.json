@@ -4,10 +4,10 @@
   "position": {
     "x": 494,
     "y": 88,
-    "z": 7,
+    "z": 8,
     "width": 246,
     "height": 96,
-    "tabOrder": 7
+    "tabOrder": 8
   },
   "visual": {
     "visualType": "card",
@@ -23,17 +23,30 @@
                       "Entity": "Incendies"
                     }
                   },
-                  "Property": "Évolution vs N-1"
+                  "Property": "Évolution vs N-1 (texte)"
                 }
               },
-              "queryRef": "Incendies.Évolution vs N-1",
-              "nativeQueryRef": "Évolution vs N-1"
+              "queryRef": "Incendies.Évolution vs N-1 (texte)",
+              "nativeQueryRef": "Évolution vs N-1 (texte)"
             }
           ]
         }
       }
     },
     "objects": {
+      "wordWrap": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
       "labels": [
         {
           "properties": {

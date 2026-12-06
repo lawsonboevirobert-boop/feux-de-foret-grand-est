@@ -4,10 +4,10 @@
   "position": {
     "x": 494,
     "y": 88,
-    "z": 6,
+    "z": 7,
     "width": 246,
     "height": 96,
-    "tabOrder": 6
+    "tabOrder": 7
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Incendies"
                     }
                   },
-                  "Property": "Part cause connue"
+                  "Property": "Part cause connue (texte)"
                 }
               },
-              "queryRef": "Incendies.Part cause connue",
-              "nativeQueryRef": "Part cause connue",
+              "queryRef": "Incendies.Part cause connue (texte)",
+              "nativeQueryRef": "Part cause connue (texte)",
               "displayName": "Feux avec une cause saisie"
             }
           ]
@@ -35,6 +35,19 @@
       }
     },
     "objects": {
+      "wordWrap": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
       "labels": [
         {
           "properties": {

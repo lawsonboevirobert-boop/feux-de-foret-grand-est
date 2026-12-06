@@ -4,10 +4,10 @@
   "position": {
     "x": 494,
     "y": 88,
-    "z": 7,
+    "z": 8,
     "width": 246,
     "height": 96,
-    "tabOrder": 7
+    "tabOrder": 8
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Incendies"
                     }
                   },
-                  "Property": "Départs couverts (FWI)"
+                  "Property": "Départs couverts (FWI) (texte)"
                 }
               },
-              "queryRef": "Incendies.Départs couverts (FWI)",
-              "nativeQueryRef": "Départs couverts (FWI)",
+              "queryRef": "Incendies.Départs couverts (FWI) (texte)",
+              "nativeQueryRef": "Départs couverts (FWI) (texte)",
               "displayName": "Départs couverts"
             }
           ]
@@ -35,6 +35,19 @@
       }
     },
     "objects": {
+      "wordWrap": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
       "labels": [
         {
           "properties": {

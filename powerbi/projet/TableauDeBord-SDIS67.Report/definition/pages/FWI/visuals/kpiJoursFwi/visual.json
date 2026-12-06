@@ -4,10 +4,10 @@
   "position": {
     "x": 232,
     "y": 88,
-    "z": 6,
+    "z": 7,
     "width": 246,
     "height": 96,
-    "tabOrder": 6
+    "tabOrder": 7
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Incendies"
                     }
                   },
-                  "Property": "Jours de renfort (FWI)"
+                  "Property": "Jours de renfort (FWI) (texte)"
                 }
               },
-              "queryRef": "Incendies.Jours de renfort (FWI)",
-              "nativeQueryRef": "Jours de renfort (FWI)",
+              "queryRef": "Incendies.Jours de renfort (FWI) (texte)",
+              "nativeQueryRef": "Jours de renfort (FWI) (texte)",
               "displayName": "Jours de renfort"
             }
           ]
@@ -35,6 +35,19 @@
       }
     },
     "objects": {
+      "wordWrap": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
       "labels": [
         {
           "properties": {

@@ -3,9 +3,9 @@
   "position": {
     "x": 0,
     "y": 0,
-    "z": 0,
+    "z": 1,
     "width": 320,
     "height": 90,
-    "tabOrder": 0
+    "tabOrder": 1
   }
 }

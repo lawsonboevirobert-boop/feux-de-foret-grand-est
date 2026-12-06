@@ -4,10 +4,10 @@
   "position": {
     "x": 756,
     "y": 88,
-    "z": 7,
+    "z": 8,
     "width": 246,
     "height": 96,
-    "tabOrder": 7
+    "tabOrder": 8
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Incendies"
                     }
                   },
-                  "Property": "Nb causes connues"
+                  "Property": "Nb causes connues (texte)"
                 }
               },
-              "queryRef": "Incendies.Nb causes connues",
-              "nativeQueryRef": "Nb causes connues",
+              "queryRef": "Incendies.Nb causes connues (texte)",
+              "nativeQueryRef": "Nb causes connues (texte)",
               "displayName": "Causes connues"
             }
           ]
@@ -35,6 +35,19 @@
       }
     },
     "objects": {
+      "wordWrap": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
       "labels": [
         {
           "properties": {

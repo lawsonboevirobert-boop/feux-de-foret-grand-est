@@ -4,10 +4,10 @@
   "position": {
     "x": 756,
     "y": 88,
-    "z": 7,
+    "z": 8,
     "width": 246,
     "height": 96,
-    "tabOrder": 7
+    "tabOrder": 8
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Incendies"
                     }
                   },
-                  "Property": "Précision"
+                  "Property": "Précision (texte)"
                 }
               },
-              "queryRef": "Incendies.Précision",
-              "nativeQueryRef": "Précision",
+              "queryRef": "Incendies.Précision (texte)",
+              "nativeQueryRef": "Précision (texte)",
               "displayName": "Jours de renfort avec un feu"
             }
           ]
@@ -35,6 +35,19 @@
       }
     },
     "objects": {
+      "wordWrap": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
       "labels": [
         {
           "properties": {

@@ -4,10 +4,10 @@
   "position": {
     "x": 1018,
     "y": 88,
-    "z": 9,
+    "z": 10,
     "width": 246,
     "height": 96,
-    "tabOrder": 9
+    "tabOrder": 10
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Incendies"
                     }
                   },
-                  "Property": "Part hors juin-septembre"
+                  "Property": "Part hors juin-septembre (texte)"
                 }
               },
-              "queryRef": "Incendies.Part hors juin-septembre",
-              "nativeQueryRef": "Part hors juin-septembre",
+              "queryRef": "Incendies.Part hors juin-septembre (texte)",
+              "nativeQueryRef": "Part hors juin-septembre (texte)",
               "displayName": "Feux hors juin-septembre"
             }
           ]
@@ -35,6 +35,19 @@
       }
     },
     "objects": {
+      "wordWrap": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
       "labels": [
         {
           "properties": {

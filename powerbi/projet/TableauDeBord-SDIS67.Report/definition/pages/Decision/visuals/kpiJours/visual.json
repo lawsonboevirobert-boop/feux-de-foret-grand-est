@@ -4,10 +4,10 @@
   "position": {
     "x": 232,
     "y": 88,
-    "z": 5,
+    "z": 6,
     "width": 246,
     "height": 96,
-    "tabOrder": 5
+    "tabOrder": 6
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Incendies"
                     }
                   },
-                  "Property": "Jours de renfort"
+                  "Property": "Jours de renfort (texte)"
                 }
               },
-              "queryRef": "Incendies.Jours de renfort",
-              "nativeQueryRef": "Jours de renfort",
+              "queryRef": "Incendies.Jours de renfort (texte)",
+              "nativeQueryRef": "Jours de renfort (texte)",
               "displayName": "Jours de renfort"
             }
           ]
@@ -35,6 +35,19 @@
       }
     },
     "objects": {
+      "wordWrap": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
       "labels": [
         {
           "properties": {

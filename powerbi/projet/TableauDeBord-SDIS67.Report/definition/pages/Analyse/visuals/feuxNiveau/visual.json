@@ -4,10 +4,10 @@
   "position": {
     "x": 756,
     "y": 200,
-    "z": 10,
+    "z": 11,
     "width": 508,
     "height": 248,
-    "tabOrder": 10
+    "tabOrder": 11
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -41,11 +41,11 @@
                       "Entity": "Incendies"
                     }
                   },
-                  "Property": "Feux pendant la publication"
+                  "Property": "Feux un jour de bulletin"
                 }
               },
-              "queryRef": "Incendies.Feux pendant la publication",
-              "nativeQueryRef": "Feux pendant la publication",
+              "queryRef": "Incendies.Feux un jour de bulletin",
+              "nativeQueryRef": "Feux un jour de bulletin",
               "displayName": "Feux saisis"
             }
           ]
@@ -213,7 +213,7 @@
                               "Entity": "Incendies"
                             }
                           },
-                          "Property": "Feux pendant la publication"
+                          "Property": "Feux un jour de bulletin"
                         }
                       },
                       "FillRule": {

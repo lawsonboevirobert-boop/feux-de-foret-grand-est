@@ -4,10 +4,10 @@
   "position": {
     "x": 756,
     "y": 88,
-    "z": 8,
+    "z": 9,
     "width": 246,
     "height": 96,
-    "tabOrder": 8
+    "tabOrder": 9
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Incendies"
                     }
                   },
-                  "Property": "Taux couverts (FWI)"
+                  "Property": "Taux couverts (FWI) (texte)"
                 }
               },
-              "queryRef": "Incendies.Taux couverts (FWI)",
-              "nativeQueryRef": "Taux couverts (FWI)",
+              "queryRef": "Incendies.Taux couverts (FWI) (texte)",
+              "nativeQueryRef": "Taux couverts (FWI) (texte)",
               "displayName": "Part des départs couverts"
             }
           ]
@@ -35,6 +35,19 @@
       }
     },
     "objects": {
+      "wordWrap": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
       "labels": [
         {
           "properties": {
