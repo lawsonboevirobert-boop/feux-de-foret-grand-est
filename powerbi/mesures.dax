@@ -1,20 +1,8 @@
 // =====================================================================
-// Table Calendrier : Modélisation > Nouvelle table, coller tout le bloc
-// Puis : Outils de table > Marquer comme table de dates (colonne Date)
-//        Mois trié par N° Mois (Outils de colonne > Trier par colonne)
+// Table Calendrier : elle n'est plus calculée ici. Elle vient de dim_date du modèle en étoile
+// (requête 10_Calendrier.pq), avec le FWI moyen du Grand Est de chaque jour.
+// Outils de table > Marquer comme table de dates (colonne Date) ; Mois trié par N° Mois.
 // =====================================================================
-
-Calendrier =
-ADDCOLUMNS (
-    CALENDAR ( DATE ( 2006, 1, 1 ), DATE ( 2026, 12, 31 ) ),
-    "Année", YEAR ( [Date] ),
-    "N° Mois", MONTH ( [Date] ),
-    "Mois", FORMAT ( [Date], "mmmm" ),
-    "Jour de la semaine", FORMAT ( [Date], "dddd" ),
-    "Week-end", IF ( WEEKDAY ( [Date], 2 ) >= 6, "Week-end", "Semaine" ),
-    "Saison des feux", IF ( MONTH ( [Date] ) >= 3 && MONTH ( [Date] ) <= 10, "Mars à octobre", "Novembre à février" ),
-    "Période Météo des forêts", IF ( MONTH ( [Date] ) >= 6 && MONTH ( [Date] ) <= 9, "Juin à septembre", "Hors publication" )
-)
 
 
 // =====================================================================
@@ -37,21 +25,31 @@ Surface moyenne (ha) = DIVIDE ( [Surface brûlée (ha)], [Nb feux] )
 Nb feux de 1 ha ou plus = CALCULATE ( [Nb feux], Incendies[Surface (ha)] >= 1 )
 // on prend 1 ha et pas 100 ha : le plus gros feu du Grand Est fait 180 ha, et seuls 3 feux dépassent 100 ha
 
-Nb feux N-1 = CALCULATE ( [Nb feux], SAMEPERIODLASTYEAR ( Calendrier[Date] ) )
-
 Évolution vs N-1 =
--- règle P1 : on ne compare que les départements renseignés les deux années
+-- l'année choisie, ou sans choix la dernière année qui a des feux, comparée à l'année d'avant.
+-- Règle P1 : on ne compare que les départements renseignés les deux années
+VAR annee = CALCULATE ( MAX ( Incendies[Année] ) )
 VAR deps =
     FILTER (
         VALUES ( Departements[Code département] ),
-        NOT ISBLANK ( [Nb feux] ) && NOT ISBLANK ( [Nb feux N-1] )
+        NOT ISBLANK ( CALCULATE ( [Nb feux], Calendrier[Année] = annee ) )
+            && NOT ISBLANK ( CALCULATE ( [Nb feux], Calendrier[Année] = annee - 1 ) )
     )
-VAR n = SUMX ( deps, [Nb feux] )
-VAR n1 = SUMX ( deps, [Nb feux N-1] )
-RETURN IF ( NOT HASONEVALUE ( Calendrier[Année] ) || ISBLANK ( n1 ), BLANK (), DIVIDE ( n - n1, n1 ) )
-// format : +0%;-0%;0%. Vide si aucune année n'est choisie, ou si aucun département n'est renseigné les deux années.
-// Sans ce filtre : une année non renseignée donnait -100 %, et 2020 donnait +265 % juste
-// parce que le 67 passait de « non renseigné » à 22 feux
+VAR n = SUMX ( deps, CALCULATE ( [Nb feux], Calendrier[Année] = annee ) )
+VAR n1 = SUMX ( deps, CALCULATE ( [Nb feux], Calendrier[Année] = annee - 1 ) )
+RETURN IF ( ISBLANK ( n1 ), BLANK (), DIVIDE ( n - n1, n1 ) )
+// format : +0%;-0%;0%. Sans année choisie : 2025 par rapport à 2024, +260 % (5 départements renseignés
+// les deux années, 10 feux puis 36). Vide si l'année d'avant n'est renseignée dans aucun département.
+// Sans le filtre des départements, une année non renseignée donnerait -100 %
+
+Titre évolution =
+VAR annee = CALCULATE ( MAX ( Incendies[Année] ) )
+RETURN IF (
+    ISBLANK ( [Évolution vs N-1] ),
+    "Évolution : année d'avant non renseignée",
+    "Évolution " & annee & " / " & ( annee - 1 )
+)
+// texte : sert de titre à la carte d'évolution (Format > Titre > fx), pour dire quelles années on compare
 
 Années renseignées = DISTINCTCOUNT ( Incendies[Année] )
 // une année sans aucun feu saisi est "non renseignée", jamais "0 feu"
@@ -94,13 +92,15 @@ Feux pendant la publication = CALCULATE ( [Nb feux], NOT ISBLANK ( Incendies[Niv
 // les feux partis un jour où la Météo des forêts était publiée (juin à septembre, depuis 2024)
 
 Feux couverts =
+-- 0 s'il y a des feux pendant la publication mais aucun couvert ; vide s'il n'y en a aucun
 VAR s = [Seuil choisi]
-RETURN CALCULATE ( [Nb feux], Incendies[Niveau Météo des forêts] >= s )
+RETURN IF ( ISBLANK ( [Feux pendant la publication] ), BLANK (),
+    CALCULATE ( [Nb feux], Incendies[Niveau Météo des forêts] >= s ) + 0 )
 
 Taux couverts (Météo des forêts) = DIVIDE ( [Feux couverts], [Feux pendant la publication] )
 // format : pourcentage. À lire toujours avec les jours de renfort.
 // Ce n'est PAS le taux de départs couverts de la fiche indicateur (kpi/02, #75) : lui porte sur le FWI,
-// toute l'année, test 2023-2025 (21 %). Ici, c'est la Météo des forêts, juin à septembre 2024-2025 (20 %)
+// toute l'année, test 2023-2025 (19 %, 23 départs sur 123, page FWI). Ici, c'est la Météo des forêts, juin à septembre 2024-2025 (20 %)
 
 Jours de renfort =
 VAR s = [Seuil choisi]
@@ -127,3 +127,37 @@ RETURN CALCULATE ( COUNTROWS ( MeteoForets ), MeteoForets[Niveau] >= s )
 Part dans les secteurs prioritaires =
 DIVIDE ( CALCULATE ( [Nb feux], Communes[Secteur prioritaire 67] = TRUE () ), [Nb feux] )
 // format : pourcentage. À lire avec le Bas-Rhin choisi et les années 2024-2025 (KPI de Firas)
+
+// ---------- Que fait-on ? Le seuil de FWI (page FWI) ----------
+// Le FWI de Copernicus existe tous les jours : le seuil se pose sur le FWI moyen du Grand Est
+// (Calendrier[FWI Grand Est]), de mars à octobre. Fiche indicateur de Lawson (kpi/02), test-h3.md, budget-jours-q4.md
+
+Seuil FWI choisi = SELECTEDVALUE ( SeuilFWI[Seuil FWI], 23.039392380902445 )
+// 23,0 (valeur de départ du KPI) si rien n'est choisi dans le segment
+
+Jours de renfort (FWI) =
+-- jours de mars à octobre où le FWI du Grand Est dépasse le seuil : les mêmes pour tous les départements.
+-- Un vrai 0 (saison fraîche) s'affiche 0
+VAR s = [Seuil FWI choisi]
+RETURN COUNTROWS ( FILTER ( Calendrier, Calendrier[Saison des feux] = "Mars à octobre" && Calendrier[FWI Grand Est] > s ) ) + 0
+// en jours (pas en jours x département)
+
+Départs couverts (FWI) =
+-- vide pour une période sans aucun feu saisi (règle P1), 0 si des feux sont saisis mais aucun n'est couvert
+VAR s = [Seuil FWI choisi]
+RETURN IF ( ISBLANK ( [Nb feux] ), BLANK (),
+    CALCULATE ( [Nb feux], FILTER ( Calendrier, Calendrier[Saison des feux] = "Mars à octobre" && Calendrier[FWI Grand Est] > s ) ) + 0 )
+
+Taux couverts (FWI) =
+-- sur tous les départs de la période, novembre à février compris (fiche de Lawson, kpi/02)
+DIVIDE ( [Départs couverts (FWI)], [Nb feux] )
+// format : pourcentage. Seuil 23,0 et années 2023 à 2025 : 23 sur 123 (18,7 %), comme test-h3.md
+
+Jours de renfort avec feu (FWI) =
+VAR s = [Seuil FWI choisi]
+RETURN IF ( ISBLANK ( [Nb feux] ), BLANK (), COUNTROWS ( FILTER ( Calendrier,
+    Calendrier[Saison des feux] = "Mars à octobre" && Calendrier[FWI Grand Est] > s
+        && CALCULATE ( COUNTROWS ( Incendies ) ) > 0 ) ) + 0 )
+
+Précision (FWI) = DIVIDE ( [Jours de renfort avec feu (FWI)], [Jours de renfort (FWI)] )
+// format : pourcentage. Seuil 23,0 et années 2023 à 2025 : 14 jours sur 19 (74 %)
