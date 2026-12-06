@@ -190,7 +190,7 @@ Réponses de Franck sur #58 (19/11), reprises dans le plan :
 - format : CSV
 - table commune → maille : Franck la fait, avec le centre de la commune
 - FWI moyen d'un département : moyenne sur les communes, chaque commune avec la valeur de sa maille, pondérée par sa surface de forêt (changé le 22/11 après la relecture de Denis sur #61)
-- jours fériés, calendrier scolaire et FIRMS : ajoutés au script de récupération dans #37
+- jours fériés, calendrier scolaire et FIRMS : ajoutés au script de récupération par Firas dans #73
 
 Reste ouvert :
 
