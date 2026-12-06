@@ -153,11 +153,11 @@ Chiffres recalculés le 20/11/2026 sur `feux.csv` (736 feux dont 1 doublon proba
 | sans les Ardennes | 67 | 38 (57 %) | 11 (16 %) | 17 (25 %) | 1 (1 %) |
 | feux de 1 ha ou plus | 36 | 21 (58 %) | 6 (17 %) | 9 (25 %) | 0 |
 | feux de moins de 1 ha | 61 | 37 (61 %) | 13 (21 %) | 9 (15 %) | 2 (3 %) |
-| 2019-2025 | 80 | 50 (62 %) | 15 (19 %) | 13 (16 %) | 2 (2 %) |
+| 2019-2025 | 80 | 50 (63 %) | 15 (19 %) | 13 (16 %) | 2 (3 %) |
 | 2006-2018 | 17 | 8 (47 %) | 4 (24 %) | 5 (29 %) | 0 |
 | 67 seul (information) | 13 | 5 (38 %) | 3 (23 %) | 5 (38 %) | 0 |
 
-- **Ce qui change :** presque rien sur les sous-ensembles qui passent le plancher : entre 57 % et 62 %. Seul 2006-2018 descend à 47 %, mais avec 17 causes connues, sous le plancher
+- **Ce qui change :** presque rien sur les sous-ensembles qui passent le plancher : entre 57 % et 63 %. Seul 2006-2018 descend à 47 %, mais avec 17 causes connues, sous le plancher
 - **Ce qui ne change pas :** la cause involontaire est la première partout où on a assez de causes
 - **Décision :** on garde le Grand Est 2006-2025 comme valeur de départ, et les sous-ensembles servent de test. Le 67 seul ne se lit pas : 13 causes
 
@@ -183,7 +183,7 @@ Chiffres recalculés le 20/11/2026 sur `feux.csv` (736 feux dont 1 doublon proba
 - **Accepted :** les catégories sont celles de la BDIFF, que le SDIS connaît. Le regroupement en leviers est à valider avec eux (#41)
 - **Credible :** faible tant que 87 % des causes manquent. Il devient crédible seulement parce que la part involontaire tient dans tous les sous-ensembles qui passent le plancher
 - **Easy :** oui, un comptage sur `feux.csv`
-- **Robust :** bon sur le Grand Est (entre 57 % et 62 %), mauvais sur le 67 seul (13 causes) et avant 2019 (17 causes)
+- **Robust :** bon sur le Grand Est (entre 57 % et 63 %), mauvais sur le 67 seul (13 causes) et avant 2019 (17 causes)
 
 ### Garde-fous
 
@@ -249,7 +249,7 @@ Explication complète pour l'équipe : [le seuil et le KPI](../docs/analyse/seui
   - pourquoi pas un objectif sur la saison 2027 : la BDIFF 2027 ne sera publiée qu'en 2028. La saison 2027 sert au suivi, pas à la preuve
 
 Ce que disent les données (diagnostic) :
-- établi : dans le 67, de 2024 à 2026, la Météo des forêts a donné 285 jours « faible », 44 « modéré », 6 « élevé », jamais « très élevé ». Un seuil à « élevé » ne déclenche presque jamais
+- établi : dans le 67, de juin 2024 à août 2026 (les 335 jours où le FWI existe aussi), la Météo des forêts a donné 285 jours « faible », 44 « modéré », 6 « élevé », jamais « très élevé ». Un seuil à « élevé » ne déclenche presque jamais
 - établi : 43 % des feux du Grand Est partent hors de juin à septembre, quand la Météo des forêts n'est pas publiée. Le FWI de Copernicus, lui, existe tous les jours
 - établi : un seuil fixe ne tient pas le budget. Calé pour 20 jours sur 2006-2016, il en donne 45 par saison sur 2017-2025
 - supposé : un budget de 20 jours de renfort par saison, à remplacer par le chiffre du SDIS (#41)
@@ -327,6 +327,7 @@ FWI seul, calé sur 2017-2022, testé sur 2023-2025, Grand Est :
 
 - **Garde-fou 1, les jours de renfort utilisés :** jamais plus que le FWI seul sur le même test, soit 25 jours sur 2023-2025. Un taux qui monte parce que la règle a déclenché plus de jours ne compte pas
 - **Garde-fou 2, la précision :** part des jours de renfort avec au moins un départ dans la zone. Valeur de départ : 64 % (16 jours sur 25), Grand Est, test 2023-2025, FWI seul. Elle ne doit pas baisser. Elle montre aussi les fausses alertes : 9 jours sur 25 sans aucun départ
+- **Garde-fou 3, la surface brûlée des départs couverts :** part de la surface brûlée de la période qui vient des départs couverts, avec leur surface moyenne à côté de celle des autres départs. Valeur de départ : 25 % (60,7 ha sur 243,3), soit 2,3 ha en moyenne pour un départ couvert contre 1,9 ha pour les autres, Grand Est, test 2023-2025, FWI seul. Sur le passé, personne n'a renforcé ces jours-là : c'est la référence sans renfort. En suivi, si le renfort sert à quelque chose, les départs couverts doivent brûler moins que les autres. Si le taux monte sans que leur surface baisse, couvrir n'a pas protégé
 - **Avec eux :**
   - **volume :** le nombre de départs de la période, toujours affiché à côté du taux
   - **seuil plancher :** en dessous de 20 départs, on ne lit pas le taux d'une saison seule, on cumule les saisons. Le 67 seul n'atteint jamais ce plancher sur le test
@@ -364,6 +365,7 @@ On est fin 2027, le SDIS a mal réglé son dispositif renforcé à cause de cet 
 | Taux de feux de 1 ha ou plus couverts | KPI secondaire | 10 % des feux font 85 % de la surface brûlée : ce sont eux qui coûtent. Valeur de départ : 6 sur 25 (FWI seul, Grand Est, test 2023-2025) |
 | Jours de renfort utilisés par saison | garde-fou | mesure le coût. Monte si la règle déclenche trop |
 | Précision (jours de renfort avec au moins un départ) | garde-fou | baisse si on ajoute des jours peu risqués. Dit aussi le nombre de fausses alertes |
+| Surface brûlée des départs couverts (part et surface moyenne) | garde-fou | un départ couvert n'est pas un départ éteint plus tôt : dit si le renfort limite vraiment les dégâts |
 | Nombre de départs de la période, années non renseignées, part des départs hors juin-septembre (43 %) | contexte | dit si le taux est lisible, ne guide pas l'action |
 | Les N meilleurs jours de chaque saison (32 % sur le test avec 20 jours) | écarté | il faut connaître toute la saison pour les choisir. C'est un plafond théorique, pas une règle applicable |
 | Nombre de jours en niveau « modéré » ou plus de la Météo des forêts | écarté | dépend surtout de la météo de l'année. S'il double, personne ne fait rien de différent : métrique de vanité |
@@ -377,7 +379,7 @@ On est fin 2027, le SDIS a mal réglé son dispositif renforcé à cause de cet 
 
 Lien avec le KPI de Firas : lui dit **où** renforcer, celui-ci **quand**. Les deux se lisent ensemble.
 
-Chiffres calculés le 20/11/2026 sur l'export BDIFF sans le doublon de Haguenau (735 feux, 123 sur le test 2023-2025) et les fichiers FWI sur la grille d'origine (#45).
+Chiffres calculés le 20/11/2026 sur l'export BDIFF sans le doublon de Haguenau (735 feux, 123 sur le test 2023-2025) et les fichiers FWI sur la grille d'origine (#45). Garde-fou 3 calculé le 25/11/2026 avec la même méthode (on retrouve 26 départs couverts sur 123 et 25 jours de renfort).
 
 ## Franck : un seuil commun ou un seuil propre au 67 (Q5)
 
@@ -497,7 +499,7 @@ Avant d'avoir le FWI sur toutes les années, la Météo des forêts montre déj�
 - **Garde-fou :** les jours utilisés (pas plus que le seuil régional), la zone fixée par #62, les années du journal du 19/11, le résultat sans 2020 et 2022
 - **Risque résiduel :**
   - le FWI n'est pas l'indice officiel : un seuil propre en FWI est à traduire en niveaux de la Météo des forêts, avec le même chevauchement que dans la fiche Copernicus
-  - le climat change : un seuil fixe calé sur des années anciennes peut déclencher beaucoup plus de jours sur les années récentes (Lawson : calé pour 20 jours sur 2006-2016, il en donne 45 par saison sur 2017-2025)
+  - le climat change : un seuil fixe calé sur des années anciennes peut déclencher beaucoup plus de jours sur les années récentes (calé pour 20 jours sur 2006-2016, le seuil régional en donne 44 par saison sur 2017-2025 avec le FWI du pipeline, voir « Valeur de départ »)
 
 ### Pre-mortem
 
@@ -528,7 +530,7 @@ Chiffres recalculés le 22/11/2026 sur `feux.csv` (735 feux, sans le doublon de 
 
 ## Jeu d'indicateurs v0 (groupe)
 
-Mise en commun des 3 fiches de ce fichier : Firas (**où** renforcer, Q1), Lawson (**quand** renforcer, Q3 et Q4), Denis (**contre quoi** faire de la prévention, Q2). Version 0, reprise en FOAD pour faire la v1.
+Mise en commun des 4 fiches de ce fichier : Firas (**où** renforcer, Q1), Lawson (**quand** renforcer, Q3 et Q4), Franck (**avec quel seuil dans le 67**, Q5), Denis (**contre quoi** faire de la prévention, Q2). Version 0, reprise en FOAD pour faire la v1.
 
 ### Les décisions du SDIS et le chiffre qui y répond
 
@@ -536,6 +538,7 @@ Mise en commun des 3 fiches de ce fichier : Firas (**où** renforcer, Q1), Lawso
 |---|---|---|
 | à partir de quand lancer le dispositif renforcé | taux de départs couverts à budget fixé | Lawson |
 | où placer des moyens fixes (guet, patrouilles) | part des départs dans les 10 communes prioritaires | Firas |
+| garder le seuil régional ou prendre un seuil propre au 67 | écart de départs couverts entre le seuil propre et le seuil régional, à jours égaux | Franck |
 | sur quel levier mettre la prévention | part des départs de cause involontaire parmi les causes connues | Denis |
 
 ### Le jeu
@@ -544,9 +547,10 @@ Mise en commun des 3 fiches de ce fichier : Firas (**où** renforcer, Q1), Lawso
 |---|---|---|---|---|
 | **KPI principal** | Taux de départs couverts à budget fixé, avec les jours de renfort utilisés | 21 % (26 sur 123, 25 jours de renfort), Grand Est, test 2023-2025. Se lit sur le Grand Est : le 67 seul (13 départs sur le test) est donné pour information | année entière | répond à la question centrale de la commande : le seuil de déclenchement. C'est aussi lui qui teste H3 |
 | KPI secondaire | Part des départs dans les 10 communes prioritaires (classées avant la saison) | 27 % (3 sur 11), 67, 2024-2025, pour 8,3 % de la surface | saison mars-octobre | prépare le principal : une fois le jour décidé, où envoyer les moyens |
+| KPI secondaire | Écart de départs couverts entre le seuil propre au 67 et le seuil régional, à jours égaux, toujours affiché avec l'écart sans 2020 et 2022 | −10 % (35 contre 39 départs sur 63, 40 et 44 jours par saison), 67, test 2017-2025 | année entière | dit si le seuil du principal vaut aussi pour le 67. Se lit avec lui : même définition d'un départ couvert, même budget |
 | KPI secondaire | Part des départs de cause involontaire parmi les causes connues | 60 % (58 sur 97), Grand Est 2006-2025 | année entière | dit sur quel levier mettre la prévention, toute l'année |
 | KPI secondaire | Feux de 1 ha ou plus couverts (jours de renfort) | 6 sur 25, Grand Est, test 2023-2025 | année entière | 10 % des feux font 85 % de la surface brûlée : ce sont eux qui coûtent |
-| Garde-fou | Jours de renfort utilisés par saison | 25 jours sur 2023-2025 (8 par saison) | année entière | mesure le coût du principal. Monte si la règle déclenche trop |
+| Garde-fou | Jours de renfort utilisés par saison, et pour chaque règle dans le 67 | 25 jours sur 2023-2025 (8 par saison) ; dans le 67, 44 jours par saison pour le seuil régional et 40 pour le seuil propre (test 2017-2025) | année entière | mesure le coût du principal. Monte si la règle déclenche trop |
 | Garde-fou | Précision : jours de renfort avec au moins un départ | 64 % (16 jours sur 25) | année entière | baisse si on ajoute des jours peu risqués. Donne aussi les fausses alertes (9 jours sur 25) |
 | Garde-fou | Part du 67 couverte par les communes prioritaires | 8,3 %, limite 10 % | - | mesure le coût du secondaire « où ». Monte si on gonfle la liste |
 | Garde-fou | Taux de cause renseignée | 13,2 % (97 sur 735) | année entière | sans lui, la part involontaire a l'air solide alors qu'elle porte sur 13 % des feux |
@@ -554,8 +558,9 @@ Mise en commun des 3 fiches de ce fichier : Firas (**où** renforcer, Q1), Lawso
 | Contexte | Années non renseignées dans la BDIFF (12 sur 20 dans le 67) | - | - | dit si un taux est lisible, ne guide pas l'action |
 | Contexte | Part des départs hors juin-septembre | 43,5 %, Grand Est | année entière | rappelle que la Météo des forêts ne couvre pas près de la moitié des feux |
 | Contexte | Part des causes connues venant des Ardennes | 31 % (30 sur 97) | année entière | dit si un département fait le chiffre de la part involontaire |
+| Contexte | Feux par an pour 10 000 ha de forêt, années renseignées | 67 : 0,54, 3e sur 10 | année entière | la Q5 parle de forêt comparable. Limite : la saisie BDIFF est inégale selon les départements |
 
-12 indicateurs : 1 principal, 3 secondaires, 5 garde-fous, 3 de contexte. Au-delà, le jeu ne se lit plus en une fois.
+14 indicateurs : 1 principal, 4 secondaires, 5 garde-fous, 4 de contexte. Au-delà, le jeu ne se lit plus en une fois.
 
 ### Écartés
 
@@ -567,6 +572,7 @@ Mise en commun des 3 fiches de ce fichier : Firas (**où** renforcer, Q1), Lawso
 | Concentration calculée sur toute la période (top 10 = 44 %) | Firas | classe et mesure sur les mêmes feux : toujours flatteur |
 | Nombre de communes touchées par an | Firas | dépend surtout du nombre de feux saisis. Aucune décision ne change |
 | Part d'origine humaine parmi les causes connues (98 %) | Denis | toujours près de 100 % : ne départage aucun levier |
+| Classement des départements par nombre de feux BDIFF | Franck | mesure surtout la saisie : les Vosges font la moitié des feux de la région |
 | Part humaine calculée sur tous les départs (13 %) | Denis | mélange « cause pas saisie » et « cause pas humaine ». C'est la mesure d'exemple du guide Power BI, et la valeur « Humaine » n'existe pas dans la BDIFF |
 
 ### Règles communes, fixées avant les calculs
@@ -581,5 +587,5 @@ Mise en commun des 3 fiches de ce fichier : Firas (**où** renforcer, Q1), Lawso
 
 - Le KPI principal : le seuil (proposé ici, c'est la question centrale de la commande), ou un principal par décision ?
 - Le budget de jours de renfort : 20 par saison est supposé, le chiffre doit venir du SDIS 67 (#41)
-- La fiche de Franck : à ajouter au jeu quand elle sera dans ce fichier
+- La valeur de départ du principal, à recaler sur le FWI du pipeline (pondéré par la forêt) : 19 % (23 sur 123, 19 jours) au lieu de 21 %. À faire avant le test de H3, sinon on compare deux méthodes
 - La part de résineux (journal du 20/11, proposition) : elle entre dans la règle de H3, donc dans le principal, pas comme indicateur à part
