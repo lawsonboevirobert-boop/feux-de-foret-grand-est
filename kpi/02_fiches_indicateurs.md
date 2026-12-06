@@ -368,7 +368,7 @@ On est fin 2027, le SDIS a mal réglé son dispositif renforcé à cause de cet 
 | Précision (jours de renfort avec au moins un départ) | garde-fou | baisse si on ajoute des jours peu risqués. Dit aussi le nombre de fausses alertes |
 | Surface brûlée des départs couverts (part et surface moyenne) | garde-fou | un départ couvert n'est pas un départ éteint plus tôt : dit si le renfort limite vraiment les dégâts |
 | Nombre de départs de la période, années non renseignées, part des départs hors juin-septembre (43 %) | contexte | dit si le taux est lisible, ne guide pas l'action |
-| Les N meilleurs jours de chaque saison (32 % sur le test avec 20 jours) | écarté | il faut connaître toute la saison pour les choisir. C'est un plafond théorique, pas une règle applicable |
+| Les 20 jours de FWI le plus haut de chaque saison, choisis après coup (32 % sur le test, 39 sur 123, mais 60 jours) | écarté | il faut connaître toute la saison pour les choisir. C'est un plafond théorique, pas une règle applicable |
 | Nombre de jours en niveau « modéré » ou plus de la Météo des forêts | écarté | dépend surtout de la météo de l'année. S'il double, personne ne fait rien de différent : métrique de vanité |
 | Taux de départs couverts dans le 67 seul | écarté comme KPI | 13 départs sur 3 saisons : il se joue à un feu. Donné pour information |
 
@@ -567,7 +567,7 @@ Mise en commun des 4 fiches de ce fichier : Firas (**où** renforcer, Q1), Lawso
 
 | Indicateur | Venu de | Pourquoi écarté |
 |---|---|---|
-| Les N meilleurs jours de chaque saison (32 % avec 20 jours) | Lawson | il faut connaître toute la saison pour les choisir : un plafond théorique, pas une règle applicable |
+| Les 20 jours de FWI le plus haut de chaque saison, choisis après coup (32 % sur le test, avec 60 jours) | Lawson | il faut connaître toute la saison pour les choisir : un plafond théorique, pas une règle applicable |
 | Nombre de jours en niveau « modéré » ou plus de la Météo des forêts | Lawson | dépend surtout de la météo de l'année. S'il double, personne ne fait rien de différent |
 | Taux de départs couverts dans le 67 seul | Lawson | 13 départs sur 3 saisons : il se joue à un feu. Donné pour information |
 | Concentration calculée sur toute la période (top 10 = 44 %) | Firas | classe et mesure sur les mêmes feux : toujours flatteur |
