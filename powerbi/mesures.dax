@@ -128,6 +128,15 @@ Part dans les secteurs prioritaires =
 DIVIDE ( CALCULATE ( [Nb feux], Communes[Secteur prioritaire 67] = TRUE () ), [Nb feux] )
 // format : pourcentage. À lire avec le Bas-Rhin choisi et les années 2024-2025 (KPI de Firas)
 
+Secteurs prioritaires 67, 2024-2025 =
+-- la part des départs du Bas-Rhin de 2024-2025 tombés dans les 10 secteurs classés sur 2020-2023 (fiche de Firas).
+-- Le périmètre est fixé ici : la part n'a de sens que pour le Bas-Rhin et les années de mesure
+CALCULATE ( [Part dans les secteurs prioritaires], Departements[Code département] = "67", Calendrier[Année] IN { 2024, 2025 } )
+// format : pourcentage. 27,3 % (3 départs sur 11), quels que soient les segments de la page
+
+Feux saisis dans le Bas-Rhin = CALCULATE ( [Nb feux], Departements[Code département] = "67" )
+// pour le tableau des communes de la page Décision : il ne montre que le Bas-Rhin
+
 // ---------- Que fait-on ? Le seuil de FWI (page FWI) ----------
 // Le FWI de Copernicus existe tous les jours : le seuil se pose sur le FWI moyen du Grand Est
 // (Calendrier[FWI Grand Est]), de mars à octobre. Fiche indicateur de Lawson (kpi/02), test-h3.md, budget-jours-q4.md
