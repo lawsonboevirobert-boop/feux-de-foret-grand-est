@@ -26,10 +26,10 @@ Le cours a deux UE avec la même prof (Marine Prost) :
 
 | Membre | GitHub | Rôle | Ce qu'il peut prendre maintenant |
 |---|---|---|---|
-| Lawson Robert | @lawsonboevirobert-boop | chef de projet + sources | la réponse au SDIS du 11/12, premier jet en relecture (#105) ; brancher Power BI sur l'étoile (#76) ; relancer le SDIS (#41) |
-| Denis Wilson-Bahun | @wilsonDenis | qualité et conformité (RGPD) | relire la méthode de #99 et #103 ; vérifier les règles RGPD dans la PR Power BI ; sa partie de la réponse (Q2) est relue (#105) |
-| Franck Kevin Tambou | @FranckTambou | pipeline et modèle | faire fusionner sa partie A de l'exo 3 (#80) ; fusionner #61 ; sa partie de la réponse (Q5) est relue (#105) |
-| Firas (firas.ja) | @firasjaouahdoups3-glitch | renfort pipeline, depuis le 18/11 | les deux défauts du pipeline sous Windows signalés dans #99, en relecture (#106) ; sa partie de la réponse (Q1) est relue (#105) |
+| Lawson Robert | @lawsonboevirobert-boop | chef de projet + sources | la réponse au SDIS du 11/12, premier jet en relecture (#105) ; faire relire le Power BI branché sur l'étoile (#108) ; relancer le SDIS (#41) |
+| Denis Wilson-Bahun | @wilsonDenis | qualité et conformité (RGPD) | relire la méthode de #99 et #103 ; vérifier les règles RGPD dans la PR Power BI (#108) ; sa partie de la réponse (Q2) est relue (#105) |
+| Franck Kevin Tambou | @FranckTambou | pipeline et modèle | relire la lecture de l'étoile dans le Power BI (#108) ; sa partie de la réponse (Q5) est relue (#105) |
+| Firas (firas.ja) | @firasjaouahdoups3-glitch | renfort pipeline, depuis le 18/11 | les deux défauts du pipeline sous Windows signalés dans #99, corrigés (#106) ; sa partie de la réponse (Q1) est relue (#105) |
 
 Les objectifs et fiches indicateurs de chacun sont dans `kpi/`, écrits et commités par leur auteur. La v1 du jeu d'indicateurs attend les séances 3 et 4 de l'UE01.B.
 
@@ -103,10 +103,10 @@ Données :
 Travail :
 - `kpi/` : les 4 fiches, le jeu v0 et les objectifs retenus sont faits ; la partie 1 du kpi/01 est faite (#95). Reste la v1 (UE01.B, séances 3 et 4)
 - le nettoyage (#37) et la table commune → maille (#89) sont faits
-- le modèle en étoile est fait (#90) ; reste à brancher Power BI dessus (#76)
+- le modèle en étoile est fait (#90) ; le Power BI le lit, avec une page FWI, en relecture (#108)
 - H3 est testée et n'est pas validée (#99) ; la règle de Q4 qui tient le budget est en relecture (#103)
 - la réponse au SDIS du 11/12 : premier jet en relecture (#105)
-- l'exo 3 partie A de Franck est approuvée, à fusionner (#80)
+- l'exo 3 partie A de Franck est faite (#80)
 
 À trancher en groupe :
 - la date d'un feu : on prend la date de première alerte. 24 feux sur 736 sont signalés entre 23h et 1h, ils peuvent changer de type de jour (limite de H3)
@@ -123,13 +123,13 @@ Travail :
 | Date | Séance | Livrable | État |
 |---|---|---|---|
 | lun 16/11 | lancement, la commande | analyse individuelle (exo 1), analyse globale | fait |
-| mar 17/11 | les sources | fiches d'identité, inventaire (exo 2) ; matrice et journal (exo 3) | fait ; la partie A de l'exo 3 de Franck est approuvée, à fusionner (#80) |
+| mar 17/11 | les sources | fiches d'identité, inventaire (exo 2) ; matrice et journal (exo 3) | fait (#80 pour la partie A de Franck) |
 | mer 18/11 | qualité | profil, 3 règles en tests, rapport de qualité | fait (#49, #67) |
 | jeu 19/11 | UE01.B séances 1 et 2 | diagnostic + objectifs SMART, puis `kpi/02_fiches_indicateurs.md` | fait : 4 objectifs, 4 fiches, jeu v0, diagnostic (#95) |
 | fin de semaine | | premier squelette du pipeline + tests (V1) | fait : récupération, qualité et nettoyage de toutes les sources |
 | ? | UE01.B S3, FOAD, S4 | plan de mesure, jeu d'indicateurs v1, classement + ROI | dates inconnues |
 | mar 8/12 | UE01.A S4 | | |
-| mer 9/12 | UE01.A S5 + FOAD 2 | modèle en étoile historisé et testé | fait (#90) ; Power BI à brancher dessus (#76) |
+| mer 9/12 | UE01.A S5 + FOAD 2 | modèle en étoile historisé et testé | fait (#90) ; Power BI branché dessus, en relecture (#108) |
 | jeu 10/12 | UE01.A S6 | finalisation | |
 | ven 11/12 | | réponse au SDIS | premier jet en relecture (#105) |
 
