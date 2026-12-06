@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "tabCommunes",
   "position": {
-    "x": 540,
-    "y": 480,
+    "x": 548,
+    "y": 468,
     "z": 10,
-    "width": 730,
-    "height": 230,
+    "width": 716,
+    "height": 236,
     "tabOrder": 10
   },
   "visual": {
@@ -37,11 +37,12 @@
                       "Entity": "Communes"
                     }
                   },
-                  "Property": "Secteur prioritaire 67"
+                  "Property": "Secteur 2020-2023"
                 }
               },
-              "queryRef": "Communes.Secteur prioritaire 67",
-              "nativeQueryRef": "Secteur prioritaire 67"
+              "queryRef": "Communes.Secteur 2020-2023",
+              "nativeQueryRef": "Secteur 2020-2023",
+              "displayName": "Secteur 2020-2023"
             },
             {
               "field": {
@@ -51,11 +52,12 @@
                       "Entity": "Communes"
                     }
                   },
-                  "Property": "Liste 2027"
+                  "Property": "Dans la liste 2027"
                 }
               },
-              "queryRef": "Communes.Liste 2027",
-              "nativeQueryRef": "Liste 2027"
+              "queryRef": "Communes.Dans la liste 2027",
+              "nativeQueryRef": "Dans la liste 2027",
+              "displayName": "Liste 2027"
             },
             {
               "field": {
@@ -65,11 +67,12 @@
                       "Entity": "Incendies"
                     }
                   },
-                  "Property": "Nb feux"
+                  "Property": "Feux saisis dans le Bas-Rhin"
                 }
               },
-              "queryRef": "Incendies.Nb feux",
-              "nativeQueryRef": "Nb feux"
+              "queryRef": "Incendies.Feux saisis dans le Bas-Rhin",
+              "nativeQueryRef": "Feux saisis dans le Bas-Rhin",
+              "displayName": "Feux saisis 2006-2025"
             }
           ]
         }
@@ -84,7 +87,7 @@
                     "Entity": "Incendies"
                   }
                 },
-                "Property": "Nb feux"
+                "Property": "Feux saisis dans le Bas-Rhin"
               }
             },
             "direction": "Descending"
@@ -93,7 +96,304 @@
         "isDefaultSort": true
       }
     },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "258D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Communes.Commune"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "129D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Communes.Secteur 2020-2023"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "129D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Communes.Dans la liste 2027"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "155D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Incendies.Feux saisis dans le Bas-Rhin"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F4A3B'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#3A3F3C'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F7F9F8'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDE3E0'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDE3E0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "title": [
         {
           "properties": {
@@ -107,7 +407,39 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Communes les plus touchées : choisir le Bas-Rhin (secteurs 2020-2023 mesurés en 2024-2025, et liste 2027)'"
+                  "Value": "'Communes du Bas-Rhin les plus touchées'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F4A3B'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             }

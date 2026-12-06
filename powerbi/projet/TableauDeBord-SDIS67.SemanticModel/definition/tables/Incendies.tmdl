@@ -136,6 +136,15 @@ table Incendies
 	measure 'Précision (FWI)' = DIVIDE ( [Jours de renfort avec feu (FWI)], [Jours de renfort (FWI)] )
 		formatString: 0.0%
 
+	measure 'Secteurs prioritaires 67, 2024-2025' =
+			-- la part des départs du Bas-Rhin de 2024-2025 tombés dans les 10 secteurs classés sur 2020-2023 (fiche de Firas).
+			-- Le périmètre est fixé ici : la part n'a de sens que pour le Bas-Rhin et les années de mesure
+			CALCULATE ( [Part dans les secteurs prioritaires], Departements[Code département] = "67", Calendrier[Année] IN { 2024, 2025 } )
+		formatString: 0.0%
+
+	measure 'Feux saisis dans le Bas-Rhin' = CALCULATE ( [Nb feux], Departements[Code département] = "67" )
+		formatString: 0
+
 	column 'Année'
 		dataType: int64
 		formatString: 0
