@@ -1,6 +1,6 @@
 # Guide du projet
 
-À lire en premier, ou à donner à quelqu'un qui arrive. État au 25/11/2026. Si une ligne n'est plus vraie, on la corrige dans une PR.
+À lire en premier, ou à donner à quelqu'un qui arrive. État au 06/12/2026. Si une ligne n'est plus vraie, on la corrige dans une PR.
 
 ## 1. Le projet en bref
 
@@ -26,10 +26,10 @@ Le cours a deux UE avec la même prof (Marine Prost) :
 
 | Membre | GitHub | Rôle | Ce qu'il peut prendre maintenant |
 |---|---|---|---|
-| Lawson Robert | @lawsonboevirobert-boop | chef de projet + sources | la réponse au SDIS du 11/12, avec la partie de chacun ; brancher Power BI sur l'étoile (#76) ; relancer le SDIS (#41) |
-| Denis Wilson-Bahun | @wilsonDenis | qualité et conformité (RGPD) | relire la méthode de #99 et #103 ; vérifier les règles RGPD dans la PR Power BI ; sa partie de la réponse (Q2) |
-| Franck Kevin Tambou | @FranckTambou | pipeline et modèle | fusionner l'étoile (#90) ; finir sa partie A de l'exo 3 (#80) ; fermer #61 ; sa partie de la réponse (Q5) |
-| Firas (firas.ja) | @firasjaouahdoups3-glitch | renfort pipeline, depuis le 18/11 | relire le code de #99 et #103 ; les deux défauts du pipeline sous Windows signalés dans #99 ; sa partie de la réponse (Q1) |
+| Lawson Robert | @lawsonboevirobert-boop | chef de projet + sources | la réponse au SDIS du 11/12, premier jet en relecture (#105) ; brancher Power BI sur l'étoile (#76) ; relancer le SDIS (#41) |
+| Denis Wilson-Bahun | @wilsonDenis | qualité et conformité (RGPD) | relire la méthode de #99 et #103 ; vérifier les règles RGPD dans la PR Power BI ; sa partie de la réponse (Q2) est relue (#105) |
+| Franck Kevin Tambou | @FranckTambou | pipeline et modèle | faire fusionner sa partie A de l'exo 3 (#80) ; fusionner #61 ; sa partie de la réponse (Q5) est relue (#105) |
+| Firas (firas.ja) | @firasjaouahdoups3-glitch | renfort pipeline, depuis le 18/11 | les deux défauts du pipeline sous Windows signalés dans #99, en relecture (#106) ; sa partie de la réponse (Q1) est relue (#105) |
 
 Les objectifs et fiches indicateurs de chacun sont dans `kpi/`, écrits et commités par leur auteur. La v1 du jeu d'indicateurs attend les séances 3 et 4 de l'UE01.B.
 
@@ -94,23 +94,23 @@ La matrice questions × sources est dans `docs/sources/matrice.md` (#47), l'inve
 ## 6. Ce qui manque
 
 Données :
-- le coût d'un jour de renfort, le budget et le seuil actuel du SDIS 67 : sans eux, H4 et la partie coût de Q4 ne se chiffrent pas. Réponse visée le 28/11
+- le coût d'un jour de renfort, le budget et le seuil actuel du SDIS 67 : sans eux, H4 et la partie coût de Q4 ne se chiffrent pas. Pas de réponse au 06/12 : la réponse au SDIS part sans ces chiffres
 - la cause de 87 % des feux : on ne donne la part des causes que sur les feux connus, par département
 - les années vides de la BDIFF : marquées « non renseigné », jamais « 0 feu »
 - le calcul exact des niveaux de la Météo des forêts : un PDF de Météo-France, dans les fichiers du défi, à lire
 - l'indice n'existe que de juin à septembre, alors que 43 % des feux tombent hors saison (221 en mars-avril). Chaque KPI doit dire s'il porte sur la saison ou sur l'année
 
 Travail :
-- `kpi/` : les 4 fiches, le jeu v0 et les objectifs retenus sont faits ; la partie 1 du kpi/01 est en relecture (#95). Reste la v1 (UE01.B, séances 3 et 4)
+- `kpi/` : les 4 fiches, le jeu v0 et les objectifs retenus sont faits ; la partie 1 du kpi/01 est faite (#95). Reste la v1 (UE01.B, séances 3 et 4)
 - le nettoyage (#37) et la table commune → maille (#89) sont faits
-- le modèle en étoile est en relecture (#90) ; Power BI le lira ensuite
+- le modèle en étoile est fait (#90) ; reste à brancher Power BI dessus (#76)
 - H3 est testée et n'est pas validée (#99) ; la règle de Q4 qui tient le budget est en relecture (#103)
-- la réponse au SDIS du 11/12 est à écrire
-- l'exo 3 partie A de Franck est en relecture depuis le 22/11 (#80)
+- la réponse au SDIS du 11/12 : premier jet en relecture (#105)
+- l'exo 3 partie A de Franck est approuvée, à fusionner (#80)
 
 À trancher en groupe :
 - la date d'un feu : on prend la date de première alerte. 24 feux sur 736 sont signalés entre 23h et 1h, ils peuvent changer de type de jour (limite de H3)
-- les années de calage et de test du journal sont appliquées dans #99 et #103, à valider en relisant ces PR : FWI seul calé sur 2006-2016 et testé sur 2017-2025, H3 calée sur 2017-2022 et testée sur 2023-2025, sur tout le Grand Est. Attention : 2 départements sur 10 ont des feux en 2017 et 2018, et les Vosges font 323 des 615 feux de 2017-2025
+- les années de calage et de test du journal sont appliquées dans #99 et #103, et Firas les a vérifiées en relecture ; à confirmer par le groupe à la fusion : FWI seul calé sur 2006-2016 et testé sur 2017-2025, H3 calée sur 2017-2022 et testée sur 2023-2025, sur tout le Grand Est. Attention : 2 départements sur 10 ont des feux en 2017 et 2018, et les Vosges font 323 des 615 feux de 2017-2025
 
 À demander à la prof :
 - les dates des rendus intermédiaires, et des séances S3 et S4 de l'UE01.B
@@ -123,15 +123,15 @@ Travail :
 | Date | Séance | Livrable | État |
 |---|---|---|---|
 | lun 16/11 | lancement, la commande | analyse individuelle (exo 1), analyse globale | fait |
-| mar 17/11 | les sources | fiches d'identité, inventaire (exo 2) ; matrice et journal (exo 3) | fait, sauf la partie A de l'exo 3 de Franck |
+| mar 17/11 | les sources | fiches d'identité, inventaire (exo 2) ; matrice et journal (exo 3) | fait ; la partie A de l'exo 3 de Franck est approuvée, à fusionner (#80) |
 | mer 18/11 | qualité | profil, 3 règles en tests, rapport de qualité | fait (#49, #67) |
-| jeu 19/11 | UE01.B séances 1 et 2 | diagnostic + objectifs SMART, puis `kpi/02_fiches_indicateurs.md` | fait : 4 objectifs, 4 fiches, jeu v0 ; diagnostic en relecture (#95) |
+| jeu 19/11 | UE01.B séances 1 et 2 | diagnostic + objectifs SMART, puis `kpi/02_fiches_indicateurs.md` | fait : 4 objectifs, 4 fiches, jeu v0, diagnostic (#95) |
 | fin de semaine | | premier squelette du pipeline + tests (V1) | fait : récupération, qualité et nettoyage de toutes les sources |
 | ? | UE01.B S3, FOAD, S4 | plan de mesure, jeu d'indicateurs v1, classement + ROI | dates inconnues |
 | mar 8/12 | UE01.A S4 | | |
-| mer 9/12 | UE01.A S5 + FOAD 2 | modèle en étoile historisé et testé | en relecture (#90) |
+| mer 9/12 | UE01.A S5 + FOAD 2 | modèle en étoile historisé et testé | fait (#90) ; Power BI à brancher dessus (#76) |
 | jeu 10/12 | UE01.A S6 | finalisation | |
-| ven 11/12 | | réponse au SDIS | |
+| ven 11/12 | | réponse au SDIS | premier jet en relecture (#105) |
 
 UE01.B, ce que chacun doit rendre dans `kpi/` :
 1. en binôme, le diagnostic : stratégie, enjeu, objectif, action, chacun marqué établi ou supposé, plus une hypothèse stratégique et son verdict
