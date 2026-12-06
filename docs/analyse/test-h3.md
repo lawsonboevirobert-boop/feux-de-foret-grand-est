@@ -131,7 +131,8 @@ Grand Est, test 2023-2025, 123 départs :
 ### Ce que ça change
 
 - **pour le SDIS :** le FWI seul reste la meilleure règle qu'on peut tirer des données publiques. Le calendrier et les essences n'aident pas à choisir les jours de renfort
-- **la vraie question est le nombre de jours :** avec un seuil fixe, le FWI seul donne 14 jours en 2023, aucun en 2024 et 5 en 2025, pour un budget supposé de 20. La suite : tester un plafond de jours par saison, ou un seuil revu chaque année sur les dernières saisons (Q4), avec un protocole figé de la même façon avant le test
+- **la vraie question est le nombre de jours :** aucun des deux seuils fixes ne tient le budget supposé de 20 jours d'une année à l'autre. Le FWI seul donne 14 jours en 2023, aucun en 2024 et 5 en 2025 ; la règle combinée 59, 13 et 33. Un plafond de jours par saison et un seuil revu chaque année sur les dernières saisons sont testés dans [`budget-jours-q4.md`](budget-jours-q4.md) (Q4, #102), avec un protocole figé de la même façon avant le calcul
+- **une piste pour l'historique, sans toucher au test figé :** le compter en part des feux de la région plutôt qu'en nombre. Il ne suivrait plus la hausse de la saisie (proposition de Firas sur #99)
 - **pour `kpi/` :** l'objectif SMART n'est pas atteint (H3 n'est pas validée), ce qui est un résultat. La valeur de départ du KPI devient 23 sur 123 (19 %) avec le FWI du pipeline. Mise à jour dans une PR à part
 - **l'historique n'est pas jeté :** il dit où partent les feux saisis (Q1, secteurs prioritaires de Firas), pas quel jour
 
