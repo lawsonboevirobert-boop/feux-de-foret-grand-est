@@ -11,7 +11,7 @@ Vous nous avez posé deux questions : où concentrer vos moyens contre les dépa
 - Déclenchez le renfort sur l'indice FWI, avec un seuil recalé chaque hiver et un plafond de jours par saison. Parmi les règles testées qui tiennent le budget chaque saison, c'est celle qui couvre le plus de départs.
 - Un seuil propre au Bas-Rhin n'apporte rien : gardez le seuil régional.
 - Ajouter le calendrier, l'historique des secteurs ou la part de résineux ne choisit pas mieux les jours.
-- Placez les moyens fixes sur les 10 communes où les départs se concentrent : 27 % des départs pour 8,3 % de la surface.
+- Placez les moyens fixes sur les 10 communes où les départs se concentrent : 27 % des départs de mars à octobre pour 8,3 % de la surface.
 - Mettez la prévention sur les causes involontaires (travaux, particuliers), et faites renseigner la cause des feux : elle manque pour 87 % d'entre eux.
 - Même bien réglé, le renfort couvrira environ un départ sur six. Le reste se joue dans la prévention et l'intervention toute l'année.
 
@@ -65,9 +65,12 @@ Nous avons testé une règle qui ajoute au FWI le type de jour (week-end, féri�
 
 ## 3. Où placer les moyens fixes
 
-Dans le Bas-Rhin, les 10 communes qui avaient eu le plus de départs sur 2020-2023 ont reçu 3 des 11 départs de 2024-2025 (27 %), alors qu'elles font 8,3 % de la surface du département. C'est là qu'un guet ou des patrouilles prépositionnées couvrent le plus de départs par hectare surveillé.
+Dans le Bas-Rhin, les 10 communes qui avaient eu le plus de départs sur 2020-2023 ont reçu 3 des 11 départs de mars à octobre 2024-2025 (27 %), alors qu'elles font 8,3 % de la surface du département. C'est là qu'un guet ou des patrouilles prépositionnées couvrent le plus de départs par hectare surveillé.
 
-- la liste se refait avant chaque saison, avec une règle écrite à l'avance (nombre de départs, puis surface brûlée). Pour 2027, elle se classe sur les saisons 2020 à 2025
+Pour 2027, avec la même règle, classées sur les départs de mars à octobre 2020 à 2025 : Haguenau (8 départs), Strasbourg (4), Mertzwiller (3), puis Plaine, Niederbronn-les-Bains, Kutzenhausen, Saverne, Saulxures et Albé (2 chacune), et Wangenbourg-Engenthal (1). Elles font 8,6 % de la surface du département.
+
+- la liste se refait avant chaque saison, avec une règle écrite à l'avance : le nombre de départs, puis la surface brûlée, puis le code commune en cas d'égalité
+- elle ne donne qu'un nombre de départs par commune sur six saisons, sans date ni cause
 - le chiffre repose sur 11 départs : il faut le confirmer sur 2026 et 2027 avant d'y engager des moyens lourds
 - garder la liste sous 10 % de la surface du département (environ 48 000 ha), sinon le gain par hectare disparaît
 
