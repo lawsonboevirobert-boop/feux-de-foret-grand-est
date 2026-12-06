@@ -58,7 +58,7 @@ Un FWI de 20 correspond à un jour « modéré » plutôt bas : dans le Bas-Rhin
 
 ### Un seuil régional suffit
 
-Nous avons calé un seuil sur le Bas-Rhin seul et l'avons comparé au seuil régional sur 2017-2025. Il couvre 35 des 63 départs du département, contre 39 pour le seuil régional, avec un peu moins de jours (40 contre 44 par saison). Rapportées aux jours utilisés, les deux règles font pareil. Rien ne justifie un seuil propre.
+Nous avons calé sur 2006-2016 un seuil pour le Bas-Rhin seul, et l'avons comparé au seuil régional sur 2017-2025. Il couvre 35 des 63 départs du département, contre 39 pour le seuil régional, avec un peu moins de jours (40 contre 44 par saison). Rapportées aux jours utilisés, les deux règles font pareil. Rien ne justifie un seuil propre.
 
 ### Ajouter d'autres variables ne choisit pas mieux les jours
 
@@ -85,7 +85,7 @@ Quand la cause d'un feu est connue, elle est involontaire (travaux, particuliers
 
 ## 5. Le Bas-Rhin comparé au Grand Est et à la France
 
-- Dans le Grand Est, 735 feux de forêt ont été saisis dans la BDIFF de 2006 à 2025, dont la moitié dans les Vosges. Le Bas-Rhin en compte 83, sur 8 années renseignées ; les 12 autres n'ont aucun feu saisi, ce qui ne veut pas dire zéro feu. À surface de forêt égale, il a 0,54 feu par an pour 10 000 ha, 3e des 10 départements après les Vosges (0,80) et les Ardennes (0,66).
+- Dans le Grand Est, 735 feux de forêt ont été saisis dans la BDIFF de 2006 à 2025, dont la moitié dans les Vosges. Le Bas-Rhin en compte 83, sur 8 années renseignées ; les 12 autres n'ont aucun feu saisi, ce qui ne veut pas dire zéro feu. À surface de forêt égale, il a 0,54 feu par année renseignée pour 10 000 ha, 3e des 10 départements après les Vosges (0,80) et les Ardennes (0,66). Ce classement dépend aussi de la saisie : 8 années renseignées dans le Bas-Rhin, 15 dans les Vosges.
 - En France, côté danger météo, de juin à septembre 2024-2026, la Météo des forêts a classé le Bas-Rhin « modéré » ou plus 59 jours sur 360 (16 %), contre 29 % pour le département médian. Il est 80e sur 96, et n'a eu que 6 jours « élevé », contre 18 pour le département médian.
 - En France, côté interventions, vos équipes interviennent sur plus de feux de végétation que la plupart des SIS : 531 par an en moyenne de 2020 à 2024, 24e sur 97 (médiane : 374). Ces interventions comptent aussi les champs, talus et broussailles, et la BDIFF n'en garde qu'une petite part (22 feux de forêt saisis en 2020, pour 785 interventions sur des feux de végétation).
 
