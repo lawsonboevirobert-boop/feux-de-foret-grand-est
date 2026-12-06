@@ -15,7 +15,7 @@ data/raw/            data/processed/                  data/processed/
 
 - **Étape 1, nettoyer :** chaque source est lue, corrigée (formats, codes, dates) et contrôlée avec ses règles. Une ligne reste une ligne de la source : un feu reste un feu, un bulletin reste un bulletin.
 - **Étape 2, consolider :** on croise les tables propres pour fabriquer les tables de travail demandées dans #37.
-- Le brut ne se touche jamais. On peut tout refaire depuis `data/raw/` avec une seule commande : `python -m src.nettoyage`.
+- Le brut ne se touche jamais. On peut tout refaire depuis `data/raw/` avec une seule commande : `python -m src.nettoyage`. S'il y a plusieurs exports BDIFF sous `data/raw/bdiff/` (par ex. un ancien export du 67), le nettoyage s'arrête au lieu d'en prendre un au hasard : on donne le bon avec `python -m src.nettoyage --bdiff CHEMIN`. Les messages s'écrivent en UTF-8, même dans une console Windows qui ne l'est pas.
 - Relancer deux fois donne le même résultat (pas de ligne en double).
 - Chaque étape passe par la **barrière de qualité** de `src/qualite` (#49) : une règle bloquante en échec arrête tout, une alerte est comptée dans le rapport.
 - À chaque lancement, un rapport : lignes lues, gardées, marquées, par règle et par source.
@@ -141,7 +141,7 @@ Une ligne par jour et par département du Grand Est, de 2006 à 2026.
 | statut BDIFF | règle P1 | jamais : « renseigné » ou « non renseigné » |
 | week-end, férié, vacances | `calendrier.csv` | vacances avant 2017-2018 |
 
-**FWI moyen d'un département** (décidé avec Franck, #58) : moyenne sur ses communes, chaque commune comptée une fois avec la valeur de sa maille. Une maille qui couvre beaucoup de communes pèse donc plus. La fiche Copernicus avait pris la moyenne des 24 mailles du Bas-Rhin : les chiffres seront recalculés. **Mis à jour le 22/11 (#61)** : pondérée par la surface de forêt de chaque commune (`fwi_moyen`), la moyenne simple gardée à côté (`fwi_moyen_simple`).
+**FWI moyen d'un département** (Franck et Firas, #58, pondération proposée par Denis sur #61, journal du 22/11) : moyenne sur ses communes, chaque commune avec la valeur de sa maille, pondérée par sa surface de forêt (`fwi_moyen`, avec `foret_commune.csv`). La moyenne simple, chaque commune comptée une fois, reste à côté pour vérifier (`fwi_moyen_simple`). Codé dans #91. La fiche Copernicus avait pris la moyenne des 24 mailles du Bas-Rhin : les chiffres seront recalculés.
 
 ### Pour plus tard, à décider avec Franck
 
@@ -189,7 +189,7 @@ Réponses de Franck sur #58 (19/11), reprises dans le plan :
 
 - format : CSV
 - table commune → maille : Franck la fait, avec le centre de la commune
-- FWI moyen d'un département : moyenne sur les communes, chaque commune avec la valeur de sa maille
+- FWI moyen d'un département : moyenne sur les communes, chaque commune avec la valeur de sa maille, pondérée par sa surface de forêt (changé le 22/11 après la relecture de Denis sur #61)
 - jours fériés, calendrier scolaire et FIRMS : ajoutés au script de récupération dans #37
 
 Reste ouvert :

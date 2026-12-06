@@ -37,7 +37,10 @@ def trouver_csv(dossier=RACINE / "data" / "raw" / "bdiff"):
         sys.exit("pas de CSV BDIFF dans data/raw/bdiff/ : lancer d'abord la récupération (#38)")
     if len(candidats) > 1:
         liste = "\n".join(f"  {c}" for c in candidats)
-        sys.exit(f"plusieurs exports BDIFF, donner le chemin de celui à contrôler :\n{liste}")
+        sys.exit(
+            f"plusieurs exports BDIFF, donner le chemin de celui à prendre :\n{liste}\n"
+            "  python -m src.qualite CHEMIN, ou python -m src.nettoyage --bdiff CHEMIN"
+        )
     return candidats[0]
 
 
