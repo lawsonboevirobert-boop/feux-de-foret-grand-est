@@ -48,6 +48,7 @@ Testée sur les saisons 2017 à 2025 avec 20 jours par saison :
 - avec le seuil recalé et le plafond, vous ne dépassez jamais le budget, et les jours retenus ont 2,7 fois plus de départs que des jours pris au hasard
 - les saisons fraîches (2021, 2024) n'ont aucun jour au-dessus du seuil : le budget n'est pas dépensé ces années-là
 - le résultat est le même avec 10 ou 30 jours par saison
+- avec 20 jours, un été chaud épuise le budget dès juillet : le 09/07 en 2020, le 11/07 en 2023. Il ne reste alors plus de renfort pour le pic d'août et de septembre. Sur 2017-2025, 157 départs tombent un jour au-dessus du seuil mais après l'épuisement du budget, plus que les 97 couverts. Votre budget réel (partie 7) est donc le chiffre qui change le plus le résultat
 
 Pour 2027, le seuil se recale sur les saisons 2016 à 2026. Le dernier seuil calculé, celui de 2025, est un FWI de 20,4.
 
