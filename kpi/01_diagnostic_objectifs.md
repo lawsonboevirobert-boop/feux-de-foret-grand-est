@@ -151,7 +151,7 @@ Le SMART critère par critère :
 
 - **Spécifique :** les départs de cause connue du Grand Est, regroupés en 4 leviers (involontaire, malveillance, accidentelle, naturelle)
 - **Mesurable :** la part involontaire, et le taux de cause renseignée à côté
-- **Atteignable :** sur les données BDIFF, les sous-ensembles donnent déjà entre 57 % et 62 % (kpi/02). Le vrai test, ce sont les causes du SDIS 67 si on les reçoit (#41) : elles seront jugées avec la même règle, sans la changer
+- **Atteignable :** sur les données BDIFF, les sous-ensembles donnent déjà entre 57 % et 63 % (kpi/02). Le vrai test, ce sont les causes du SDIS 67 si on les reçoit (#41) : elles seront jugées avec la même règle, sans la changer
 - **Réaliste :** tout se calcule avec `feux.csv`. Le 67 seul n'a que 13 causes connues : il est donné pour information, pas comme preuve
 - **Temporel :** le rendu du 11/12/2026. La BDIFF 2026 ne sort qu'en 2027
 

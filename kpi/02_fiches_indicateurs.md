@@ -153,11 +153,11 @@ Chiffres recalculés le 20/11/2026 sur `feux.csv` (736 feux dont 1 doublon proba
 | sans les Ardennes | 67 | 38 (57 %) | 11 (16 %) | 17 (25 %) | 1 (1 %) |
 | feux de 1 ha ou plus | 36 | 21 (58 %) | 6 (17 %) | 9 (25 %) | 0 |
 | feux de moins de 1 ha | 61 | 37 (61 %) | 13 (21 %) | 9 (15 %) | 2 (3 %) |
-| 2019-2025 | 80 | 50 (62 %) | 15 (19 %) | 13 (16 %) | 2 (2 %) |
+| 2019-2025 | 80 | 50 (63 %) | 15 (19 %) | 13 (16 %) | 2 (3 %) |
 | 2006-2018 | 17 | 8 (47 %) | 4 (24 %) | 5 (29 %) | 0 |
 | 67 seul (information) | 13 | 5 (38 %) | 3 (23 %) | 5 (38 %) | 0 |
 
-- **Ce qui change :** presque rien sur les sous-ensembles qui passent le plancher : entre 57 % et 62 %. Seul 2006-2018 descend à 47 %, mais avec 17 causes connues, sous le plancher
+- **Ce qui change :** presque rien sur les sous-ensembles qui passent le plancher : entre 57 % et 63 %. Seul 2006-2018 descend à 47 %, mais avec 17 causes connues, sous le plancher
 - **Ce qui ne change pas :** la cause involontaire est la première partout où on a assez de causes
 - **Décision :** on garde le Grand Est 2006-2025 comme valeur de départ, et les sous-ensembles servent de test. Le 67 seul ne se lit pas : 13 causes
 
@@ -183,7 +183,7 @@ Chiffres recalculés le 20/11/2026 sur `feux.csv` (736 feux dont 1 doublon proba
 - **Accepted :** les catégories sont celles de la BDIFF, que le SDIS connaît. Le regroupement en leviers est à valider avec eux (#41)
 - **Credible :** faible tant que 87 % des causes manquent. Il devient crédible seulement parce que la part involontaire tient dans tous les sous-ensembles qui passent le plancher
 - **Easy :** oui, un comptage sur `feux.csv`
-- **Robust :** bon sur le Grand Est (entre 57 % et 62 %), mauvais sur le 67 seul (13 causes) et avant 2019 (17 causes)
+- **Robust :** bon sur le Grand Est (entre 57 % et 63 %), mauvais sur le 67 seul (13 causes) et avant 2019 (17 causes)
 
 ### Garde-fous
 
