@@ -118,9 +118,12 @@ Précision = DIVIDE ( [Jours de renfort avec feu], [Jours de renfort] )
 // format : pourcentage. Garde-fou : part des jours de renfort avec au moins un feu
 
 Jours au-dessus du seuil 2024-2026 =
+-- 2026 comprise, de juin à septembre (en 2026 les bulletins ont commencé le 28 mai)
 VAR s = [Seuil choisi]
-RETURN CALCULATE ( COUNTROWS ( MeteoForets ), MeteoForets[Niveau] >= s )
-// contexte : combien de jours le seuil aurait déclenché, 2026 compris
+RETURN CALCULATE ( COUNTROWS ( MeteoForets ), MeteoForets[Niveau] >= s,
+    Calendrier[Période Météo des forêts] = "Juin à septembre" ) + 0
+// la seule mesure qui montre 2026 sur la page Décision : la BDIFF 2026 n'existe pas, mais les bulletins oui.
+// Niveau « modéré », Bas-Rhin : 59 jours (0 en 2024, 5 en 2025, 54 en 2026), comme dans la réponse au SDIS
 
 // ---------- Que fait-on ? Où renforcer ----------
 
@@ -170,3 +173,15 @@ RETURN IF ( ISBLANK ( [Nb feux] ), BLANK (), COUNTROWS ( FILTER ( Calendrier,
 
 Précision (FWI) = DIVIDE ( [Jours de renfort avec feu (FWI)], [Jours de renfort (FWI)] )
 // format : pourcentage. Seuil 23,0 et années 2023 à 2025 : 14 jours sur 19 (74 %)
+
+// ---------- 2026 ----------
+
+Message 2026 =
+-- s'affiche seulement quand 2026 est choisie dans le segment des années
+IF (
+    ISFILTERED ( Calendrier[Année] ) && 2026 IN VALUES ( Calendrier[Année] ),
+    "2026 n'a pas encore de feux : la BDIFF ne diffuse pas les années en cours de saisie, 2026 sortira en 2027. "
+        & "La Météo des forêts (juin à septembre) et le FWI (jusqu'en août) couvrent 2026.",
+    ""
+)
+// texte : une carte sans cadre dans la colonne de gauche de chaque page. Vide le reste du temps

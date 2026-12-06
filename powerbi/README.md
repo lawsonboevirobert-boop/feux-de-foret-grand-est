@@ -93,7 +93,7 @@ Affichage > Thèmes > Parcourir les thèmes > `theme_hetic.json`.
 Sur chaque page, la même grille (1 280 x 720, marges de 16 px, lecture en Z) :
 
 - un bandeau vert en haut : le message de la page, et dessous une ligne qui dit comment la lire (source, période, ce que veut dire une case vide)
-- à gauche, les segments en liste déroulante, et les sources en bas
+- à gauche, les segments en liste déroulante, et les sources en bas. Quand 2026 est choisie, un message y explique pourquoi les feux manquent (mesure `Message 2026`)
 - en haut, 4 indicateurs en gros chiffres ; en dessous, les graphiques et les tableaux
 - chaque visuel dans une carte blanche aux coins arrondis, sur un fond gris clair
 - uniquement du vert : les barres ont un dégradé, vert pâle pour les petites valeurs, vert foncé pour les grandes. Chaque barre affiche sa valeur, donc la couleur ne porte jamais seule l'information
@@ -125,7 +125,7 @@ Titre : **Au niveau « modéré », 9 jours de renfort sur 10 n'ont eu aucun feu
 
 - segment : `Seuil[Niveau de déclenchement]` en sélection unique, plus le département
 - 4 cartes : `Jours de renfort`, `Taux couverts (Météo des forêts)`, `Précision`, `Jours de renfort sans feu`
-- tableau par `Departements[Département]` : `Jours de renfort`, `Feux couverts`, `Feux pendant la publication`, `Précision`
+- tableau par `Departements[Département]` : `Jours de renfort`, `Feux pendant la publication`, `Feux couverts`, `Taux couverts (Météo des forêts)`, `Précision`, et `Jours au-dessus du seuil 2024-2026` (« Jours, avec 2026 », juin à septembre) : la seule colonne qui montre les bulletins de 2026
 - carte : `Secteurs prioritaires 67, 2024-2025` (27,3 %, toujours sur le Bas-Rhin et 2024-2025, quels que soient les segments) + tableau des communes du Bas-Rhin : `Communes[Commune]`, `Secteur 2020-2023` (classés sur 2020-2023, mesurés en 2024-2025), `Dans la liste 2027` (la liste de la réponse au SDIS), `Feux saisis dans le Bas-Rhin`
 
 ### Page 4 · FWI
@@ -200,7 +200,7 @@ Si un chiffre ne colle pas : vérifier d'abord les relations (page 17 du guide),
 - les jours de renfort FWI sont comptés en jours (un seul seuil pour la région), et ceux de la Météo des forêts en jours x département : les deux ne s'additionnent pas
 - la page FWI applique un seuil fixe. La règle recommandée pour Q4 (seuil recalé chaque hiver, plafond de 20 jours) n'y est pas : ses résultats sont dans `docs/analyse/budget-jours-q4.md`
 - le FWI de Copernicus s'arrête au 31/08/2026 : Copernicus a cessé de mettre ce jeu de données à jour le 16/11/2026 (message du serveur au téléchargement du 06/12/2026). Les jours de septembre et d'octobre 2026 ne sont donc pas comptés
-- 2026 n'a pas encore de feux : la BDIFF ne publie une année que l'année suivante. Les jours de renfort 2026 s'affichent, pas les départs couverts
+- 2026 n'a pas encore de feux : le site de la BDIFF indique que « les années en cours de saisie ne sont pas diffusées » (vérifié le 06/12/2026). 2026 sortira en 2027. Ce qui couvre 2026 : la Météo des forêts (juin à septembre, colonne « Jours, avec 2026 » de la page Décision) et le FWI (jusqu'en août, page FWI). Les interventions 2026 du SDIS sont demandées dans #41
 - `Taux couverts (Météo des forêts)` n'est pas le taux de départs couverts de la fiche indicateur (`kpi/02`, #75) : ici c'est la Météo des forêts, juin à septembre 2024-2025 (20 %) ; dans la fiche, c'est le FWI, toute l'année, test 2023-2025 (19 %), sur la page FWI
 - `Évolution vs N-1` ne compare que les départements renseignés les deux années (règle P1). Elle est vide si aucun ne l'est
 - Power Query ne nettoie plus rien : il lit l'étoile du pipeline, qui applique les règles (B3, B9, P1). Deux calculs restent dans Power Query : le FWI moyen du Grand Est (le même que `fwi_grand_est` dans `src/h3/regle.py` : les jours de renfort de la partie 5 retombent exactement) et le niveau de la Météo des forêts du jour de chaque feu
