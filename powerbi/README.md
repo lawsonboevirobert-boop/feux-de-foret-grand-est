@@ -90,7 +90,14 @@ Clic droit sur la table `Incendies` > Nouvelle mesure, puis coller chaque mesure
 
 Affichage > Thèmes > Parcourir les thèmes > `theme_hetic.json`.
 
-Sur chaque page : le titre donne le message, une ligne dessous dit comment lire la page (source, période, ce que veut dire une case vide), les segments sont à gauche, les cartes KPI en haut, le détail en bas (lecture en Z). Les barres affichent leur valeur. Orange pour un seul élément à signaler.
+Sur chaque page, la même grille (1 280 x 720, marges de 16 px, lecture en Z) :
+
+- un bandeau vert en haut : le message de la page, et dessous une ligne qui dit comment la lire (source, période, ce que veut dire une case vide)
+- à gauche, les segments en liste déroulante, et les sources en bas
+- en haut, 4 indicateurs en gros chiffres ; en dessous, les graphiques et les tableaux
+- chaque visuel dans une carte blanche aux coins arrondis, sur un fond gris clair
+- uniquement du vert : les barres ont un dégradé, vert pâle pour les petites valeurs, vert foncé pour les grandes. Chaque barre affiche sa valeur, donc la couleur ne porte jamais seule l'information
+- les tableaux ont un en-tête vert et des colonnes qui remplissent la largeur
 
 ### Page 1 · Synthèse (Où en est-on ?)
 
@@ -100,15 +107,15 @@ Titre : **735 feux saisis dans le Grand Est depuis 2006, dont la moitié dans le
 - 4 cartes : `Nb feux`, `Évolution vs N-1` (titre tiré de la mesure `Titre évolution` : « Évolution 2025 / 2024 » sans année choisie), `Surface brûlée (ha)`, `Part hors juin-septembre`
 - histogramme : `Nb feux` par `Calendrier[Année]`. Les trous sont des années non renseignées : l'écrire dans le sous-titre du visuel
 - carte : `Departements[Lieu]`, taille = `Nb feux`
-- barres horizontales triées : `Nb feux` par `Departements[Département]`, le Bas-Rhin en orange
+- barres horizontales triées : `Nb feux` par `Departements[Département]`
 
 ### Page 2 · Analyse (Pourquoi ?)
 
 Titre : **43 % des feux partent hors de juin à septembre, quand la Météo des forêts n'est pas publiée**
 
 - segments : année, département
-- histogramme : `Nb feux` par `Calendrier[Mois]` (mars-avril en orange)
-- barres : `Nb feux` par `Incendies[Niveau Météo des forêts]` (juin 2024 à 2025 seulement, le dire dans le sous-titre)
+- histogramme : `Nb feux` par `Calendrier[Mois]` (mars et avril : beaucoup de feux, pas encore de bulletin)
+- barres : `Feux pendant la publication` par `Incendies[Niveau du jour]` : seulement les feux partis un jour de bulletin (37 faible, 8 modéré, 1 élevé), sinon les 689 feux sans bulletin écrasent le graphique
 - barres triées : `Nb feux` par `Causes[Cause]`, avec la carte `Part cause connue` à côté (13 %)
 - ne jamais mettre la cause dans un visuel par commune
 
@@ -119,7 +126,7 @@ Titre : **Au niveau « modéré », 9 jours de renfort sur 10 n'ont eu aucun feu
 - segment : `Seuil[Niveau de déclenchement]` en sélection unique, plus le département
 - 4 cartes : `Jours de renfort`, `Taux couverts (Météo des forêts)`, `Précision`, `Jours de renfort sans feu`
 - tableau par `Departements[Département]` : `Jours de renfort`, `Feux couverts`, `Feux pendant la publication`, `Précision`
-- carte : `Part dans les secteurs prioritaires` + tableau `Communes[Commune]`, `Secteur prioritaire 67` (classés sur 2020-2023, mesurés en 2024-2025), `Liste 2027` (la liste de la réponse au SDIS), `Nb feux`, à lire avec le Bas-Rhin choisi
+- carte : `Secteurs prioritaires 67, 2024-2025` (27,3 %, toujours sur le Bas-Rhin et 2024-2025, quels que soient les segments) + tableau des communes du Bas-Rhin : `Communes[Commune]`, `Secteur 2020-2023` (classés sur 2020-2023, mesurés en 2024-2025), `Dans la liste 2027` (la liste de la réponse au SDIS), `Feux saisis dans le Bas-Rhin`
 
 ### Page 4 · FWI
 
