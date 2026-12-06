@@ -27,9 +27,9 @@ let
     AjoutNom = Table.ExpandTableColumn(Fusion, "Cog", {"LIBELLE"}, {"Commune"}),
     AjoutPrioritaire = Table.AddColumn(AjoutNom, "Secteur prioritaire 67", each List.Contains(Secteurs2020a2023, [Code commune]), type logical),
     AjoutListe2027 = Table.AddColumn(AjoutPrioritaire, "Liste 2027", each List.Contains(Liste2027, [Code commune]), type logical),
-    // les mêmes en texte pour les tableaux : « oui », ou vide
-    AjoutTexteSecteur = Table.AddColumn(AjoutListe2027, "Secteur 2020-2023", each if [Secteur prioritaire 67] then "oui" else "", type text),
-    AjoutTexteListe = Table.AddColumn(AjoutTexteSecteur, "Dans la liste 2027", each if [Liste 2027] then "oui" else "", type text),
+    // les mêmes en texte pour les tableaux : « oui » ou « non »
+    AjoutTexteSecteur = Table.AddColumn(AjoutListe2027, "Secteur 2020-2023", each if [Secteur prioritaire 67] then "oui" else "non", type text),
+    AjoutTexteListe = Table.AddColumn(AjoutTexteSecteur, "Dans la liste 2027", each if [Liste 2027] then "oui" else "non", type text),
     Final = Table.TransformColumnTypes(AjoutTexteListe, {{"Commune", type text}})
 in
     Final
