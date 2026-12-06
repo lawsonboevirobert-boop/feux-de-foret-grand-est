@@ -1,6 +1,6 @@
 # Tableau de bord Power BI (UE01.C)
 
-Le tableau de bord du SDIS 67, en projet Power BI (`.pbip`) : le modèle, les requêtes, les mesures et les 5 pages sont en fichiers texte, lisibles et relus dans git comme le reste du dépôt.
+Le tableau de bord du SDIS 67, en projet Power BI (`.pbip`) : le modèle, les requêtes, les mesures et les 6 pages sont en fichiers texte, lisibles et relus dans git comme le reste du dépôt.
 
 Power BI lit le modèle en étoile du pipeline (`data/processed/etoile/`, #76) : les règles de nettoyage ne sont écrites qu'à un seul endroit, dans `src/`. Seul le nom des communes vient encore du COG brut, pour l'affichage.
 
@@ -8,7 +8,7 @@ Power BI lit le modèle en étoile du pipeline (`data/processed/etoile/`, #76) :
 |---|---|
 | `projet/TableauDeBord-SDIS67.pbip` | **le projet à ouvrir dans Power BI Desktop** |
 | `projet/TableauDeBord-SDIS67.SemanticModel/` | le modèle : tables, colonnes, mesures, relations, requêtes Power Query (format TMDL) |
-| `projet/TableauDeBord-SDIS67.Report/` | le rapport : les 5 pages et leurs visuels (format PBIR) |
+| `projet/TableauDeBord-SDIS67.Report/` | le rapport : l'accueil, les 5 pages numérotées et leurs visuels (format PBIR) |
 | `fiche-cadrage.md` | la fiche de cadrage du guide, remplie : décideur, décision, 3 questions, KPI, sources |
 | `requetes/`, `mesures.dax` | les mêmes requêtes et mesures en copie lisible, pour les relire ou les refaire à la main (parties 1 à 3) |
 | `theme_hetic.json` | le thème aux couleurs HETIC |
@@ -98,6 +98,17 @@ Sur chaque page, la même grille (1 280 x 720, marges de 16 px, lecture en Z) :
 - chaque visuel dans une carte blanche aux coins arrondis, sur un fond gris clair
 - uniquement du vert : les barres ont un dégradé, vert pâle pour les petites valeurs, vert foncé pour les grandes. Chaque barre affiche sa valeur, donc la couleur ne porte jamais seule l'information
 - les tableaux ont un en-tête vert et des colonnes qui remplissent la largeur
+- aucune case vide : chaque carte et chaque colonne de taux passe par une mesure « (texte) », qui donne la valeur au format français, ou un mot qui dit pourquoi elle manque (« publié en 2027 », « aucun feu saisi », « trop peu de causes », « aucun feu », « aucun jour », « non comparable »). Un vrai zéro s'affiche 0 (une année renseignée sans feu au bulletin, par exemple)
+- un bouton « Accueil » en haut à droite de chaque page (Ctrl+clic dans Power BI Desktop, clic simple une fois publié)
+
+### Accueil (pour la direction)
+
+Titre : **Saison des feux 2027 : où concentrer les moyens, et quand lancer le dispositif renforcé**
+
+- deux encadrés, « Quand lancer le renfort » et « Où placer les moyens fixes » : les recommandations de la réponse au SDIS (#105)
+- 4 chiffres : 62 jours de renfort sur 69 sans aucun feu au niveau « modéré » ; 23 départs sur 123 couverts en 19 jours avec le seuil de FWI de 23,0 (2023-2025) ; 27,3 % des départs 2024-2025 du Bas-Rhin dans les 10 secteurs prioritaires ; 8,3 % de la surface du département. Ces mesures sont fixées sur leur périmètre (mesures « Accueil : … »)
+- deux encadrés, « Contre quoi faire de la prévention » et « Ce qu'il faut pour chiffrer en euros »
+- 5 boutons vers les pages numérotées
 
 ### Page 1 · Synthèse (Où en est-on ?)
 
@@ -115,7 +126,7 @@ Titre : **43 % des feux partent hors de juin à septembre, quand la Météo des 
 
 - segments : année, département
 - histogramme : `Nb feux` par `Calendrier[Mois]` (mars et avril : beaucoup de feux, pas encore de bulletin)
-- barres : `Feux pendant la publication` par `Incendies[Niveau du jour]` : seulement les feux partis un jour de bulletin (37 faible, 8 modéré, 1 élevé), sinon les 689 feux sans bulletin écrasent le graphique
+- barres : `Feux un jour de bulletin` par `Incendies[Niveau du jour]` : seulement les feux partis un jour de bulletin (37 faible, 8 modéré, 1 élevé), sinon les 689 feux sans bulletin écrasent le graphique
 - barres triées : `Nb feux` par `Causes[Cause]`, avec la carte `Part cause connue` à côté (13 %)
 - ne jamais mettre la cause dans un visuel par commune
 
@@ -128,7 +139,7 @@ Titre : **Au niveau « modéré », 9 jours de renfort sur 10 n'ont eu aucun feu
 - tableau par `Departements[Département]` : `Jours de renfort`, `Feux pendant la publication`, `Feux couverts`, `Taux couverts (Météo des forêts)`, `Précision`, et `Jours au-dessus du seuil 2024-2026` (« Jours, avec 2026 », juin à septembre) : la seule colonne qui montre les bulletins de 2026
 - carte : `Secteurs prioritaires 67, 2024-2025` (27,3 %, toujours sur le Bas-Rhin et 2024-2025, quels que soient les segments) + tableau des communes du Bas-Rhin : `Communes[Commune]`, `Secteur 2020-2023` (classés sur 2020-2023, mesurés en 2024-2025), `Dans la liste 2027` (la liste de la réponse au SDIS), `Feux saisis dans le Bas-Rhin`
 
-### Page 4 · FWI
+### Page 4 · Seuil FWI
 
 Titre : **Un seuil de FWI fixe donne trop de jours de renfort les étés chauds, et aucun les étés humides**
 

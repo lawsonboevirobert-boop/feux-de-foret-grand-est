@@ -22,7 +22,8 @@ Surface brûlée (ha) = SUM ( Incendies[Surface (ha)] )
 Surface moyenne (ha) = DIVIDE ( [Surface brûlée (ha)], [Nb feux] )
 // format : 2 décimales
 
-Nb feux de 1 ha ou plus = CALCULATE ( [Nb feux], Incendies[Surface (ha)] >= 1 )
+Nb feux de 1 ha ou plus =
+IF ( ISBLANK ( [Nb feux] ), BLANK (), CALCULATE ( [Nb feux], Incendies[Surface (ha)] >= 1 ) + 0 )
 // on prend 1 ha et pas 100 ha : le plus gros feu du Grand Est fait 180 ha, et seuls 3 feux dépassent 100 ha
 
 Évolution vs N-1 =
@@ -88,7 +89,10 @@ RETURN IF ( n < 20, BLANK (), DIVIDE ( CALCULATE ( [Nb feux], Causes[Famille] = 
 Seuil choisi = SELECTEDVALUE ( Seuil[Niveau], 2 )
 // 2 = modéré si rien n'est choisi dans le segment
 
-Feux pendant la publication = CALCULATE ( [Nb feux], NOT ISBLANK ( Incendies[Niveau Météo des forêts] ) )
+Feux pendant la publication =
+-- 0 si la BDIFF est renseignée mais qu'aucun feu n'est parti un jour de bulletin ; vide si elle n'est pas renseignée
+IF ( ISBLANK ( [Bulletins renseignés] ), BLANK (),
+    CALCULATE ( [Nb feux], NOT ISBLANK ( Incendies[Niveau Météo des forêts] ) ) + 0 )
 // les feux partis un jour où la Météo des forêts était publiée (juin à septembre, depuis 2024)
 
 Feux couverts =
@@ -104,12 +108,14 @@ Taux couverts (Météo des forêts) = DIVIDE ( [Feux couverts], [Feux pendant la
 
 Jours de renfort =
 VAR s = [Seuil choisi]
-RETURN CALCULATE ( COUNTROWS ( MeteoForets ), MeteoForets[Niveau] >= s, MeteoForets[BDIFF renseignée] = TRUE () )
+RETURN IF ( ISBLANK ( [Bulletins renseignés] ), BLANK (),
+    CALCULATE ( COUNTROWS ( MeteoForets ), MeteoForets[Niveau] >= s, MeteoForets[BDIFF renseignée] = TRUE () ) + 0 )
 // en jours x département, seulement les années où la BDIFF est renseignée (donc pas 2026)
 
 Jours de renfort avec feu =
 VAR s = [Seuil choisi]
-RETURN CALCULATE ( COUNTROWS ( MeteoForets ), MeteoForets[Niveau] >= s, MeteoForets[Nb feux] > 0 )
+RETURN IF ( ISBLANK ( [Bulletins renseignés] ), BLANK (),
+    CALCULATE ( COUNTROWS ( MeteoForets ), MeteoForets[Niveau] >= s, MeteoForets[Nb feux] > 0 ) + 0 )
 
 Jours de renfort sans feu = [Jours de renfort] - [Jours de renfort avec feu]
 // les fausses alertes
@@ -185,3 +191,55 @@ IF (
     ""
 )
 // texte : une carte sans cadre dans la colonne de gauche de chaque page. Vide le reste du temps
+
+// ---------- Plus de case vide (07/12) ----------
+// Chaque indicateur affiché en carte ou en colonne de tableau a une version « (texte) » : la valeur au format français,
+// ou un mot qui dit pourquoi il n'y a pas de valeur (« publié en 2027 », « aucun feu saisi », « trop peu de causes »…).
+
+Bulletins renseignés =
+-- les jours de bulletin des départements et années où la BDIFF est renseignée : sans eux, rien ne se calcule
+CALCULATE ( COUNTROWS ( MeteoForets ), MeteoForets[BDIFF renseignée] = TRUE () )
+
+Feux un jour de bulletin =
+-- pour le graphique par niveau du jour : vide pour la catégorie « Pas de bulletin »
+CALCULATE ( [Nb feux], NOT ISBLANK ( Incendies[Niveau Météo des forêts] ) )
+
+Raison du vide =
+-- le mot qui remplace une case vide : on dit pourquoi il n'y a pas de valeur
+SWITCH (
+    TRUE (),
+    ISFILTERED ( Calendrier[Année] ) && MIN ( Calendrier[Année] ) = 2026, "publié en 2027",
+    ISBLANK ( [Nb feux] ), "aucun feu saisi",
+    "non calculable"
+)
+
+Surface des 10 secteurs prioritaires =
+-- part de la surface du Bas-Rhin couverte par les 10 secteurs classés sur 2020-2023 (fiche de Firas : 8,3 %)
+DIVIDE (
+    CALCULATE ( SUM ( Communes[Surface (ha)] ), Communes[Secteur prioritaire 67] = TRUE (), ALL ( Communes ) ),
+    CALCULATE ( SUM ( Communes[Surface (ha)] ), Communes[Code département] = "67", ALL ( Communes ) )
+)
+
+Accueil : jours sans feu au niveau modéré =
+-- niveau « modéré », juin à septembre 2024-2025, Grand Est
+VAR sans = CALCULATE ( [Jours de renfort sans feu], ALL ( Calendrier ), ALL ( Departements ), ALL ( Seuil ) )
+VAR tous = CALCULATE ( [Jours de renfort], ALL ( Calendrier ), ALL ( Departements ), ALL ( Seuil ) )
+RETURN sans & " sur " & tous
+
+Accueil : départs couverts par le FWI =
+-- seuil de 23,0 calé sur 2017-2022, testé sur 2023-2025, Grand Est (test-h3.md)
+VAR c = CALCULATE ( [Départs couverts (FWI)], Calendrier[Année] IN { 2023, 2024, 2025 }, ALL ( Departements ), ALL ( SeuilFWI ) )
+VAR n = CALCULATE ( [Nb feux], Calendrier[Année] IN { 2023, 2024, 2025 }, ALL ( Departements ) )
+RETURN c & " sur " & n
+
+Accueil : part involontaire =
+CALCULATE ( [Part involontaire (causes connues)], ALL ( Calendrier ), ALL ( Departements ), ALL ( Causes ) )
+
+// Les versions texte, toutes sur le même modèle. Exemple :
+
+Nb feux (texte) =
+-- Nb feux, ou le mot qui dit pourquoi il n'y a pas de valeur
+VAR v = [Nb feux]
+RETURN IF ( ISBLANK ( v ), [Raison du vide], FORMAT ( v, "#,0", "fr-FR" ) )
+
+// Les autres : Évolution vs N-1 (texte), Surface brûlée (ha) (texte), Part hors juin-septembre (texte), Part cause connue (texte), Nb causes connues (texte), Part involontaire (causes connues) (texte), Jours de renfort (texte), Taux couverts (Météo des forêts) (texte), Précision (texte), Jours de renfort sans feu (texte), Secteurs prioritaires 67, 2024-2025 (texte), Jours de renfort (FWI) (texte), Départs couverts (FWI) (texte), Taux couverts (FWI) (texte), Précision (FWI) (texte)
