@@ -116,6 +116,9 @@ def fait_jour_departement(jour):
     # fwi_moyen_simple arrive avec l'étape 5 (moyenne simple, pour vérifier la pondération par la forêt)
     table = jour.reindex(columns=colonnes).copy()
     table["niveau"] = table["niveau"].astype("Int64")  # sort en décimal du nettoyage (remarque de Denis, #76)
+    # les comptes aussi : 1 et pas 1.0 dans le CSV (remarque sur #108). Une case vide reste vide (P1)
+    for compte in ["nb_feux", "nb_detections_satellite", "nb_communes_detection"]:
+        table[compte] = table[compte].astype("Int64")
     return table.sort_values(["date", "departement"]).reset_index(drop=True)
 
 
