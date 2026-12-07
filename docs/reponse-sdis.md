@@ -9,6 +9,8 @@ Vous nous avez posé deux questions : où concentrer vos moyens contre les dépa
 ## 1. En bref
 
 - Déclenchez le renfort sur l'indice FWI, avec un seuil recalé chaque hiver et un plafond de jours par saison. Parmi les règles testées qui tiennent le budget chaque saison, c'est celle qui couvre le plus de départs.
+- Le FWI suit les feux réels : d'une année à l'autre, il monte et descend avec vos interventions sur des feux de végétation dans tout le Grand Est.
+- 2026 a été la saison la plus dangereuse depuis 2006 d'après le FWI. Préparez 2027 en supposant qu'une saison de ce type peut revenir.
 - Un seuil propre au Bas-Rhin n'apporte rien : gardez le seuil régional.
 - Ajouter le calendrier, l'historique des secteurs ou la part de résineux ne choisit pas mieux les jours.
 - Placez les moyens fixes sur les 10 communes où les départs se concentrent : 27 % des départs de mars à octobre pour 8,3 % de la surface.
@@ -51,6 +53,20 @@ Testée sur les saisons 2017 à 2025 avec 20 jours par saison :
 - avec 20 jours, un été chaud épuise le budget dès juillet : le 09/07 en 2020, le 11/07 en 2023. Il ne reste alors plus de renfort pour le pic d'août et de septembre. Sur 2017-2025, 157 départs tombent un jour au-dessus du seuil mais après l'épuisement du budget, plus que les 97 couverts. Votre budget réel (partie 7) est donc le chiffre qui change le plus le résultat
 
 Pour 2027, le seuil se recale sur les saisons 2016 à 2026. Le dernier seuil calculé, celui de 2025, est un FWI de 20,4.
+
+### Le FWI suit les saisons à feux
+
+Le nombre de feux de la BDIFF ne se compare pas d'une année à l'autre : selon l'année, entre 0 et 10 départements du Grand Est y saisissent leurs feux. Les statistiques des SIS, elles, comptent les feux de végétation de tous les départements chaque année. Sur les 13 années où elles en donnent le détail (2008, 2009 et 2014 à 2024) :
+
+- les saisons à FWI élevé sont celles qui ont le plus de feux de végétation : 2015, 2018 à 2020 et 2022 dépassent 5 000 feux dans le Grand Est, 2021 et 2024, saisons humides, restent sous 2 500 ;
+- le classement des années par FWI et par nombre de feux de végétation est presque le même : corrélation de rang de 0,87, et de 0,90 avec le nombre de jours au-dessus du seuil ;
+- le lien est plus faible pour le Bas-Rhin seul (0,58) : un seul département a moins de feux, et une année comme 2017 s'écarte.
+
+C'est une raison de plus de déclencher sur le FWI : il dit quelles saisons seront lourdes. Le choix des jours, lui, a été testé à part, plus haut.
+
+### 2026, la saison la plus dangereuse de la série
+
+De mars à août 2026, le FWI moyen du Grand Est atteint 14,5, contre 11,7 pour le record précédent (2020), et 50 jours dépassent le seuil de 23,0, contre 32 en 2020. Avec 20 jours de budget et ce seuil, le 20e jour serait tombé le 13 juillet. La Météo des forêts va dans le même sens : 54 jours « modéré » ou plus dans le Bas-Rhin de juin à septembre 2026, contre 5 en 2025. Le nombre de feux de 2026 ne sera connu qu'en 2027 : vos interventions de 2026 (partie 7) permettraient de vérifier cette saison dès maintenant.
 
 ### Si vous gardez la Météo des forêts
 
@@ -115,5 +131,6 @@ Tous les calculs sont dans le dépôt du projet et se refont avec les commandes 
 - le tableau de bord Power BI : [powerbi/README.md](../powerbi/README.md)
 - la règle de déclenchement et le budget : [budget-jours-q4.md](analyse/budget-jours-q4.md)
 - le test des autres variables : [test-h3.md](analyse/test-h3.md)
+- la comparaison des années, de 2006 à 2026 : [comparaison-annees.md](analyse/comparaison-annees.md)
 - les indicateurs et leurs garde-fous : [kpi/02_fiches_indicateurs.md](../kpi/02_fiches_indicateurs.md)
 - les choix faits en route et leurs raisons : [decisions.md](decisions.md)
