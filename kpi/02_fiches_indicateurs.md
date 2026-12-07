@@ -12,6 +12,7 @@ Une partie par membre, sur son objectif. Le jeu d'indicateurs v0 du groupe est �
 - **Objectif :** que les secteurs prioritaires captent une grosse part des départs tout en restant une petite part du département
 - **Objectif SMART :** Bas-Rhin, saisons 2026 et 2027 cumulées (1er mars au 31 octobre), et la suivante tant qu'on n'a pas 20 départs (plancher du jeu v0). Les 10 communes prioritaires, classées sur les 5 saisons renseignées de 2020 à 2025 (2020, 2022, 2023, 2024, 2025 ; 2021 est vide dans la BDIFF), reçoivent au moins 27 % des départs de feu de la BDIFF, en couvrant au plus 10 % de la surface du département
   - valeur de départ : **27 %** (3 départs sur 11 en 2024-2025, avec les 10 communes classées sur 2020-2023), pour 8,3 % de la surface
+  - marge d'erreur de la valeur de départ : **de 0 % à 50 %** (à 95 %, en tirant 10 000 fois des jours entiers ; de 10 % à 57 % avec l'intervalle de Wilson). Sur 11 départs, le taux ne se lit pas : c'est pour ça que l'objectif porte sur 2026 et 2027 cumulées, avec le plancher de 20 départs ([marges des KPI](../docs/analyse/marges-kpi.md), #114)
   - pourquoi 27 % : c'est la valeur de départ. Elle repose sur 11 feux, donc le but est de tenir ce niveau sur de nouvelles saisons, pas d'afficher un progrès. Une seule saison dans le 67 (5 à 10 départs) ne se lit pas : un feu de plus ou de moins bouge le taux de 15 à 20 points
   - au départ j'avais écrit 40 % sur une valeur de 42 %. Elle était fausse : pas de règle pour les égalités, et des feux hors saison comptés (voir la relecture de #60). Je garde la valeur obtenue avec la règle écrite avant le calcul, même si elle est plus basse
   - puis 33 % (4 sur 12) : le 2e feu de Haguenau du 13/08/2025 était compté. C'est un doublon probable (même commune, date, heure et surface, règle B3), repéré par le nettoyage dans `feux.csv` (#66). Sans lui : 3 sur 11 = 27 %. La liste des 10 communes ne change pas
@@ -71,7 +72,7 @@ Pourquoi la règle des égalités compte : sur 2020-2023, 7 communes ont au moin
 - **Accepted :** « part des départs dans les communes prioritaires » est simple à comprendre, mais la liste de communes est à valider avec le SDIS 67, qui connaît ses massifs
 - **Credible :** oui, maintenant que K, la période de classement, la saison et la règle des égalités sont écrits avant le calcul. Sans la règle des égalités, deux personnes pouvaient trouver deux valeurs différentes sur les mêmes données
 - **Easy :** oui, une fois `feux.csv` prêt : un comptage. La surface des communes est publique
-- **Robust :** fragile avec peu de feux. Avec la liste 2020-2023 : 2024 donne 0 sur 1 (le seul feu est à Niederbronn-les-Bains, hors liste), 2025 donne 3 sur 10. Une saison seule ne se lit pas (voir le seuil plancher)
+- **Robust :** fragile avec peu de feux. Avec la liste 2020-2023 : 2024 donne 0 sur 1 (le seul feu est à Niederbronn-les-Bains, hors liste), 2025 donne 3 sur 10. Une saison seule ne se lit pas (voir le seuil plancher). La marge de la valeur de départ va de 0 % à 50 % : il faut au moins 20 départs avant de conclure
 
 ### Garde-fou : part du département couverte par les secteurs prioritaires
 
