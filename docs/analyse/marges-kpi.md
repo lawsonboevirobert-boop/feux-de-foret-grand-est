@@ -8,7 +8,7 @@ Pour l'équipe, état au 07/12/2026 (#114). Calculs refaits par `python -m src.m
 - **Mon KPI** (taux de départs couverts) vaut 19 %, mais avec une marge **de 9,5 % à 28,8 %**. L'objectif de 23 % est à l'intérieur : avec 123 départs sur 3 saisons, un gain de 5 départs ne se distingue pas du hasard. C'est la vraie limite du test de H3, en plus du nombre de jours.
 - **Sur 9 saisons, mon KPI devient robuste.** Avec la règle recommandée par Q4, chaque saison de 2017 à 2025 est jugée avec un seuil qui ne l'a pas vue : 97 départs couverts sur 614 (15,8 %), marge **de 11,1 % à 20,8 %**, deux fois plus étroite. Dans les 8 variantes de calcul testées, la règle bat le hasard, borne basse comprise (partie 5).
 - **Le résultat de Franck est solide** : −10 %, entre −21 % et −2 %, et aucun des 10 000 tirages n'atteint le +20 % visé. Le seuil propre au 67 n'apporte rien, quelles que soient les saisons tirées.
-- **Denis** : 60 %, entre 50 % et 69 %. La borne basse touche le seuil de 50 % qui réfuterait H2 : le chiffre tient, mais de peu.
+- **Denis** : 60 %, entre 49,5 % et 69,4 %. La borne basse passe juste sous le seuil de 50 % qui réfuterait H2 : la part involontaire reste en tête, mais on ne peut pas exclure qu'elle soit en dessous de la moitié.
 - **Firas** : 27 %, entre 0 % et 50 %. Avec 11 départs, le chiffre ne se lit pas encore : c'est ce que dit déjà son plancher de 20 départs.
 - Le critère « Accepted » ne dépend pas d'une validation du SDIS : il tient par la façon dont les KPI sont construits (partie 4).
 
@@ -26,7 +26,7 @@ Les deux sont à 95 %. La graine du tirage est fixée : relancer donne exactemen
 | Lawson | taux de départs couverts (Grand Est, test 2023-2025) | 19 % (23 sur 123) | 12,8 % à 26,5 % | **9,5 % à 28,8 %** | l'objectif de 23 % est dans la marge : 3 saisons ne suffisent pas à prouver un gain de 20 % |
 | Lawson | précision, garde-fou (jours de renfort avec un départ) | 74 % (14 sur 19) | **51 % à 88 %** | | une règle qui tomberait à 60 % ne serait pas forcément pire |
 | Firas | part des départs dans les 10 secteurs (67, 2024-2025) | 27 % (3 sur 11) | 10 % à 57 % | **0 % à 50 %** | illisible sur 2 saisons : le plancher de 20 départs avait raison |
-| Denis | part involontaire parmi les causes connues (Grand Est) | 60 % (58 sur 97) | 50 % à 69 % | **50 % à 69 %** | la part involontaire est en tête dans toute la marge, mais la borne basse touche 50 % |
+| Denis | part involontaire parmi les causes connues (Grand Est) | 60 % (58 sur 97) | 49,8 % à 69,0 % | **49,5 % à 69,4 %** | la part involontaire est en tête dans toute la marge, mais la borne basse passe juste sous 50 % |
 | Franck | écart seuil propre / seuil régional (67, test 2017-2025) | −10 % (35 contre 39 sur 63) | | **−21 % à −2 %** | jamais positif : la conclusion « garder le seuil régional » tient |
 
 ## 4. Ce que ça change pour RACER
@@ -47,12 +47,6 @@ Comment chaque KPI est acceptable par le SDIS sans qu'il ait à le valider :
 - **Franck** : la comparaison se fait au même nombre de jours de renfort, avec le même calage : le seuil propre et le seuil régional sont jugés à armes égales
 
 Ce qui reste une hypothèse, et que le SDIS peut remplacer par son chiffre s'il le donne : son budget de jours et le coût d'une journée. Sans eux, tout reste en jours.
-
-## 5. Ce que la marge ne règle pas
-
-- **Couvert n'est pas évité.** Un départ couvert est parti un jour de renfort ; on ne sait pas si le renfort l'aurait éteint plus tôt. La marge dit seulement si le chiffre bougerait avec d'autres saisons.
-- **Les années non renseignées de la BDIFF** ne sont pas dans le tirage : la marge ne voit pas la sous-saisie.
-- **Pour réduire la marge**, il faut plus de saisons. C'est ce que dit déjà le plancher de 20 départs du jeu v0.
 
 ## 5. Robustesse du KPI principal
 
@@ -99,7 +93,7 @@ Chaque ligne change un seul choix. La conclusion tient si la règle bat le hasar
 | 2020 | 17,8 | 20 | 175 | 22 |
 | 2021 | 19,6 | 0 | 70 | 0 |
 | 2022 | 19,4 | 20 | 174 | 43 |
-| 2023 | 19,9 | 20 | 55 | 17 |
+| 2023 | 20,0 | 20 | 55 | 17 |
 | 2024 | 20,6 | 0 | 10 | 0 |
 | 2025 | 20,4 | 11 | 58 | 11 |
 
@@ -109,6 +103,13 @@ Une saison seule ne se lit pas : de 0 (2021, 2024, saisons humides sans jour au-
 
 - deux valeurs dont les marges se chevauchent ne se distinguent pas (19 % et 23 % sur 3 saisons, par exemple)
 - une décision se juge sur la borne basse : déclencher sur le FWI reste mieux que le hasard même dans le pire cas plausible
+
+## 6. Ce que la marge ne règle pas
+
+- **Couvert n'est pas évité.** Un départ couvert est parti un jour de renfort ; on ne sait pas si le renfort l'aurait éteint plus tôt. La marge dit seulement si le chiffre bougerait avec d'autres saisons.
+- **L'incertitude du calage** (remarque de Franck sur #115) : les seuils sont calés une fois sur les années de calage, puis pris tels quels. La marge ne compte que le hasard des départs jugés, pas celui des années qui ont servi à caler. La vraie marge est donc un peu plus large ; la validation glissante sur 9 saisons (partie 5) en tient compte en partie, puisque le seuil y change chaque saison.
+- **Les années non renseignées de la BDIFF** ne sont pas dans le tirage : la marge ne voit pas la sous-saisie.
+- **Pour réduire la marge**, il faut plus de saisons. C'est ce que dit déjà le plancher de 20 départs du jeu v0.
 
 ## Refaire le calcul
 
