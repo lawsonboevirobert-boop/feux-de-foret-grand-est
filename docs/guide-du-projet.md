@@ -58,7 +58,7 @@ python -m src.etoile                  # modèle en étoile dans data/processed/e
 python -m unittest discover -s tests -t .
 ```
 
-Pour les analyses, après le nettoyage : `python -m src.h3 caler` puis `python -m src.h3 tester` (test de H3, #99), et `python -m src.q4` (budget de jours, #103). Sous Windows, si la console refuse un caractère, lancer d'abord `set PYTHONIOENCODING=utf-8`.
+Pour les analyses, après le nettoyage : `python -m src.h3 caler` puis `python -m src.h3 tester` (test de H3, #99), et `python -m src.q4` (budget de jours, #103), et `python -m src.annees` (comparaison des années 2006-2026). Sous Windows, si la console refuse un caractère, lancer d'abord `set PYTHONIOENCODING=utf-8`.
 
 ## 4. Nos questions et hypothèses
 
@@ -156,10 +156,12 @@ UE01.B, ce que chacun doit rendre dans `kpi/` :
 | `src/qualite/` | profil, règles, barrière de qualité (#49) |
 | `src/nettoyage/` | tables propres dans `data/processed/` (#65, #66) |
 | `src/etoile/` | faits et dimensions du modèle en étoile, règles E1 à E5 (#76) |
+| `src/annees/` | la comparaison des années (`python -m src.annees`) |
 | `docs/pipeline/plan-nettoyage.md` | ce que produit le nettoyage, source par source (#58) |
 | `docs/analyse/seuil-et-kpi.md` | le seuil et le KPI de H3 expliqués (#56) |
 | `docs/analyse/test-h3.md` | le test de H3 : protocole et résultats (#99) |
 | `docs/analyse/budget-jours-q4.md` | Q4 : la règle qui tient le budget de jours (#103) |
+| `docs/analyse/comparaison-annees.md` | les années 2006-2026 source par source, le lien entre le FWI et les feux des SIS, et 2026 |
 | `src/h3/`, `src/q4/` | le code de ces deux tests |
 | `powerbi/` | le tableau de bord du SDIS 67 (#83) |
 | `kpi/` | objectifs et indicateurs de l'UE01.B |

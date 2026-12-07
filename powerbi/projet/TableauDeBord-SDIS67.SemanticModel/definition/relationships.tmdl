@@ -22,3 +22,7 @@ relationship d5e4c330-a3da-5e4b-a40c-6105cfadd6ae
 	fromColumn: Incendies.Cause
 	toColumn: Causes.Cause
 
+relationship 2d0f1b34-d33f-5d07-a4b9-bf813fa3b666
+	fromColumn: InterventionsSIS.'Code département'
+	toColumn: Departements.'Code département'
+
