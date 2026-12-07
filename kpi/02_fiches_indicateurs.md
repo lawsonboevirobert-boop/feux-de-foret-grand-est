@@ -244,6 +244,7 @@ Explication complète pour l'équipe : [le seuil et le KPI](../docs/analyse/seui
 - **Objectif SMART :** d'ici le rendu du 11 décembre 2026, montrer sur les années de test 2023-2025, dans le Grand Est, qu'une règle de déclenchement calée sur 2017-2022 couvre au moins 23 % des départs de feu (28 sur 123), sans utiliser plus de jours de renfort que le FWI seul (19 jours sur les 3 saisons)
   - valeur de départ : **19 %** (23 départs sur 123), avec le FWI seul du pipeline (pondéré par la forêt, #91) calé sur 2017-2022 : 19 jours de renfort sur les 3 saisons de test, soit 6 par saison. Recalée le 25/11 (relecture de Firas sur #94) : l'ancien calcul, sur toutes les mailles du rectangle, donnait 21 % (26 sur 123) avec 25 jours
   - pourquoi 23 % : 23 départs + 20 %, le gain que teste H3, soit au moins 28 départs couverts sur 123 avec 19 jours au plus
+  - **marge d'erreur de la valeur de départ : de 9,5 % à 28,8 %** (à 95 %, en tirant 10 000 fois des jours entiers, car les départs d'un même jour ne sont pas indépendants ; 12,8 % à 26,5 % avec l'intervalle de Wilson). L'objectif de 23 % est dans la marge : sur 3 saisons et 123 départs, un gain de 5 départs ne se distingue pas du hasard. Il faut plus de saisons pour prouver un gain de cette taille ([marges des KPI](../docs/analyse/marges-kpi.md), #114)
   - **résultat du test (25/11, #99) : objectif non atteint.** La règle combinée couvre 66 départs, mais avec 105 jours de renfort ; à jours égaux, 24 départs contre 23. H3 n'est pas validée : on recommande le FWI seul ([test de H3](../docs/analyse/test-h3.md))
   - si H3 est réfutée, on recommande le FWI seul avec un plafond de jours, qui fait déjà mieux qu'un seuil fixe de la Météo des forêts
   - pourquoi le Grand Est et pas le 67 seul : le 67 n'a que 13 départs saisis sur 2023-2025. Le résultat se jouerait à un ou deux feux. Le 67 est donné pour information
@@ -319,10 +320,10 @@ FWI seul, calé sur 2017-2022, testé sur 2023-2025, Grand Est :
 ### RACER
 
 - **Relevant :** il dit directement combien de départs le dispositif renforcé aurait couverts, pour un nombre de jours donné. C'est la décision du seuil
-- **Accepted :** l'unité, des jours de renfort, est celle du SDIS. Le budget et le seuil actuel sont à confirmer avec eux (#41)
-- **Credible :** moyen. La BDIFF a des trous et le FWI n'est pas l'indice officiel. Le test sur des années qui n'ont pas servi au calage, fixées avant le calcul, le rend plus crédible
+- **Accepted :** l'unité, des jours de renfort, est celle du SDIS. Le budget, le coût d'une journée et le seuil actuel sont demandés au SDIS (#41) : tant qu'il n'a pas répondu, le critère reste « à valider »
+- **Credible :** moyen à bon. La BDIFF a des trous et le FWI n'est pas l'indice officiel, mais le test porte sur des années qui n'ont pas servi au calage, fixées avant le calcul ; la valeur est donnée avec sa marge d'erreur ; et le FWI suit les feux réels (corrélation de rang de 0,87 avec les feux de végétation des SIS sur 13 ans, et de 0,84 avec le niveau officiel en 2026, comparaison des années, #112)
 - **Easy :** oui, une fois `feux.csv` et la table commune → maille prêts : un comptage par jour
-- **Robust :** bon sur le Grand Est sur 3 saisons, pas sur une saison seule ni sur le 67 seul. Avec le seuil calé sur 2017-2022 : 2023 a 14 jours de renfort et 15 départs couverts sur 55, 2024 n'a **aucun** jour de renfort (0 sur 10), 2025 a 5 jours et 8 départs couverts sur 58
+- **Robust :** chiffré : 19 %, entre 9,5 % et 28,8 % sur le Grand Est et 3 saisons. Pas lisible sur une saison seule ni sur le 67 seul. Avec le seuil calé sur 2017-2022 : 2023 a 14 jours de renfort et 15 départs couverts sur 55, 2024 n'a **aucun** jour de renfort (0 sur 10), 2025 a 5 jours et 8 départs couverts sur 58
 
 ### Garde-fous
 
@@ -546,7 +547,7 @@ Mise en commun des 4 fiches de ce fichier : Firas (**où** renforcer, Q1), Lawso
 
 | Rôle | Indicateur | Valeur de départ | Période | Pourquoi ce rôle |
 |---|---|---|---|---|
-| **KPI principal** | Taux de départs couverts à budget fixé, avec les jours de renfort utilisés | 19 % (23 sur 123, 19 jours de renfort), Grand Est, test 2023-2025, FWI du pipeline. Se lit sur le Grand Est : le 67 seul (13 départs sur le test) est donné pour information | année entière | répond à la question centrale de la commande : le seuil de déclenchement. C'est aussi lui qui a testé H3 : non validée (#99) |
+| **KPI principal** | Taux de départs couverts à budget fixé, avec les jours de renfort utilisés | 19 % (23 sur 123, 19 jours de renfort ; marge 9,5 % à 28,8 %), Grand Est, test 2023-2025, FWI du pipeline. Se lit sur le Grand Est : le 67 seul (13 départs sur le test) est donné pour information | année entière | répond à la question centrale de la commande : le seuil de déclenchement. C'est aussi lui qui a testé H3 : non validée (#99) |
 | KPI secondaire | Part des départs dans les 10 communes prioritaires (classées avant la saison) | 27 % (3 sur 11), 67, 2024-2025, pour 8,3 % de la surface | saison mars-octobre | prépare le principal : une fois le jour décidé, où envoyer les moyens |
 | KPI secondaire | Écart de départs couverts entre le seuil propre au 67 et le seuil régional, à jours égaux, toujours affiché avec l'écart sans 2020 et 2022 | −10 % (35 contre 39 départs sur 63, 40 et 44 jours par saison), 67, test 2017-2025 | année entière | dit si le seuil du principal vaut aussi pour le 67. Se lit avec lui : même définition d'un départ couvert, même budget |
 | KPI secondaire | Part des départs de cause involontaire parmi les causes connues | 60 % (58 sur 97), Grand Est 2006-2025 | année entière | dit sur quel levier mettre la prévention, toute l'année |
@@ -555,6 +556,7 @@ Mise en commun des 4 fiches de ce fichier : Firas (**où** renforcer, Q1), Lawso
 | Garde-fou | Précision : jours de renfort avec au moins un départ | 74 % (14 jours sur 19) | année entière | baisse si on ajoute des jours peu risqués. Donne aussi les fausses alertes (5 jours sur 19) |
 | Garde-fou | Part du 67 couverte par les communes prioritaires | 8,3 %, limite 10 % | - | mesure le coût du secondaire « où ». Monte si on gonfle la liste |
 | Garde-fou | Taux de cause renseignée | 13,2 % (97 sur 735) | année entière | sans lui, la part involontaire a l'air solide alors qu'elle porte sur 13 % des feux |
+| Garde-fou commun | Marge d'erreur de chaque KPI, à 95 % (bootstrap par jour) | Lawson 9,5 % à 28,8 % ; Firas 0 % à 50 % ; Denis 50 % à 69 % ; Franck −21 % à −2 % ([marges des KPI](../docs/analyse/marges-kpi.md)) | celle du KPI | dit si un écart entre deux règles ou deux années est plus grand que le hasard. Sans elle, 19 % et 23 % ont l'air différents |
 | Garde-fou commun | Nombre de départs (ou de causes connues) et plancher de 20 | - | celle du KPI | en dessous de 20, aucun taux n'est lu sur une saison seule : on cumule les saisons ou on écrit « à mesurer » |
 | Contexte | Années non renseignées dans la BDIFF (12 sur 20 dans le 67) | - | - | dit si un taux est lisible, ne guide pas l'action |
 | Contexte | Part des départs hors juin-septembre | 43,5 %, Grand Est | année entière | rappelle que la Météo des forêts ne couvre pas près de la moitié des feux |
