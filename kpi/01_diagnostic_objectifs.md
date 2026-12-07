@@ -127,7 +127,7 @@ Pour chacun, dans cet ordre :
 - pourquoi 19 jours et pas 60 : le seuil est calé pour 20 jours par saison sur 2017-2022, mais sur 2023-2025 il n'en donne que 6 par saison (14 en 2023, aucun en 2024, 5 en 2025). Le plafond de l'objectif, ce sont les jours réellement utilisés par le FWI seul sur le test
 - le budget réel de jours du SDIS est **à mesurer** (#41). En attendant, on suppose 20 jours par saison
 - détail du calcul dans [la fiche indicateur](02_fiches_indicateurs.md) et dans [le seuil et le KPI](../docs/analyse/seuil-et-kpi.md)
-- **résultat du test (25/11, #99) : objectif non atteint.** La règle combinée couvre 66 départs, mais avec 105 jours de renfort ; à jours égaux, 24 départs contre 23. H3 n'est pas validée : on recommande le FWI seul ([test de H3](../docs/analyse/test-h3.md))
+- **résultat du test (25/11, #99) : objectif non atteint.** La règle combinée couvre 66 départs, mais avec 105 jours de renfort ; à jours égaux, 24 départs contre 23. H3 n'est pas validée : on recommande le FWI seul ([test de H3](../docs/analyse/test-h3.md)). Objectif clos le 07/12, voir le point 6
 
 **5. Test de cohérence : atteindre l'objectif sans faire avancer la stratégie**
 
@@ -137,6 +137,13 @@ Pour chacun, dans cet ordre :
 - **le Grand Est au lieu du 67** : la règle peut gagner sur le Grand Est sans gagner dans le Bas-Rhin, qui est celui qui décide. Le seuil propre au 67 est testé à part (objectif de Franck, Q5)
 - **couvrir n'est pas protéger** : un départ couvert veut dire que le renfort était là ce jour-là, pas que le feu a été éteint plus tôt ni que la surface brûlée baisse. Le taux peut monter sans que les dégâts diminuent : on le lit avec la surface brûlée des départs couverts (garde-fou 3 de [la fiche](02_fiches_indicateurs.md))
 - **la météo observée** : la règle est testée avec le FWI calculé sur la météo du jour, alors qu'en vrai le SDIS décide la veille avec une prévision. Le taux est un maximum, une règle réelle fera un peu moins
+
+**6. Clôture de l'objectif (07/12/2026)**
+
+- **Statut : non atteint, conclusion tirée.** Le test, figé avant le calcul, a tranché : ajouter le type de jour, l'historique du secteur et la part de résineux ne choisit pas mieux les jours que le FWI seul (24 départs contre 23 à jours égaux). On recommande le FWI seul. On ne cherche pas une autre règle sur les mêmes années de test pour atteindre 28 départs : ce serait choisir la règle en regardant la réponse (point 5, « recaler après coup »)
+- **Ce qu'on en apprend : le « A » du SMART était faux.** L'objectif n'était pas atteignable à prouver sur 3 saisons. La valeur de départ, 19 %, a une marge de 9,5 % à 28,8 % ([marges des KPI](../docs/analyse/marges-kpi.md), #114) : 23 et 28 départs ne se distinguent pas. Même une règle réellement meilleure de 20 % n'aurait pas pu le montrer sur 123 départs
+- **Ce qui est démontré à la place, sur la règle recommandée** (constat écrit le 07/12, après le calcul de Q4, #103) : jugée saison par saison sur 2017-2025, avec un seuil qui ne voit jamais la saison jugée, la règle de Q4 couvre 97 départs sur 614 (15,8 %, marge de 11,1 % à 20,8 %), sans jamais dépasser 20 jours par saison, et bat le hasard borne basse comprise (× 1,9). La conclusion tient dans 8 variantes de calcul sur 8
+- **Objectif v1, fixé le 07/12 et jugé sur des données que personne n'a encore vues :** sur la saison 2026 du Grand Est, quand la BDIFF la publiera en 2027, la règle de Q4 (seuil recalé sur 2015-2025, au plus 20 jours) couvre au moins 11 % des départs de l'année, la borne basse de la marge actuelle. Réfuté si elle en couvre moins
 
 ### Denis
 
@@ -218,7 +225,7 @@ Mise en commun des objectifs de la partie 2, doublons fusionnés : 3 à 5 object
 
 | # | Objectif retenu | Question | Porté par | Fiche indicateur |
 |---|---|---|---|---|
-| 1 | D'ici le 11/12/2026, montrer sur les années de test 2023-2025, dans le Grand Est, qu'une règle de déclenchement calée sur 2017-2022 couvre au moins 23 % des départs de feu (28 sur 123), sans plus de jours de renfort que le FWI seul (19 jours sur les 3 saisons). Départ : **19 %** (23 sur 123). Résultat : non atteint, H3 non validée (#99) | Q3, Q4 (H3) | Lawson | taux de départs couverts |
+| 1 | D'ici le 11/12/2026, montrer sur les années de test 2023-2025, dans le Grand Est, qu'une règle de déclenchement calée sur 2017-2022 couvre au moins 23 % des départs de feu (28 sur 123), sans plus de jours de renfort que le FWI seul (19 jours sur les 3 saisons). Départ : **19 %** (23 sur 123). Résultat : non atteint, H3 non validée (#99). Clos le 07/12 : sur 9 saisons, la règle recommandée (Q4) couvre 15,8 % des départs (marge 11,1 % à 20,8 %) et bat le hasard ; objectif v1 sur la saison 2026, au moins 11 % (partie 2, Lawson, point 6) | Q3, Q4 (H3) | Lawson | taux de départs couverts |
 | 2 | D'ici le 11/12/2026, dire au SDIS 67 si un seuil propre au Bas-Rhin couvre au moins 20 % de départs en plus que le seuil régional, sans plus de jours de renfort (test 2017-2025). Départ : **−10 %**, on garde pour l'instant le seuil régional | Q5 (H5) | Franck | écart entre le seuil propre et le seuil régional (#86) |
 | 3 | Bas-Rhin, saisons 2026 et 2027 cumulées : les 10 communes prioritaires, classées avant la saison, reçoivent au moins 27 % des départs de feu, en couvrant au plus 10 % du département. Départ : **27 %** (3 sur 11) | Q1 (H1) | Firas | part des départs dans les secteurs prioritaires |
 | 4 | D'ici le 11/12/2026, montrer que la cause involontaire reste au-dessus de 50 % des causes connues dans chaque sous-ensemble fixé à l'avance, toujours affichée avec le taux de cause renseignée. Départ : **60 %** (58 sur 97), avec 13,2 % de causes renseignées | Q2 | Denis | part des départs de cause involontaire |
