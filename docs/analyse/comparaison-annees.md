@@ -1,6 +1,6 @@
 # Comparer les années de 2006 à 2026
 
-Pour l'équipe et pour la réponse au SDIS, état au 07/12/2026. Calculs refaits par `python -m src.annees`, détail dans [`annees/comparaison.csv`](annees/comparaison.csv).
+Pour l'équipe et pour la réponse au SDIS, état au 07/12/2026. Calculs refaits par `python -m src.annees`, détail dans [`annees/comparaison.csv`](annees/comparaison.csv) et les tables `annees/meteo_*.csv`.
 
 ## 1. En bref
 
@@ -8,6 +8,7 @@ Pour l'équipe et pour la réponse au SDIS, état au 07/12/2026. Calculs refaits
 - Les feux de végétation des statistiques des SIS se comparent : tous les départements, chaque année (sauf 2010-2013, sans détail).
 - Le FWI de Copernicus suit les feux réels. Sur les 13 années où on a les deux, le FWI moyen de la saison et les feux de végétation des SIS du Grand Est montent et descendent ensemble : corrélation de rang de **0,87**, et **0,90** avec les jours au-dessus du seuil de 23,0.
 - 2026 est la saison la plus dangereuse depuis 2006 d'après le FWI : de mars à août, un FWI moyen de 14,5 (record précédent : 11,7 en 2020) et 50 jours au-dessus du seuil (32 en 2020). Ses feux ne seront publiés qu'en 2027.
+- La Météo des forêts, seule source de 2026 complète, le confirme : 683 jours × département au niveau « modéré » ou plus dans le Grand Est, contre 69 en 2025. Cette année-là, le FWI et le niveau officiel disent la même chose, et le niveau annoncé deux jours avant était déjà le bon pour 86 % des jours à risque.
 
 ## 2. Ce que chaque source permet de comparer
 
@@ -72,10 +73,58 @@ Le FWI de 2026 s'arrête au 31 août : Copernicus a cessé de mettre ce jeu à j
 
 La Météo des forêts dit la même chose : dans le Bas-Rhin, 54 jours « modéré » ou plus de juin à septembre 2026, contre 5 en 2025 et aucun en 2024. Avec le seuil de 23,0 et un budget de 20 jours, le 20e jour de renfort de 2026 tombe le 13 juillet (le 28 juillet en 2020) : c'est exactement le cas où un plafond de jours laisse la fin de l'été sans renfort (`budget-jours-q4.md`). Les feux de 2026 ne seront publiés qu'en 2027 : seules les interventions du SDIS (#41) permettraient de vérifier cette saison dès maintenant.
 
-## 6. Limites
+## 6. 2026 vue par la Météo des forêts
+
+Les [archives de la Météo des forêts](https://www.data.gouv.fr/datasets/archives-de-la-meteo-des-forets) sont la seule source complète pour 2026 : un bulletin par jour et par département, du 28 mai au 5 octobre 2026. C'est un niveau de danger, pas un nombre de feux : il ne remplace pas la BDIFF 2026, mais il décrit la saison. Le jeu contient aussi des « données expertisées » (vérifié le 07/12/2026) : un seul bulletin d'exemple, du 22/05/2024, et les contours des départements. Rien de plus pour 2026.
+
+### Une saison sans commune mesure avec 2024 et 2025
+
+À fenêtre égale (4 juin - 30 septembre, la période publiée les trois années) :
+
+| | 2024 | 2025 | 2026 |
+|---|---|---|---|
+| Grand Est, jours × département « modéré » ou plus | 0 | 69 | **683** |
+| Grand Est, jours × département « élevé » ou plus | 0 | 2 | **118** |
+| France, département médian, jours « modéré » ou plus | 1 | 25 | **74** |
+| Bas-Rhin, jours « modéré » ou plus (rang sur 96) | 0 (59e) | 5 (87e) | **54 (78e)** |
+
+- tous les départements du Grand Est ont entre 50 (Vosges) et 93 (Marne) jours « modéré » ou plus en 2026
+- le niveau « très élevé » apparaît pour la première fois dans le Grand Est : le 30 juillet 2026, en Meurthe-et-Moselle et en Moselle
+- le Bas-Rhin reste parmi les départements les moins exposés de France, même en 2026 : son premier jour « modéré » tombe le 31 mai, le dernier le 30 septembre, avec 19 jours en juillet et 19 en août
+- la saison 2026 a aussi débordé de la fenêtre habituelle : 11 jours × département « modéré » ou plus dans le Grand Est fin mai et début octobre
+
+### Le FWI et le niveau officiel disent la même chose en 2026
+
+FWI médian du département selon le niveau officiel du jour, Grand Est, jours où les deux existent (le FWI s'arrête au 31 août 2026) :
+
+| Niveau | 2025 | 2026 |
+|---|---|---|
+| faible | 3,8 | 8,9 |
+| modéré | 24,4 | 29,0 |
+| élevé | 36,5 | 44,2 |
+| très élevé | | 69,3 (2 jours) |
+| corrélation de rang FWI / niveau | 0,37 | **0,84** |
+
+En 2024, tous les jours sont « faible » : pas de corrélation calculable. En 2026, avec une saison qui couvre tous les niveaux, le classement des jours par FWI et par niveau officiel est presque le même. Notre seuil de 23,0 tombe entre le FWI médian d'un jour « faible » et celui d'un jour « modéré » : c'est bien un seuil de niveau « modéré » bas, comme le dit la réponse au SDIS.
+
+### Le niveau annoncé deux jours avant est fiable
+
+Chaque bulletin donne le niveau du lendemain (J1) et celui du surlendemain (J2). Le nettoyage ne garde que J1. En comparant, pour un même jour, le J2 annoncé deux jours avant et le J1 annoncé la veille (Grand Est) :
+
+| | 2025 | 2026 |
+|---|---|---|
+| jours « modéré » ou plus en J1 | 69 | 693 |
+| dont déjà annoncés en J2 | 46 (67 %) | **597 (86 %)** |
+| annoncés en J2 mais pas confirmés en J1 | 12 | 17 |
+| même niveau en J1 et en J2 | 97 % | 88 % |
+
+Dans une saison chargée comme 2026, le SDIS pouvait préparer le renfort deux jours avant pour 86 % des jours à risque, avec très peu de fausses annonces. C'est utile pour la limite que nous écrivions : le FWI de nos tests est calculé avec la météo observée, alors que le SDIS décide sur une prévision.
+
+## 7. Limites
 
 - **13 années** pour la corrélation, dont 4 manquent au milieu (2010-2013).
 - **Les feux de végétation des SIS** comptent aussi les feux de champs, de talus et de broussailles : ce ne sont pas seulement des feux de forêt.
+- **La Météo des forêts** n'a que 3 saisons, dont une (2024) sans aucun jour au-dessus de « faible » dans le Grand Est : les comparaisons entre ses années reposent surtout sur 2025 et 2026.
 - **Le FWI moyen d'une saison** résume des jours très différents : deux saisons au même FWI moyen peuvent avoir des pics différents. C'est pour ça que les jours au-dessus du seuil sont donnés à côté.
 
 ## Refaire le calcul
@@ -83,5 +132,5 @@ La Météo des forêts dit la même chose : dans le Bas-Rhin, 54 jours « modér
 ```
 python -m src.nettoyage
 python -m src.annees
-python -m unittest tests.test_annees
+python -m unittest tests.test_annees tests.test_annees_meteo
 ```
