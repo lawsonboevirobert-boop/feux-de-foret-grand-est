@@ -9,7 +9,7 @@ Vous nous avez posé deux questions : où concentrer vos moyens contre les dépa
 ## 1. En bref
 
 - Déclenchez le renfort sur l'indice FWI, avec un seuil recalé chaque hiver et un plafond de jours par saison. Parmi les règles testées qui tiennent le budget chaque saison, c'est celle qui couvre le plus de départs.
-- Le FWI suit les feux réels : d'une année à l'autre, il monte et descend avec vos interventions sur des feux de végétation dans tout le Grand Est.
+- Le FWI suit les feux réels : d'une année à l'autre, il monte et descend avec les interventions des SIS sur des feux de végétation dans tout le Grand Est.
 - 2026 a été la saison la plus dangereuse depuis 2006 d'après le FWI. Préparez 2027 en supposant qu'une saison de ce type peut revenir.
 - Un seuil propre au Bas-Rhin n'apporte rien : gardez le seuil régional.
 - Ajouter le calendrier, l'historique des secteurs ou la part de résineux ne choisit pas mieux les jours.
@@ -66,7 +66,7 @@ C'est une raison de plus de déclencher sur le FWI : il dit quelles saisons sero
 
 ### 2026, la saison la plus dangereuse de la série
 
-De mars à août 2026, le FWI moyen du Grand Est atteint 14,5, contre 11,7 pour le record précédent (2020), et 50 jours dépassent le seuil de 23,0, contre 32 en 2020. Avec 20 jours de budget et ce seuil, le 20e jour serait tombé le 13 juillet. Sur toute la France, le département médian a eu 74 jours « modéré » ou plus de juin à septembre 2026, contre 25 en 2025 ; dans le Grand Est, le niveau « très élevé » est apparu pour la première fois, le 30 juillet, en Meurthe-et-Moselle et en Moselle. La Météo des forêts va dans le même sens : 54 jours « modéré » ou plus dans le Bas-Rhin de juin à septembre 2026, contre 5 en 2025. Le nombre de feux de 2026 ne sera connu qu'en 2027 : vos interventions de 2026 (partie 7) permettraient de vérifier cette saison dès maintenant.
+De mars à août 2026, le FWI moyen du Grand Est atteint 14,5, contre 11,7 pour le record précédent (2020), et 50 jours dépassent le seuil de 23,0, contre 32 en 2020. Avec 20 jours de budget et ce seuil, le 20e jour serait tombé le 13 juillet. Sur toute la France, le département médian a eu 74 jours « modéré » ou plus de juin à septembre 2026, contre 25 en 2025 ; dans le Grand Est, le niveau « très élevé » est apparu pour la première fois depuis le début du bulletin, en 2024, le 30 juillet, en Meurthe-et-Moselle et en Moselle. La Météo des forêts va dans le même sens : 54 jours « modéré » ou plus dans le Bas-Rhin de juin à septembre 2026, contre 5 en 2025. Le nombre de feux de 2026 ne sera connu qu'en 2027 : vos interventions de 2026 (partie 7) permettraient de vérifier cette saison dès maintenant.
 
 ### Si vous gardez la Météo des forêts
 
