@@ -1,0 +1,9 @@
+variante,couverts,departs,taux,bas,haut,jours,gain,gain_borne_basse,bat_le_hasard
+"règle de Q4, 9 saisons (référence)",97,614,0.158,0.1106,0.2081,131,2.6591,1.8612,True
+FWI sans pondération par la forêt,103,614,0.1678,0.1179,0.2206,132,2.8022,1.9698,True
+sans les Vosges (la moitié des feux saisis),61,291,0.2096,0.1338,0.2909,131,3.5284,2.2526,True
+sans 2020 ni 2022 (les deux étés qui pèsent le plus),32,265,0.1208,0.0704,0.1783,91,2.2758,1.3262,True
+saison seule (mars à octobre),97,582,0.1667,0.1176,0.2192,131,2.8053,1.9802,True
+budget de 10 jours par saison,56,614,0.0912,0.0502,0.1382,61,3.2968,1.8136,True
+budget de 30 jours par saison,137,614,0.2231,0.1686,0.2788,201,2.4477,1.8491,True
+Bas-Rhin seul (information),19,63,0.3016,0.1803,0.4286,131,5.0763,3.0353,True

@@ -1,0 +1,6 @@
+kpi,fiche,numerateur,denominateur,valeur,unite,wilson_bas,wilson_haut,bootstrap_bas,bootstrap_haut,part_des_tirages_a_plus_20
+taux de départs couverts,Lawson,23,123,0.187,part,0.128,0.265,0.0948,0.2879,
+précision (garde-fou),Lawson,14,19,0.7368,part,0.5121,0.8819,,,
+part des départs dans les 10 secteurs prioritaires,Firas,3,11,0.2727,part,0.0975,0.5657,0.0,0.5,
+part involontaire parmi les causes connues,Denis,58,97,0.5979,part,0.4984,0.69,0.4949,0.6939,
+écart seuil propre / seuil régional,Franck,35,39,-0.1026,écart relatif,,,-0.2105,-0.0227,0.0
