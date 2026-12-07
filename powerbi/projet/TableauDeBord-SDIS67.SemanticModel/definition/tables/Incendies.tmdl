@@ -9,23 +9,31 @@ table Incendies
 	measure 'Surface moyenne (ha)' = DIVIDE ( [Surface brûlée (ha)], [Nb feux] )
 		formatString: 0.00
 
-	measure 'Nb feux de 1 ha ou plus' = CALCULATE ( [Nb feux], Incendies[Surface (ha)] >= 1 )
-		formatString: 0
-
-	measure 'Nb feux N-1' = CALCULATE ( [Nb feux], SAMEPERIODLASTYEAR ( Calendrier[Date] ) )
+	measure 'Nb feux de 1 ha ou plus' = IF ( ISBLANK ( [Nb feux] ), BLANK (), CALCULATE ( [Nb feux], Incendies[Surface (ha)] >= 1 ) + 0 )
 		formatString: 0
 
 	measure 'Évolution vs N-1' =
-			-- règle P1 : on ne compare que les départements renseignés les deux années
+			-- l'année choisie, ou sans choix la dernière année qui a des feux, comparée à l'année d'avant.
+			-- Règle P1 : on ne compare que les départements renseignés les deux années
+			VAR annee = CALCULATE ( MAX ( Incendies[Année] ) )
 			VAR deps =
 			    FILTER (
 			        VALUES ( Departements[Code département] ),
-			        NOT ISBLANK ( [Nb feux] ) && NOT ISBLANK ( [Nb feux N-1] )
+			        NOT ISBLANK ( CALCULATE ( [Nb feux], Calendrier[Année] = annee ) )
+			            && NOT ISBLANK ( CALCULATE ( [Nb feux], Calendrier[Année] = annee - 1 ) )
 			    )
-			VAR n = SUMX ( deps, [Nb feux] )
-			VAR n1 = SUMX ( deps, [Nb feux N-1] )
-			RETURN IF ( NOT HASONEVALUE ( Calendrier[Année] ) || ISBLANK ( n1 ), BLANK (), DIVIDE ( n - n1, n1 ) )
+			VAR n = SUMX ( deps, CALCULATE ( [Nb feux], Calendrier[Année] = annee ) )
+			VAR n1 = SUMX ( deps, CALCULATE ( [Nb feux], Calendrier[Année] = annee - 1 ) )
+			RETURN IF ( ISBLANK ( n1 ), BLANK (), DIVIDE ( n - n1, n1 ) )
 		formatString: +0%;-0%;0%
+
+	measure 'Titre évolution' =
+			VAR annee = CALCULATE ( MAX ( Incendies[Année] ) )
+			RETURN IF (
+			    ISBLANK ( [Évolution vs N-1] ),
+			    "Évolution : année d'avant non renseignée",
+			    "Évolution " & annee & " / " & ( annee - 1 )
+			)
 
 	measure 'Années renseignées' = DISTINCTCOUNT ( Incendies[Année] )
 		formatString: 0
@@ -59,12 +67,27 @@ table Incendies
 	measure 'Seuil choisi' = SELECTEDVALUE ( Seuil[Niveau], 2 )
 		formatString: 0
 
-	measure 'Feux pendant la publication' = CALCULATE ( [Nb feux], NOT ISBLANK ( Incendies[Niveau Météo des forêts] ) )
+	measure 'Feux un jour de bulletin' =
+			-- pour le graphique par niveau du jour : vide pour la catégorie « Pas de bulletin »
+			CALCULATE ( [Nb feux], NOT ISBLANK ( Incendies[Niveau Météo des forêts] ) )
+		formatString: 0
+
+	measure 'Bulletins renseignés' =
+			-- les jours de bulletin des départements et années où la BDIFF est renseignée : sans eux, rien ne se calcule
+			CALCULATE ( COUNTROWS ( MeteoForets ), MeteoForets[BDIFF renseignée] = TRUE () )
+		formatString: 0
+
+	measure 'Feux pendant la publication' =
+			-- 0 si la BDIFF est renseignée mais qu'aucun feu n'est parti un jour de bulletin ; vide si elle n'est pas renseignée
+			IF ( ISBLANK ( [Bulletins renseignés] ), BLANK (),
+			    CALCULATE ( [Nb feux], NOT ISBLANK ( Incendies[Niveau Météo des forêts] ) ) + 0 )
 		formatString: 0
 
 	measure 'Feux couverts' =
+			-- 0 s'il y a des feux pendant la publication mais aucun couvert ; vide s'il n'y en a aucun
 			VAR s = [Seuil choisi]
-			RETURN CALCULATE ( [Nb feux], Incendies[Niveau Météo des forêts] >= s )
+			RETURN IF ( ISBLANK ( [Feux pendant la publication] ), BLANK (),
+			    CALCULATE ( [Nb feux], Incendies[Niveau Météo des forêts] >= s ) + 0 )
 		formatString: 0
 
 	measure 'Taux couverts (Météo des forêts)' = DIVIDE ( [Feux couverts], [Feux pendant la publication] )
@@ -72,12 +95,14 @@ table Incendies
 
 	measure 'Jours de renfort' =
 			VAR s = [Seuil choisi]
-			RETURN CALCULATE ( COUNTROWS ( MeteoForets ), MeteoForets[Niveau] >= s, MeteoForets[BDIFF renseignée] = TRUE () )
+			RETURN IF ( ISBLANK ( [Bulletins renseignés] ), BLANK (),
+			    CALCULATE ( COUNTROWS ( MeteoForets ), MeteoForets[Niveau] >= s, MeteoForets[BDIFF renseignée] = TRUE () ) + 0 )
 		formatString: 0
 
 	measure 'Jours de renfort avec feu' =
 			VAR s = [Seuil choisi]
-			RETURN CALCULATE ( COUNTROWS ( MeteoForets ), MeteoForets[Niveau] >= s, MeteoForets[Nb feux] > 0 )
+			RETURN IF ( ISBLANK ( [Bulletins renseignés] ), BLANK (),
+			    CALCULATE ( COUNTROWS ( MeteoForets ), MeteoForets[Niveau] >= s, MeteoForets[Nb feux] > 0 ) + 0 )
 		formatString: 0
 
 	measure 'Jours de renfort sans feu' = [Jours de renfort] - [Jours de renfort avec feu]
@@ -87,12 +112,181 @@ table Incendies
 		formatString: 0.0%
 
 	measure 'Jours au-dessus du seuil 2024-2026' =
+			-- 2026 comprise, de juin à septembre (en 2026 les bulletins ont commencé le 28 mai)
 			VAR s = [Seuil choisi]
-			RETURN CALCULATE ( COUNTROWS ( MeteoForets ), MeteoForets[Niveau] >= s )
+			RETURN CALCULATE ( COUNTROWS ( MeteoForets ), MeteoForets[Niveau] >= s,
+			    Calendrier[Période Météo des forêts] = "Juin à septembre" ) + 0
 		formatString: 0
 
 	measure 'Part dans les secteurs prioritaires' = DIVIDE ( CALCULATE ( [Nb feux], Communes[Secteur prioritaire 67] = TRUE () ), [Nb feux] )
 		formatString: 0.0%
+
+	measure 'Seuil FWI choisi' = SELECTEDVALUE ( SeuilFWI[Seuil FWI], 23.039392380902445 )
+		formatString: 0.00
+
+	measure 'Jours de renfort (FWI)' =
+			-- jours de mars à octobre où le FWI du Grand Est dépasse le seuil : les mêmes pour tous les départements.
+			-- Un vrai 0 (saison fraîche) s'affiche 0
+			VAR s = [Seuil FWI choisi]
+			RETURN COUNTROWS ( FILTER ( Calendrier, Calendrier[Saison des feux] = "Mars à octobre" && Calendrier[FWI Grand Est] > s ) ) + 0
+		formatString: 0
+
+	measure 'Départs couverts (FWI)' =
+			-- vide pour une période sans aucun feu saisi (règle P1), 0 si des feux sont saisis mais aucun n'est couvert
+			VAR s = [Seuil FWI choisi]
+			RETURN IF ( ISBLANK ( [Nb feux] ), BLANK (),
+			    CALCULATE ( [Nb feux], FILTER ( Calendrier, Calendrier[Saison des feux] = "Mars à octobre" && Calendrier[FWI Grand Est] > s ) ) + 0 )
+		formatString: 0
+
+	measure 'Taux couverts (FWI)' =
+			-- sur tous les départs de la période, novembre à février compris (fiche de Lawson, kpi/02)
+			DIVIDE ( [Départs couverts (FWI)], [Nb feux] )
+		formatString: 0.0%
+
+	measure 'Jours de renfort avec feu (FWI)' =
+			VAR s = [Seuil FWI choisi]
+			RETURN IF ( ISBLANK ( [Nb feux] ), BLANK (), COUNTROWS ( FILTER ( Calendrier,
+			    Calendrier[Saison des feux] = "Mars à octobre" && Calendrier[FWI Grand Est] > s
+			        && CALCULATE ( COUNTROWS ( Incendies ) ) > 0 ) ) + 0 )
+		formatString: 0
+
+	measure 'Précision (FWI)' = DIVIDE ( [Jours de renfort avec feu (FWI)], [Jours de renfort (FWI)] )
+		formatString: 0.0%
+
+	measure 'Secteurs prioritaires 67, 2024-2025' =
+			-- la part des départs du Bas-Rhin de 2024-2025 tombés dans les 10 secteurs classés sur 2020-2023 (fiche de Firas).
+			-- Le périmètre est fixé ici : la part n'a de sens que pour le Bas-Rhin et les années de mesure
+			CALCULATE ( [Part dans les secteurs prioritaires], Departements[Code département] = "67", Calendrier[Année] IN { 2024, 2025 } )
+		formatString: 0.0%
+
+	measure 'Feux saisis dans le Bas-Rhin' = CALCULATE ( [Nb feux], Departements[Code département] = "67" )
+		formatString: 0
+
+	measure 'Raison du vide' =
+			-- le mot qui remplace une case vide : on dit pourquoi il n'y a pas de valeur
+			SWITCH (
+			    TRUE (),
+			    ISFILTERED ( Calendrier[Année] ) && MIN ( Calendrier[Année] ) = 2026, "publié en 2027",
+			    ISBLANK ( [Nb feux] ), "aucun feu saisi",
+			    "non calculable"
+			)
+
+	measure 'Surface des 10 secteurs prioritaires' =
+			-- part de la surface du Bas-Rhin couverte par les 10 secteurs classés sur 2020-2023 (fiche de Firas : 8,3 %)
+			DIVIDE (
+			    CALCULATE ( SUM ( Communes[Surface (ha)] ), Communes[Secteur prioritaire 67] = TRUE (), ALL ( Communes ) ),
+			    CALCULATE ( SUM ( Communes[Surface (ha)] ), Communes[Code département] = "67", ALL ( Communes ) )
+			)
+		formatString: 0.0%
+
+	measure 'Accueil : jours sans feu au niveau modéré' =
+			-- niveau « modéré », juin à septembre 2024-2025, Grand Est
+			VAR sans = CALCULATE ( [Jours de renfort sans feu], ALL ( Calendrier ), ALL ( Departements ), ALL ( Seuil ) )
+			VAR tous = CALCULATE ( [Jours de renfort], ALL ( Calendrier ), ALL ( Departements ), ALL ( Seuil ) )
+			RETURN sans & " sur " & tous
+
+	measure 'Accueil : départs couverts par le FWI' =
+			-- seuil de 23,0 calé sur 2017-2022, testé sur 2023-2025, Grand Est (test-h3.md)
+			VAR c = CALCULATE ( [Départs couverts (FWI)], Calendrier[Année] IN { 2023, 2024, 2025 }, ALL ( Departements ), ALL ( SeuilFWI ) )
+			VAR n = CALCULATE ( [Nb feux], Calendrier[Année] IN { 2023, 2024, 2025 }, ALL ( Departements ) )
+			RETURN c & " sur " & n
+
+	measure 'Accueil : part involontaire' = CALCULATE ( [Part involontaire (causes connues)], ALL ( Calendrier ), ALL ( Departements ), ALL ( Causes ) )
+		formatString: 0.0%
+
+	measure 'Message 2026' =
+			-- s'affiche seulement quand 2026 est choisie dans le segment des années
+			IF (
+			    ISFILTERED ( Calendrier[Année] ) && 2026 IN VALUES ( Calendrier[Année] ),
+			    "2026 n'a pas encore de feux : la BDIFF ne diffuse pas les années en cours de saisie, 2026 sortira en 2027. "
+			        & "La Météo des forêts (juin à septembre) et le FWI (jusqu'en août) couvrent 2026.",
+			    ""
+			)
+
+	measure 'Nb feux (texte)' =
+			-- Nb feux, ou le mot qui dit pourquoi il n'y a pas de valeur
+			VAR v = [Nb feux]
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "#,0", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
+
+	measure 'Évolution vs N-1 (texte)' =
+			-- Évolution vs N-1, ou le mot qui dit pourquoi il n'y a pas de valeur
+			VAR v = [Évolution vs N-1]
+			RETURN IF ( ISBLANK ( v ), "non comparable", SUBSTITUTE ( FORMAT ( v, "+0 %;-0 %;0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
+
+	measure 'Surface brûlée (ha) (texte)' =
+			-- Surface brûlée (ha), ou le mot qui dit pourquoi il n'y a pas de valeur
+			VAR v = [Surface brûlée (ha)]
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "#,0.0", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
+
+	measure 'Part hors juin-septembre (texte)' =
+			-- Part hors juin-septembre, ou le mot qui dit pourquoi il n'y a pas de valeur
+			VAR v = [Part hors juin-septembre]
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
+
+	measure 'Part cause connue (texte)' =
+			-- Part cause connue, ou le mot qui dit pourquoi il n'y a pas de valeur
+			VAR v = [Part cause connue]
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
+
+	measure 'Nb causes connues (texte)' =
+			-- Nb causes connues, ou le mot qui dit pourquoi il n'y a pas de valeur
+			VAR v = [Nb causes connues]
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "#,0", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
+
+	measure 'Part involontaire (causes connues) (texte)' =
+			-- Part involontaire (causes connues), ou le mot qui dit pourquoi il n'y a pas de valeur
+			VAR v = [Part involontaire (causes connues)]
+			RETURN IF ( ISBLANK ( v ), IF ( NOT ISBLANK ( [Nb feux] ), "trop peu de causes", [Raison du vide] ), SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
+
+	measure 'Jours de renfort (texte)' =
+			-- Jours de renfort, ou le mot qui dit pourquoi il n'y a pas de valeur
+			VAR v = [Jours de renfort]
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "#,0", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
+
+	measure 'Taux couverts (Météo des forêts) (texte)' =
+			-- Taux couverts (Météo des forêts), ou le mot qui dit pourquoi il n'y a pas de valeur
+			VAR v = [Taux couverts (Météo des forêts)]
+			RETURN IF ( ISBLANK ( v ), IF ( [Feux pendant la publication] = 0, "aucun feu", [Raison du vide] ), SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
+
+	measure 'Précision (texte)' =
+			-- Précision, ou le mot qui dit pourquoi il n'y a pas de valeur
+			VAR v = [Précision]
+			RETURN IF ( ISBLANK ( v ), IF ( [Jours de renfort] = 0, "aucun jour", [Raison du vide] ), SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
+
+	measure 'Jours de renfort sans feu (texte)' =
+			-- Jours de renfort sans feu, ou le mot qui dit pourquoi il n'y a pas de valeur
+			VAR v = [Jours de renfort sans feu]
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "#,0", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
+
+	measure 'Secteurs prioritaires 67, 2024-2025 (texte)' =
+			-- Secteurs prioritaires 67, 2024-2025, ou le mot qui dit pourquoi il n'y a pas de valeur
+			VAR v = [Secteurs prioritaires 67, 2024-2025]
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
+
+	measure 'Surface des 10 secteurs prioritaires (texte)' =
+			-- Surface des 10 secteurs prioritaires, ou le mot qui dit pourquoi il n'y a pas de valeur
+			VAR v = [Surface des 10 secteurs prioritaires]
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
+
+	measure 'Jours de renfort (FWI) (texte)' =
+			-- Jours de renfort (FWI), ou le mot qui dit pourquoi il n'y a pas de valeur
+			VAR v = [Jours de renfort (FWI)]
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "#,0", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
+
+	measure 'Départs couverts (FWI) (texte)' =
+			-- Départs couverts (FWI), ou le mot qui dit pourquoi il n'y a pas de valeur
+			VAR v = [Départs couverts (FWI)]
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "#,0", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
+
+	measure 'Taux couverts (FWI) (texte)' =
+			-- Taux couverts (FWI), ou le mot qui dit pourquoi il n'y a pas de valeur
+			VAR v = [Taux couverts (FWI)]
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
+
+	measure 'Précision (FWI) (texte)' =
+			-- Précision (FWI), ou le mot qui dit pourquoi il n'y a pas de valeur
+			VAR v = [Précision (FWI)]
+			RETURN IF ( ISBLANK ( v ), IF ( [Jours de renfort (FWI)] = 0, "aucun jour", [Raison du vide] ), SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
 	column 'Année'
 		dataType: int64
@@ -147,22 +341,41 @@ table Incendies
 	partition Incendies = m
 		mode: import
 		source =
-				// Table de faits (chargée) : une ligne = un feu.
+				// Table de faits (chargée) : fait_feu, une ligne = un feu. 735 feux : le pipeline a déjà retiré
+				// le doublon de Haguenau (règle B3) et mis « inconnue » quand la cause est vide (règle B9).
 				// On ajoute le niveau de la Météo des forêts du jour du feu, dans son département
 				// (vide si le feu est parti hors de la période de publication, ou avant juin 2024).
 				let
-				    // Table.Buffer : chaque fichier est lu une seule fois
-				    Source = Table.Buffer(BDIFF_propre),
-				    MdF = Table.Buffer(MDF_propre),
-				    Fusion = Table.NestedJoin(Source, {"Date", "Code département"}, MdF, {"Date", "Code département"}, "MdF", JoinKind.LeftOuter),
-				    AjoutNiveau = Table.ExpandTableColumn(Fusion, "MdF", {"Niveau"}, {"Niveau Météo des forêts"}),
-				    Types = Table.TransformColumnTypes(AjoutNiveau, {{"Niveau Météo des forêts", Int64.Type}}),
-				    // le même niveau en libellé, pour les graphiques
-				    Libelles = {"1 - faible", "2 - modéré", "3 - élevé", "4 - très élevé"},
-				    AjoutLibelle = Table.AddColumn(Types, "Niveau du jour", each
-				        if [Niveau Météo des forêts] = null then "Pas de bulletin" else Libelles{[Niveau Météo des forêts] - 1},
-				        type text)
+				    // minimisation (regles.md, partie 4) : ni le code commune d'origine, ni la date de chargement
+				    Source = Table.SelectColumns(LireEtoile("fait_feu"),
+				        {"date", "departement", "code_commune_2026", "cause", "surface_parcourue_ha", "surface_foret_ha"}),
+				    Vides = Table.ReplaceValue(Source, "", null, Replacer.ReplaceValue, {"surface_parcourue_ha", "surface_foret_ha"}),
+				    // même libellé que la dimension Causes : « Non renseignée »
+				    Libelle = Table.ReplaceValue(Vides, "inconnue", "Non renseignée", Replacer.ReplaceValue, {"cause"}),
+				    Types = Table.TransformColumnTypes(Libelle, {
+				        {"date", type date}, {"departement", type text}, {"code_commune_2026", type text}, {"cause", type text},
+				        {"surface_parcourue_ha", type number}, {"surface_foret_ha", type number}
+				    }, "en-US"),
+				    Renommer = Table.RenameColumns(Types, {
+				        {"date", "Date"}, {"departement", "Code département"}, {"code_commune_2026", "Code commune"},
+				        {"cause", "Cause"}, {"surface_parcourue_ha", "Surface (ha)"}, {"surface_foret_ha", "Surface forêt (ha)"}
+				    }),
+				    AjoutAnnee = Table.AddColumn(Renommer, "Année", each Date.Year([Date]), Int64.Type),
+				    Publies = Table.SelectRows(JoursDepartement, each [Niveau] <> null),
+				    Fusion = Table.NestedJoin(AjoutAnnee, {"Date", "Code département"}, Publies, {"Date", "Code département"}, "Jour", JoinKind.LeftOuter),
+				    AjoutNiveau = Table.ExpandTableColumn(Fusion, "Jour", {"Niveau"}, {"Niveau Météo des forêts"}),
+				    // le même niveau en libellé, pour les graphiques : « 2 - modéré », avec les libellés de dim_niveau
+				    Niveaux = LireEtoile("dim_niveau"),
+				    Libelles = Record.FromList(Niveaux[libelle], Niveaux[niveau]),
+				    AjoutLibelle = Table.AddColumn(AjoutNiveau, "Niveau du jour", each
+				        if [Niveau Météo des forêts] = null then "Pas de bulletin"
+				        else Text.From([Niveau Météo des forêts]) & " - " & Record.Field(Libelles, Text.From([Niveau Météo des forêts])),
+				        type text),
+				    Final = Table.SelectColumns(AjoutLibelle, {
+				        "Année", "Date", "Code département", "Code commune", "Surface (ha)", "Surface forêt (ha)", "Cause",
+				        "Niveau Météo des forêts", "Niveau du jour"
+				    })
 				in
-				    AjoutLibelle
+				    Final
 
 	annotation PBI_ResultType = Table

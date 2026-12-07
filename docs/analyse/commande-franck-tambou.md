@@ -94,7 +94,7 @@ Aucune question n'a de source « complet ». Aucune case « inconnu » : tout a 
 ### Ce qui a changé par rapport à la section 5
 
 - je voulais 10 ans d'indice apparié aux départs, d'avril à octobre : la Météo des forêts n'a que 3 étés, de juin à septembre, et seules 2024 et 2025 se croisent avec la BDIFF. Copernicus rattrape l'historique, mais en proxy
-- je voulais les départs avec leur cause, par commune, sur 10 ans : dans le 67, la BDIFF a 12 années vides sur 20, et la cause est vide pour 71 feux sur 84
+- je voulais les départs avec leur cause, par commune, sur 10 ans : dans le 67, la BDIFF a 12 années vides sur 20, et la cause est vide pour 70 feux sur 83 (sans le doublon de Haguenau, règle B3)
 - je pensais trouver les effectifs et les coûts par centre (Q1 à Q3) : aucune source ouverte ne descend au centre, et on ne les demande pas au SDIS 67 (minimisation). L'OFGL donne le budget de tout le SDIS, les SIS des totaux annuels par département
 - je n'avais pas prévu de jointure par maille : Copernicus est une grille, il faut une table commune -> maille avant tout calcul sur l'indice
 - pour Q6, je voulais les mêmes données pour la France que pour le 67 : au niveau national on se limite aux niveaux officiels et aux feux de végétation des SIS

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "sources",
+  "position": {
+    "x": 16,
+    "y": 652,
+    "z": 15,
+    "width": 1248,
+    "height": 52,
+    "tabOrder": 15
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Sources : BDIFF 2006-2025 (feux de forêt saisis), Météo des forêts 2024-2026, FWI de Copernicus 2006 à août 2026, BD Forêt de l'IGN, statistiques des SIS. Les feux de 2026 ne sont pas encore publiés par la BDIFF (diffusion en 2027).",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "8.5pt",
+                      "color": "#6B726E"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
