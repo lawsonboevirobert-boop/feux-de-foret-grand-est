@@ -392,6 +392,7 @@ Chiffres recalculés le 25/11/2026 avec le FWI du pipeline, pondéré par la for
 - **Objectif :** dire au SDIS 67 si un seuil propre couvre nettement plus de départs que le seuil régional, pour le même nombre de jours de renfort
 - **Objectif SMART :** d'ici le rendu du 11 décembre 2026, sur les années de test 2017-2025 (FWI seul, calage 2006-2016), dans le Bas-Rhin, année entière : le seuil propre est recommandé s'il couvre au moins 20 % de départs en plus que le seuil régional, sans utiliser plus de jours de renfort. Sinon, on garde le seuil régional
   - valeur de départ : **−10 %** (35 départs couverts sur 63 avec le seuil propre, 39 avec le seuil régional, pour 40 et 44 jours de renfort par saison). Le seuil propre ne passe pas la barre : on garde le seuil régional. Voir « Valeur de départ » plus bas
+  - **marge d'erreur de la valeur de départ : de −21 % à −2 %** (à 95 %, en tirant 10 000 fois des jours entiers, car les départs d'un même jour ne sont pas indépendants ; `python -m src.marges`, [marges des KPI](../docs/analyse/marges-kpi.md), #114). Aucun tirage n'atteint +20 % : garder le seuil régional ne tient pas au hasard des départs du test
   - ce qui est déjà établi : un même niveau officiel ne donne pas le même nombre de jours selon le département (60 jours « modéré » ou plus dans le 67 en 2024-2026, 50 dans les Vosges, 110 dans la Marne)
 
 **Pourquoi pas les années de Lawson (calage 2017-2022, test 2023-2025).** Le journal du 19/11 donne deux jeux d'années : FWI seul, calage 2006-2016 et test 2017-2025 ; règle de H3, calage 2017-2022 et test 2023-2025, parce qu'elle a besoin des vacances scolaires. Mes deux seuils sont du FWI seul, donc je prends le premier. Et sur 2023-2025 le 67 n'a que 13 départs (2, 1 et 10) : sous le plancher de 20, je ne pourrais rien recommander. Pour qu'on puisse lire mon KPI à côté de celui de Lawson, je donne aussi l'écart sur ses années, pour information : 2 départs couverts sur 13 avec les deux seuils.
@@ -476,9 +477,9 @@ Avant d'avoir le FWI sur toutes les années, la Météo des forêts montre déj�
 
 - **Relevant :** il répond directement à la décision « seuil commun ou seuil propre », sans redire ce que mesure le KPI de Lawson
 - **Accepted :** « un seuil propre au 67 couvre X % de départs en plus pour le même nombre de jours » se dit en une phrase. Le seuil actuel du SDIS est à confirmer (#41)
-- **Credible :** moyen. Les années de calage et de test, le budget et le seuil de décision sont écrits avant le calcul, mais le test du 67 repose sur deux étés
+- **Credible :** moyen. Les années de calage et de test, le budget et le seuil de décision sont écrits avant le calcul, et la valeur est donnée avec sa marge d'erreur, mais le test du 67 repose sur deux étés
 - **Easy :** oui, une fois le FWI 2006-2025 et la table #62 prêts : le calcul de Lawson, lancé sur deux zones
-- **Robust :** fragile. Avec 63 départs, un écart de 20 % correspond à quelques départs couverts en plus. D'où l'affichage année par année
+- **Robust :** chiffré : −10 %, entre −21 % et −2 % (#114). La marge reste négative, donc même en tenant compte du hasard le seuil propre ne fait pas mieux, et aucun des 10 000 tirages n'atteint +20 %. Deux limites : la marge ne compte que le hasard des départs du test, les deux seuils calés sur 2006-2016 sont pris tels quels ; et 50 des 63 départs sont en 2020 et 2022, d'où le garde-fou 2 et l'affichage année par année
 
 ### Garde-fous
 
