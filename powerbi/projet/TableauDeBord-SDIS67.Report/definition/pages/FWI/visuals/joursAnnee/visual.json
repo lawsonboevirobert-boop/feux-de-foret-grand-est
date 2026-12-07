@@ -382,7 +382,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Jours de renfort par saison, mars à octobre (budget supposé : 20 par saison)'"
+                  "Value": "'Jours de renfort par saison, mars à octobre (budget supposé : 20 ; 2026 jusqu''en août)'"
                 }
               }
             },

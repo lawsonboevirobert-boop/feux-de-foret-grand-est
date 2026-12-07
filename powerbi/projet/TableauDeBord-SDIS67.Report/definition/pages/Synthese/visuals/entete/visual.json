@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "BDIFF 2006-2025. Une année sans aucun feu saisi dans un département est « non renseignée », jamais 0. L'évolution ne compare que les départements renseignés les deux années.",
+                    "value": "Les feux de végétation des SIS (2008-2024) se comparent d'une année à l'autre ; les feux saisis dans la BDIFF (2006-2025) dépendent du nombre de départements qui saisissent. L'évolution ne compare que les départements renseignés.",
                     "textStyle": {
                       "fontWeight": "normal",
                       "fontSize": "9pt",

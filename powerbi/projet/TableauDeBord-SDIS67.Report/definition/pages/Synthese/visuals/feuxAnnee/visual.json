@@ -3,11 +3,11 @@
   "name": "feuxAnnee",
   "position": {
     "x": 232,
-    "y": 200,
-    "z": 11,
+    "y": 460,
+    "z": 12,
     "width": 640,
-    "height": 504,
-    "tabOrder": 11
+    "height": 244,
+    "tabOrder": 12
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -47,6 +47,25 @@
               "queryRef": "Incendies.Nb feux",
               "nativeQueryRef": "Nb feux",
               "displayName": "Feux saisis"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Incendies"
+                    }
+                  },
+                  "Property": "Départements renseignés"
+                }
+              },
+              "queryRef": "Incendies.Départements renseignés",
+              "nativeQueryRef": "Départements renseignés",
+              "displayName": "Départements qui saisissent"
             }
           ]
         }
@@ -382,7 +401,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Feux saisis par année (une année absente : aucun département renseigné)'"
+                  "Value": "'Feux saisis dans la BDIFF (dépend de la saisie : survoler une barre)'"
                 }
               }
             },

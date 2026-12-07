@@ -194,6 +194,17 @@ table Incendies
 	measure 'Accueil : part involontaire' = CALCULATE ( [Part involontaire (causes connues)], ALL ( Calendrier ), ALL ( Departements ), ALL ( Causes ) )
 		formatString: 0.0%
 
+	measure 'Feux de végétation (SIS)' =
+			-- les feux de végétation des statistiques des SIS : la série qui se compare d'une année à l'autre.
+			-- Le segment des années (Calendrier) s'ajoute par KEEPFILTERS ( TREATAS ), la table étant annuelle. Vide de 2010 à 2013 (S2)
+			CALCULATE ( SUM ( InterventionsSIS[Feux de végétation] ), KEEPFILTERS ( TREATAS ( VALUES ( Calendrier[Année] ), InterventionsSIS[Année] ) ) )
+		formatString: #,0
+
+	measure 'Départements renseignés' =
+			-- combien de départements ont saisi au moins un feu dans la BDIFF : ce qui fait monter ou baisser les feux saisis
+			DISTINCTCOUNT ( Incendies[Code département] )
+		formatString: 0
+
 	measure 'Message 2026' =
 			-- s'affiche seulement quand 2026 est choisie dans le segment des années
 			IF (
