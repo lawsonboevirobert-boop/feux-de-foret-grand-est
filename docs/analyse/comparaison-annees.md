@@ -52,11 +52,13 @@ Pour l'équipe et pour la réponse au SDIS, état au 07/12/2026. Calculs refaits
 
 Corrélation de rang (Spearman) sur les 13 années où les SIS ont le détail des feux de végétation (2008, 2009, 2014 à 2024) :
 
-| Comparaison | Corrélation |
-|---|---|
-| FWI moyen de mars à octobre, et feux de végétation du Grand Est | **0,87** |
-| jours au-dessus du seuil de 23,0, et feux de végétation du Grand Est | **0,90** |
-| FWI moyen du Grand Est, et feux de végétation du Bas-Rhin seul | 0,58 |
+| Comparaison | Corrélation | Valeur p |
+|---|---|---|
+| FWI moyen de mars à octobre, et feux de végétation du Grand Est | **0,87** | 0,0001 |
+| jours au-dessus du seuil de 23,0, et feux de végétation du Grand Est | **0,90** | 0,00003 |
+| FWI moyen du Grand Est, et feux de végétation du Bas-Rhin seul | 0,58 | 0,04 |
+
+La valeur p est la chance d'observer un lien aussi fort si le FWI n'avait rien à voir avec le nombre de feux : même sur 13 années, elle est très faible pour le Grand Est (calcul proposé par Denis sur #112).
 
 - C'est un argument de plus pour déclencher le renfort sur le FWI (réponse au SDIS, partie 2) : d'une année à l'autre, il dit quelles saisons auront beaucoup de feux.
 - Le lien est plus faible pour le Bas-Rhin seul. Un seul département a moins de feux, et certaines années s'écartent : 2017 est l'année la plus basse (164 feux de végétation) alors que son FWI est dans la moyenne (5,8).
@@ -117,6 +119,8 @@ Chaque bulletin donne le niveau du lendemain (J1) et celui du surlendemain (J2).
 | dont déjà annoncés en J2 | 46 (67 %) | **597 (86 %)** |
 | annoncés en J2 mais pas confirmés en J1 | 12 | 17 |
 | même niveau en J1 et en J2 | 97 % | 88 % |
+
+Les 693 jours de ce tableau couvrent toute la saison publiée (28 mai au 5 octobre), alors que les 683 du premier tableau s'arrêtent à la fenêtre commune (4 juin - 30 septembre). Les bulletins bruts passent par les mêmes règles que le nettoyage (M2 à M4 de `regles.md`).
 
 Dans une saison chargée comme 2026, le SDIS pouvait préparer le renfort deux jours avant pour 86 % des jours à risque, avec très peu de fausses annonces. C'est utile pour la limite que nous écrivions : le FWI de nos tests est calculé avec la météo observée, alors que le SDIS décide sur une prévision.
 
