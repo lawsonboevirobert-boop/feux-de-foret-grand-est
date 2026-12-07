@@ -110,6 +110,11 @@ Le protocole (partie 2) supposait qu'une saison chaude au printemps pouvait épu
 - **la météo observée :** comme pour H3, le FWI de Copernicus est calculé avec la météo du jour, alors que le SDIS décide la veille
 - **un seul seuil pour la région :** les jours de renfort sont décidés pour tout le Grand Est. Le seuil propre au 67 n'apporte rien (fiche de Franck, −10 %)
 
+## 6. Pistes pour la suite (après le calcul, hors du test figé)
+
+- **garder des jours en réserve pour août** (proposition de Denis sur #103) : le plafond prend les jours dans l'ordre du calendrier, et un été chaud épuise le budget dès juillet (le 09/07 en 2020), alors que 157 départs tombent ensuite un jour au-dessus du seuil. Une règle qui réserve une partie du budget à août et septembre, ou qui relève le seuil quand le budget s'épuise vite, ferait peut-être mieux. À tester avec un nouveau protocole figé avant le calcul, sur les mêmes années
+- **le budget réel du SDIS** (#41) : c'est le paramètre qui change le plus le résultat. Les résultats sont déjà donnés pour 10, 20 et 30 jours
+
 ## Refaire le calcul
 
 ```
