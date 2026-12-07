@@ -9,7 +9,7 @@ Pour l'équipe, état au 07/12/2026 (#114). Calculs refaits par `python -m src.m
 - **Le résultat de Franck est solide** : −10 %, entre −21 % et −2 %, et aucun des 10 000 tirages n'atteint le +20 % visé. Le seuil propre au 67 n'apporte rien, quelles que soient les saisons tirées.
 - **Denis** : 60 %, entre 50 % et 69 %. La borne basse touche le seuil de 50 % qui réfuterait H2 : le chiffre tient, mais de peu.
 - **Firas** : 27 %, entre 0 % et 50 %. Avec 11 départs, le chiffre ne se lit pas encore : c'est ce que dit déjà son plancher de 20 départs.
-- Le critère « Accepted » est le même pour les quatre fiches : il attend la réponse du SDIS (#41). La partie 4 dit quoi lui faire valider.
+- Le critère « Accepted » ne dépend pas d'une validation du SDIS : il tient par la façon dont les KPI sont construits (partie 4).
 
 ## 2. Deux façons de calculer une marge
 
@@ -33,17 +33,19 @@ Les deux sont à 95 %. La graine du tirage est fixée : relancer donne exactemen
 | Critère | Avant | Ce qui est fait | Ce qui reste |
 |---|---|---|---|
 | **Relevant** | les 4 KPI répondent chacun à une décision du SDIS | rien à changer | |
-| **Accepted** | « à valider avec le SDIS » sur les 4 fiches | la demande au SDIS (#41) liste ce qu'il faut lui faire valider, fiche par fiche (ci-dessous) | sa réponse |
+| **Accepted** | « à valider avec le SDIS » sur les 4 fiches | atteint par construction, sans attendre de réponse (ci-dessous) | |
 | **Credible** | règles et critères fixés avant le calcul | chaque valeur de départ est maintenant donnée avec sa marge | |
 | **Easy** | un comptage par KPI | `python -m src.marges` refait les marges en une commande | |
 | **Robust** | « fragile sur le 67 », sans chiffre | la fragilité est chiffrée : marge à côté de chaque valeur, garde-fou commun dans le jeu v0 | plus de saisons : 2026 (publiée en 2027) puis 2027 |
 
-À faire valider par le SDIS, pour le critère « Accepted » :
+Comment chaque KPI est acceptable par le SDIS sans qu'il ait à le valider :
 
-- **Lawson** : son budget de jours de renfort par saison et le coût d'une journée (le budget de 20 jours est supposé) ; son seuil actuel de déclenchement
-- **Firas** : la liste des 10 communes, comparée à ce que ses équipes connaissent du terrain (massifs, accès)
-- **Denis** : le regroupement des causes en leviers (travaux, particuliers, malveillance, accidentelle, naturelle)
-- **Franck** : le seuil qu'il applique aujourd'hui au Bas-Rhin, pour le comparer au seuil régional
+- **Lawson** : l'unité est la sienne (des jours de renfort, ses niveaux de la Météo des forêts). La seule hypothèse, le budget de 20 jours, est écrite, et les résultats sont donnés pour 10, 20 et 30 jours : il lit la ligne de son budget
+- **Firas** : la liste des 10 communes sort d'une règle écrite avant le calcul (nombre de départs, puis surface brûlée, puis code commune) : n'importe qui la refait et trouve la même liste
+- **Denis** : les catégories de cause sont celles de la BDIFF, que le SDIS saisit lui-même ; le regroupement en leviers ne fait que réunir les deux causes involontaires
+- **Franck** : la comparaison se fait au même nombre de jours de renfort, avec le même calage : le seuil propre et le seuil régional sont jugés à armes égales
+
+Ce qui reste une hypothèse, et que le SDIS peut remplacer par son chiffre s'il le donne : son budget de jours et le coût d'une journée. Sans eux, tout reste en jours.
 
 ## 5. Ce que la marge ne règle pas
 

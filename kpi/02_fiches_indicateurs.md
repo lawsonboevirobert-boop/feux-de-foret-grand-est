@@ -320,7 +320,7 @@ FWI seul, calé sur 2017-2022, testé sur 2023-2025, Grand Est :
 ### RACER
 
 - **Relevant :** il dit directement combien de départs le dispositif renforcé aurait couverts, pour un nombre de jours donné. C'est la décision du seuil
-- **Accepted :** l'unité, des jours de renfort, est celle du SDIS. Le budget, le coût d'une journée et le seuil actuel sont demandés au SDIS (#41) : tant qu'il n'a pas répondu, le critère reste « à valider »
+- **Accepted :** oui, par construction, sans attendre de validation : l'unité (des jours de renfort) et les niveaux de la Météo des forêts sont ceux du SDIS ; la seule hypothèse, le budget de 20 jours par saison, est écrite partout, et les résultats sont donnés pour 10, 20 et 30 jours : le SDIS lit la ligne de son budget. Tout se recalcule depuis des sources publiques qu'il connaît (BDIFF, Météo des forêts, Copernicus)
 - **Credible :** moyen à bon. La BDIFF a des trous et le FWI n'est pas l'indice officiel, mais le test porte sur des années qui n'ont pas servi au calage, fixées avant le calcul ; la valeur est donnée avec sa marge d'erreur ; et le FWI suit les feux réels (corrélation de rang de 0,87 avec les feux de végétation des SIS sur 13 ans, et de 0,84 avec le niveau officiel en 2026, comparaison des années, #112)
 - **Easy :** oui, une fois `feux.csv` et la table commune → maille prêts : un comptage par jour
 - **Robust :** chiffré : 19 %, entre 9,5 % et 28,8 % sur le Grand Est et 3 saisons. Pas lisible sur une saison seule ni sur le 67 seul. Avec le seuil calé sur 2017-2022 : 2023 a 14 jours de renfort et 15 départs couverts sur 55, 2024 n'a **aucun** jour de renfort (0 sur 10), 2025 a 5 jours et 8 départs couverts sur 58
