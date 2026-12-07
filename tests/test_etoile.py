@@ -150,6 +150,12 @@ class TestFaits(unittest.TestCase):
         self.assertEqual(str(j["niveau"].dtype), "Int64")
         self.assertTrue(pd.isna(j.loc[1, "niveau"]))  # vide, pas « faible »
 
+    def test_comptes_entiers_et_vide_garde(self):
+        j = tables.fait_jour_departement(jours())
+        self.assertEqual(str(j["nb_feux"].dtype), "Int64")
+        self.assertEqual(j.loc[0, "nb_feux"], 1)
+        self.assertTrue(pd.isna(j.loc[1, "nb_feux"]))  # année non renseignée : vide, pas 0 (P1)
+
 
 class TestRegles(unittest.TestCase):
     def test_etoile_propre_on_passe(self):
