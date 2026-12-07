@@ -2,7 +2,8 @@
 
     python -m src.annees
 
-Lit les tables du nettoyage (data/processed/) et écrit docs/analyse/annees/comparaison.csv.
+Lit les tables du nettoyage (data/processed/) et les bulletins bruts de la Météo des forêts (pour la prévision
+à deux jours), et écrit dans docs/analyse/annees/ : comparaison.csv, correlations.json et les trois tables meteo_*.csv.
 """
 
 import json
@@ -11,7 +12,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import comparaison
+from . import comparaison, meteo_des_forets
 
 RACINE = Path(__file__).resolve().parents[2]
 PROPRE = RACINE / "data" / "processed"
@@ -45,6 +46,51 @@ def main():
     print(f"\ncorrélation de rang, FWI moyen et feux de végétation des SIS ({corr['annees']} années) : {corr['fwi_moyen']:.2f}")
     print(f"jours au-dessus du seuil et feux de végétation des SIS : {corr['jours_fwi_au_dessus_du_seuil']:.2f}")
     print(f"FWI moyen du Grand Est et feux de végétation du Bas-Rhin : {corr['fwi_moyen_67']:.2f}")
+
+    meteo(jd)
+
+
+def bulletins_bruts():
+    """Les bulletins tels que publiés, avec la prévision à deux jours (niveau_j2) que le nettoyage ne garde pas.
+    Le séparateur change selon l'année (règle M1), d'où sep=None."""
+    morceaux = []
+    for fichier in sorted((RACINE / "data" / "raw" / "meteo_des_forets").glob("mdf_*.csv.gz")):
+        b = pd.read_csv(fichier, sep=None, engine="python", dtype=str)
+        morceaux.append(pd.DataFrame({
+            "emis": pd.to_datetime(b["date"].str[:10]),
+            "departement": b["num_dep"].str.zfill(2),           # « 8 » en 2024-2025, « 08 » en 2026 (règle M2)
+            "niveau_j1": b["niveau_j1"], "niveau_j2": b["niveau_j2"],
+        }))
+    if not morceaux:
+        sys.exit("pas de bulletin dans data/raw/meteo_des_forets : lancer `python -m src.recuperation meteo_des_forets`")
+    return pd.concat(morceaux, ignore_index=True)
+
+
+def meteo(jd):
+    """2026 vue par la Météo des forêts, à côté de 2024 et 2025."""
+    mdf = lire("meteo_des_forets.csv", parse_dates=["date"])[["date", "departement", "niveau"]]
+    mdf["niveau"] = mdf["niveau"].astype(int)
+    jours = meteo_des_forets.jours_par_annee(mdf)
+    medianes, rangs = meteo_des_forets.fwi_par_niveau(mdf[mdf["departement"].isin(comparaison.GRAND_EST)], jd)
+    bulletins = bulletins_bruts()
+    j2 = meteo_des_forets.fiabilite_j2(bulletins[bulletins["departement"].isin(comparaison.GRAND_EST)])
+
+    jours.to_csv(SORTIE / "meteo_jours_par_departement.csv", index=False)
+    medianes.round(2).to_csv(SORTIE / "meteo_fwi_par_niveau.csv", index=False)
+    j2.round(3).to_csv(SORTIE / "meteo_prevision_j2.csv", index=False)
+
+    ge = jours[jours["departement"].isin(comparaison.GRAND_EST)].groupby("annee")[["modere_ou_plus", "eleve_ou_plus"]].sum()
+    print("\nMétéo des forêts, 4 juin - 30 septembre, Grand Est (jours x département) :")
+    print(ge.to_string())
+    for a, g in jours.groupby("annee"):
+        x = g.set_index("departement")["modere_ou_plus"]
+        rang = int(x.rank(ascending=False, method="min")["67"])
+        print(f"{a} : France, département médian {x.median():.0f} jours ; Bas-Rhin {x['67']} jours, {rang}e sur {len(x)}")
+    print("\nFWI médian selon le niveau, Grand Est :")
+    print(medianes.pivot(index="niveau", columns="annee", values="median").round(1).to_string())
+    print("corrélation de rang FWI / niveau :", {a: round(v, 2) if v is not None else None for a, v in rangs.items()})
+    print("\nprévision à deux jours, Grand Est :")
+    print(j2.round(3).to_string(index=False))
 
 
 if __name__ == "__main__":
