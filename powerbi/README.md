@@ -40,6 +40,7 @@ Le modèle : deux tables de faits et quatre dimensions, plus deux tables de para
 | Departements | `dim_departement` | un des 10 départements |
 | Communes | `dim_commune`, plus le nom du COG | une des 5 115 communes |
 | Causes | `dim_cause` | une cause (« Non renseignée » quand elle est vide) |
+| InterventionsSIS (faits) | `data/processed/interventions_sis.csv` (pas dans l'étoile), Grand Est | un département et une année, 2008-2024 |
 | Seuil | (paramètre) | un niveau de la Météo des forêts, pour la page Décision |
 | SeuilFWI | (paramètre) | un seuil de FWI, pour la page FWI |
 
@@ -57,7 +58,7 @@ Le modèle : deux tables de faits et quatre dimensions, plus deux tables de para
 2. Pour chaque fichier de `requetes/`, dans l'ordre :
    - Accueil > Nouvelle source > Requête vide
    - Accueil > Éditeur avancé, tout effacer, coller le contenu du fichier
-   - renommer la requête (volet de gauche) avec le nom du fichier sans le numéro : `DossierProjet`, `LireEtoile`, `JoursDepartement`, `Incendies`, `MeteoForets`, `Communes`, `Departements`, `Causes`, `Seuil`, `Calendrier`, `SeuilFWI`
+   - renommer la requête (volet de gauche) avec le nom du fichier sans le numéro : `DossierProjet`, `LireEtoile`, `JoursDepartement`, `Incendies`, `MeteoForets`, `Communes`, `Departements`, `Causes`, `Seuil`, `Calendrier`, `SeuilFWI`, `InterventionsSIS`
 3. Dans `DossierProjet`, vérifier le chemin du dépôt (avec le `\` à la fin).
 4. Clic droit sur `LireEtoile` (une fonction) puis sur `JoursDepartement` > décocher « Activer le chargement » (ce sont des étapes intermédiaires).
 5. Si Power BI demande un niveau de confidentialité : « Organisationnel » pour tous les fichiers.
@@ -77,6 +78,7 @@ Le modèle : deux tables de faits et quatre dimensions, plus deux tables de para
 | `Departements[Code département]` | `MeteoForets[Code département]` |
 | `Communes[Code commune]` | `Incendies[Code commune]` |
 | `Causes[Cause]` | `Incendies[Cause]` |
+| `Departements[Code département]` | `InterventionsSIS[Code département]` |
 
 Ne pas relier `Communes` à `Departements`, ni `Seuil` ou `SeuilFWI` à quoi que ce soit. Power BI crée parfois des relations tout seul : supprimer celles qui ne sont pas dans le tableau.
 
@@ -116,8 +118,8 @@ Titre : **735 feux saisis dans le Grand Est depuis 2006, dont la moitié dans le
 
 - segments : `Calendrier[Année]`, `Departements[Département]`, `Causes[Cause]`
 - 4 cartes : `Nb feux`, `Évolution vs N-1` (titre tiré de la mesure `Titre évolution` : « Évolution 2025 / 2024 » sans année choisie), `Surface brûlée (ha)`, `Part hors juin-septembre`
-- histogramme : `Nb feux` par `Calendrier[Année]`. Les trous sont des années non renseignées : l'écrire dans le sous-titre du visuel
-- carte : `Departements[Lieu]`, taille = `Nb feux`
+- histogramme du haut : `Feux de végétation (SIS)` par `InterventionsSIS[Année]`, la série qui se compare d'une année à l'autre (2008-2009 et 2014-2024)
+- histogramme du bas : `Nb feux` (BDIFF) par `Calendrier[Année]`, avec `Départements renseignés` en infobulle : la hauteur des barres dépend aussi de la saisie (2 départements en 2018, 10 en 2025). Pas de second axe : deux échelles sur un même graphique trompent la lecture
 - barres horizontales triées : `Nb feux` par `Departements[Département]`
 
 ### Page 2 · Analyse (Pourquoi ?)

@@ -243,3 +243,17 @@ VAR v = [Nb feux]
 RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "#,0", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
 // Les autres : Évolution vs N-1 (texte), Surface brûlée (ha) (texte), Part hors juin-septembre (texte), Part cause connue (texte), Nb causes connues (texte), Part involontaire (causes connues) (texte), Jours de renfort (texte), Taux couverts (Météo des forêts) (texte), Précision (texte), Jours de renfort sans feu (texte), Secteurs prioritaires 67, 2024-2025 (texte), Jours de renfort (FWI) (texte), Départs couverts (FWI) (texte), Taux couverts (FWI) (texte), Précision (FWI) (texte)
+
+// ---------- Comparer les années (#111) ----------
+// La BDIFF ne se compare pas d'une année à l'autre : le nombre de départements qui saisissent change.
+// Les feux de végétation des SIS (table InterventionsSIS, requête 12) se comparent.
+
+Feux de végétation (SIS) =
+-- le segment des années (Calendrier) s'ajoute par KEEPFILTERS ( TREATAS ), la table étant annuelle. Vide de 2010 à 2013 (S2)
+CALCULATE ( SUM ( InterventionsSIS[Feux de végétation] ), KEEPFILTERS ( TREATAS ( VALUES ( Calendrier[Année] ), InterventionsSIS[Année] ) ) )
+// format : #,0. Grand Est : 5 548 en 2020, 2 489 en 2021, 1 824 en 2024 (docs/analyse/comparaison-annees.md)
+
+Départements renseignés =
+-- combien de départements ont saisi au moins un feu dans la BDIFF : ce qui fait monter ou baisser les feux saisis
+DISTINCTCOUNT ( Incendies[Code département] )
+// infobulle de l'histogramme BDIFF de la page Synthèse : 2 en 2018, 9 en 2020, 10 en 2025
