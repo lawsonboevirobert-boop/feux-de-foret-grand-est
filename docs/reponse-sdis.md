@@ -133,4 +133,4 @@ Tous les calculs sont dans le dépôt du projet et se refont avec les commandes 
 - le test des autres variables : [test-h3.md](analyse/test-h3.md)
 - la comparaison des années, de 2006 à 2026 : [comparaison-annees.md](analyse/comparaison-annees.md)
 - les indicateurs et leurs garde-fous : [kpi/02_fiches_indicateurs.md](../kpi/02_fiches_indicateurs.md)
-- les choix faits en route et leurs raisons : [decisions.md](decisions.md)
+- les choix faits en route et leurs raisons : [decisions.md](decisions.md) pour les données et le pipeline, [kpi/decisions.md](../kpi/decisions.md) pour les indicateurs, le bruit, l'attribution, le classement et le ROI
