@@ -74,7 +74,7 @@ Un FWI de 20 correspond à un jour « modéré » plutôt bas : dans le Bas-Rhin
 
 ### Un seuil régional suffit
 
-Nous avons calé sur 2006-2016 un seuil pour le Bas-Rhin seul, et l'avons comparé au seuil régional sur 2017-2025. Il couvre 35 des 63 départs du département, contre 39 pour le seuil régional, avec un peu moins de jours (40 contre 44 par saison). Rapportées aux jours utilisés, les deux règles font pareil. Rien ne justifie un seuil propre.
+Nous avons calé sur 2006-2016 un seuil pour le Bas-Rhin seul, et l'avons comparé au seuil régional sur 2017-2025. Il couvre 35 des 63 départs du département, contre 39 pour le seuil régional, avec un peu moins de jours (39 contre 44 par saison). Rapportées aux jours utilisés, les deux règles font pareil. Rien ne justifie un seuil propre.
 
 ### Ajouter d'autres variables ne choisit pas mieux les jours
 
