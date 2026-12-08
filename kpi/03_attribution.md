@@ -18,8 +18,8 @@ Termes : [glossaire](glossaire.md). Choix (point de comparaison, critère, péri
 | **Action évaluée** | remplacer la pratique actuelle (un niveau de la Météo des forêts, valeur non publiée, #41) par la règle de Q4 | lancer patrouilles et guet les jours de renfort de la règle |
 | **Indicateur suivi** | taux de départs couverts à 20 jours de renfort par saison (KPI principal, [fiche de Lawson](02_fiches_indicateurs.md)) | part des départs des jours de renfort qui atteignent 1 ha, dans le 67 |
 | **Variation attendue** | plus de départs couverts que la pratique actuelle, au même nombre de jours | une baisse : un feu repéré plus tôt s'étend moins. Aucune source ne chiffre l'effet d'une patrouille : on ne fixe que le sens (supposé) |
-| **Référence** | celle du KPI principal : la dernière saison lisible. Sur les saisons cumulées, la valeur de la règle avant toute action. Les deux sont dans la [fiche de Lawson](02_fiches_indicateurs.md#référence-bruit-et-seuil-dalerte-séance-3-0812) | avant toute action, 16 % dans le 67 (3 départs sur 19, marge 0 % à 38 %) et 22 % dans le Grand Est (21 sur 97, marge 14 % à 30 %), 2017-2025 |
-| **Bruit** | celui du KPI principal, dans la même [fiche](02_fiches_indicateurs.md#référence-bruit-et-seuil-dalerte-séance-3-0812) | non estimable : aucune saison n'a 20 départs les jours de renfort dans le 67 |
+| **Référence** | celle du KPI principal : la dernière saison lisible. Sur les saisons cumulées, la valeur de la règle avant toute action. Les deux sont dans la [fiche de Lawson](02_fiches_indicateurs.md#référence-bruit-et-seuil-dalerte-q3-q4-séance-3) | avant toute action, 16 % dans le 67 (3 départs sur 19, marge 0 % à 38 %) et 22 % dans le Grand Est (21 sur 97, marge 14 % à 30 %), 2017-2025 |
+| **Bruit** | celui du KPI principal, dans la même [fiche](02_fiches_indicateurs.md#référence-bruit-et-seuil-dalerte-q3-q4-séance-3) | non estimable : aucune saison n'a 20 départs les jours de renfort dans le 67 |
 
 Le bruit et les seuils d'alerte des autres indicateurs sont dans le [tableau du jeu](02_fiches_indicateurs.md#référence-bruit-et-seuil-dalerte-de-chaque-indicateur-séance-3).
 

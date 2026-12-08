@@ -366,7 +366,7 @@ On est fin 2027, le SDIS a mal réglé son dispositif renforcé à cause de cet 
 | Nombre de départs de la période, années non renseignées, part des départs hors juin-septembre (43 %) | contexte | dit si le taux est lisible, ne guide pas l'action |
 | Les 20 jours de FWI le plus haut choisis après coup ; les jours « modéré » ou plus de la Météo des forêts ; le taux du 67 seul | écartés | raisons dans les [écartés du jeu](#écartés) |
 
-### Référence, bruit et seuil d'alerte (séance 3, 08/12)
+### Référence, bruit et seuil d'alerte (Q3, Q4, séance 3)
 
 La méthode, commune à tout le jeu, est dans le [journal](decisions.md) (08/12). Pour ce KPI :
 
@@ -621,7 +621,7 @@ Calculé le 08/12 sur la couche nettoyée (`python -m src.bruit`, #122). Résult
 
 | Indicateur | Rôle | Historique retenu | Tendance | Bruit (plus forte variation ; médiane) | Seuil d'alerte et décision liée | Dernière lecture |
 |---|---|---|---|---|---|---|
-| Taux de départs couverts (règle de Q4) | KPI principal | dans la [fiche de Lawson](#référence-bruit-et-seuil-dalerte-séance-3-0812) | | | | |
+| Taux de départs couverts (règle de Q4) | KPI principal | dans la [fiche de Lawson](#référence-bruit-et-seuil-dalerte-q3-q4-séance-3) | | | | |
 | Feux de 1 ha ou plus couverts | KPI secondaire | 2020-2025 | - | **non estimable** : au moins 20 feux de 1 ha ou plus seulement en 2020 (44) et 2022 (34), deux saisons qui ne se suivent pas | pas de seuil. On lit plusieurs saisons cumulées | - |
 | Part des départs dans les 10 communes prioritaires | KPI secondaire | 2020-2025 | - | **non estimable** : le 67 n'a au moins 20 départs de mars à octobre qu'en 2020 (22) et 2022 (26). Ces années servent en plus à classer les communes : un bruit mesuré dessus serait flatteur | pas de seuil. L'objectif cumule déjà deux saisons (2026 et 2027) ; la marge (0 % à 50 %) reste la seule mesure du hasard | - |
 | Écart de départs couverts, seuil propre contre seuil régional (67) | KPI secondaire | 2020-2025 | - | **non estimable** : le seuil régional ne couvre au moins 20 départs du 67 qu'en 2022 (20) | pas de seuil. La marge (−21 % à −2 %) dit déjà que l'écart n'atteint jamais +20 % | - |
@@ -643,7 +643,7 @@ Calculé le 08/12 sur la couche nettoyée (`python -m src.bruit`, #122). Résult
 
 - Sur 17 lignes, le bruit se mesure pour 6. Pour les autres, une saison seule n'a pas assez de départs. Là où il se mesure, il est **grand** : pour le KPI principal, la variation d'une saison à l'autre dépasse l'écart visé par l'objectif. Aucun de nos indicateurs ne se lit donc sur une saison seule. Ce sont le plancher de 20 et les marges d'erreur qui permettent de conclure, sur des saisons cumulées
 - Les deux alertes viennent de **la saisie** (les causes renseignées en 2025) et de **la météo** (2026). Aucune ne vient d'un changement dans les feux eux-mêmes. Le plan d'attribution devra séparer ces trois causes
-- Une information ne s'écrit qu'une fois. La référence, le bruit et le seuil d'alerte d'un KPI qui a sa fiche vont dans sa fiche, et sa ligne ici devient un renvoi, comme pour le KPI principal. Firas, Franck et Denis déplacent la leur quand ils l'écrivent dans leur fiche
+- Une information ne s'écrit qu'une fois. La référence, le bruit et le seuil d'alerte d'un KPI qui a sa fiche vont dans sa fiche, et sa ligne ici devient un renvoi, comme pour le KPI principal. Firas, Franck et Denis déplacent la leur quand ils l'écrivent dans leur fiche, sous un titre qui porte leur question (par exemple « Référence, bruit et seuil d'alerte (Q5) ») : deux titres identiques donneraient la même ancre, et les renvois tomberaient dans la mauvaise fiche
 
 ### À trancher en groupe pour la v1
 
