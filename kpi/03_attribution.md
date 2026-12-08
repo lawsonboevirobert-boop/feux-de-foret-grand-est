@@ -81,9 +81,10 @@ Fixée le 08/12, avant tout résultat après l'action.
 
 **A. Le choix des jours**
 
-- **Calcul de l'effet :** départs couverts par la règle de Q4 − départs couverts par la pratique actuelle, sur les mêmes départs, cumulés sur les saisons 2027 à 2029. Dans le 67 si le SDIS donne son journal d'activations, sinon sur le Grand Est avec la règle « modéré ou plus »
-- **On conclut à un effet si :** la borne basse de la marge de l'écart (bootstrap par jour, 95 %) est au-dessus de 0, et si les deux règles ont utilisé le même nombre de jours, à 10 % près
-- **On ne conclut pas si :** la marge contient 0, s'il y a moins de 20 départs, ou si les jours diffèrent de plus de 10 %. Dans ce cas, on écrit pourquoi, sans changer de règle ni de saisons pour obtenir un effet
+- **À jours égaux, toujours :** la pratique « modéré » déclenche bien plus de jours que la règle (55 dans le 67 en 2026, contre 20). Comparer les deux telles quelles mesurerait surtout le nombre de jours. Chaque saison, on ne garde donc de la règle qui a le plus de jours que ses jours au FWI le plus haut, autant que l'autre en a utilisé : c'est ce qu'elle aurait fait avec le même budget. Les jours économisés, eux, sont lus à part, sur le garde-fou des jours de renfort : c'est le bénéfice qu'en tire le dossier de ROI (séance 4)
+- **Calcul de l'effet :** départs couverts par la règle de Q4 − départs couverts par la pratique actuelle ramenée au même nombre de jours, sur les mêmes départs, cumulés sur les saisons 2027 à 2029. Dans le 67 si le SDIS donne son journal d'activations, sinon sur le Grand Est avec la règle « modéré ou plus ». En contrôle, les départs couverts par jour de renfort de chaque règle, sans couper aucun jour
+- **On conclut à un effet si :** la borne basse de la marge de l'écart (bootstrap par jour, 95 %) est au-dessus de 0, et si le contrôle va dans le même sens
+- **On ne conclut pas si :** la marge contient 0, s'il y a moins de 20 départs, ou si le contrôle va dans l'autre sens. Dans ce cas, on écrit pourquoi, sans changer de règle ni de saisons pour obtenir un effet
 
 **B. L'effet du renfort sur les feux**
 
