@@ -77,7 +77,6 @@ Statuts :
 | scénarios | Trois jeux d'hypothèses : prudent, central, optimiste. | cours |
 | sensibilité | On fait varier un paramètre à la fois et on regarde si la conclusion change. | cours |
 | hypothèse critique | Le paramètre qui fait basculer la décision pour la plus petite variation, en pourcentage. Elle se vérifie par le calcul. | cours |
-| jour de renfort (unité du ROI) | Notre dossier de ROI compte tous les coûts et les bénéfices en jours de renfort, faute de prix public d'une journée (#41). Pour avoir des euros, on multiplie par ce prix ; le ROI n'en dépend pas. | définition du groupe |
 | baseline reconstituée | La pratique actuelle supposée (déclencher dès le niveau « modéré », ou dès « élevé », sans plafond), reconstituée avant 2024 avec le FWI du 67 au seuil qui donne autant de jours que la Météo des forêts, sur les jours de juin à septembre 2024-2026 où l'on a à la fois le niveau et le FWI. | définition du groupe |
 | journée-département | Un jour de renfort dans un département. Sert à comparer une règle par département (la Météo des forêts) et une règle pour tout le Grand Est (10 journées-départements par jour). | définition du groupe |
 
@@ -88,7 +87,7 @@ Statuts :
 | Terme | Définition | Statut |
 |---|---|---|
 | dispositif renforcé | Les moyens supplémentaires que le SDIS 67 active quand le danger est jugé élevé : patrouilles, guet. Contenu exact et coût par jour inconnus (#41). | à vérifier (SDIS 67) |
-| jour de renfort | Un jour de mars à octobre où la règle de déclenchement active le dispositif renforcé. Dans nos calculs, c'est un jour simulé : personne n'a vraiment renforcé ce jour-là. | définition du groupe |
+| jour de renfort | Un jour de mars à octobre où la règle de déclenchement active le dispositif renforcé. Dans nos calculs, c'est un jour simulé : personne n'a vraiment renforcé ce jour-là. C'est aussi l'unité du dossier de ROI, faute de prix public d'une journée (#41) : pour avoir des euros, on multiplie par ce prix, et le ROI n'en dépend pas. | définition du groupe |
 | règle de déclenchement | Ce qui décide si un jour est un jour de renfort : un score (le FWI, ou le score de la règle combinée) comparé à un seuil de déclenchement. | définition du groupe |
 | seuil de déclenchement | La valeur du score au-dessus de laquelle un jour est un jour de renfort (strictement au-dessus). Pour le FWI seul, c'est la valeur dépassée en moyenne 20 jours par saison sur les années de calage. Exemple : 23,0 calé sur 2017-2022. | définition du groupe |
 | budget de jours | Le nombre de jours de renfort que le SDIS peut payer par saison. On suppose 20 et on donne aussi les résultats pour 10 et 30 jours, en attendant le chiffre du SDIS (#41). | supposé |
