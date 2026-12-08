@@ -619,11 +619,7 @@ Mise en commun des 4 fiches de ce fichier : Firas (**où** renforcer, Q1), Lawso
 
 ### Référence, bruit et seuil d'alerte de chaque indicateur (séance 3)
 
-Calculé le 08/12 sur la couche nettoyée (`python -m src.bruit`, #122). Résultats dans [`docs/analyse/bruit/`](../docs/analyse/bruit/) : `series.csv` (chaque indicateur saison par saison), `bruit.csv` (une ligne par indicateur), `blocs.csv`. La méthode est dans le [journal](decisions.md) (08/12) :
-- la référence est la dernière saison lisible ;
-- le bruit est la plus forte variation entre deux saisons lisibles qui se suivent ;
-- le seuil d'alerte est placé au-delà ;
-- en dessous de 3 variations, le bruit est « non estimable ».
+Calculé le 08/12 sur la couche nettoyée (`python -m src.bruit`, #122). Résultats dans [`docs/analyse/bruit/`](../docs/analyse/bruit/) : `series.csv` (chaque indicateur saison par saison), `bruit.csv` (une ligne par indicateur), `blocs.csv`. La méthode (référence, historique, bruit, seuil d'alerte, « non estimable ») est dans le [journal](decisions.md) (08/12).
 
 **Avant le bruit, la tendance.** Deux séries longues, de 2006 à 2025 :
 
@@ -632,7 +628,7 @@ Calculé le 08/12 sur la couche nettoyée (`python -m src.bruit`, #122). Résult
 
 | Indicateur | Rôle | Historique retenu | Tendance | Bruit (plus forte variation ; médiane) | Seuil d'alerte et décision liée | Dernière lecture |
 |---|---|---|---|---|---|---|
-| Taux de départs couverts (règle de Q4) | KPI principal | 2020-2025, 5 saisons lisibles | non (0,60 ; p 0,28) | 24,7 points (2021 → 2022) ; 12,6 | plus de 25 points d'écart avec la dernière saison lisible : on cherche l'explication avant de recaler le seuil. Détail et objectif dans la [fiche de Lawson](#référence-bruit-et-seuil-dalerte-séance-3-0812) | 2025 : 19,0 % contre 30,9 % en 2023 : dans le bruit |
+| Taux de départs couverts (règle de Q4) | KPI principal | dans la [fiche de Lawson](#référence-bruit-et-seuil-dalerte-séance-3-0812) | | | | |
 | Feux de 1 ha ou plus couverts | KPI secondaire | 2020-2025 | - | **non estimable** : au moins 20 feux de 1 ha ou plus seulement en 2020 (44) et 2022 (34), deux saisons qui ne se suivent pas | pas de seuil. On lit plusieurs saisons cumulées | - |
 | Part des départs dans les 10 communes prioritaires | KPI secondaire | 2020-2025 | - | **non estimable** : le 67 n'a au moins 20 départs de mars à octobre qu'en 2020 (22) et 2022 (26). Ces années servent en plus à classer les communes : un bruit mesuré dessus serait flatteur | pas de seuil. L'objectif cumule déjà deux saisons (2026 et 2027) ; la marge (0 % à 50 %) reste la seule mesure du hasard | - |
 | Écart de départs couverts, seuil propre contre seuil régional (67) | KPI secondaire | 2020-2025 | - | **non estimable** : le seuil régional ne couvre au moins 20 départs du 67 qu'en 2022 (20) | pas de seuil. La marge (−21 % à −2 %) dit déjà que l'écart n'atteint jamais +20 % | - |
@@ -654,7 +650,7 @@ Calculé le 08/12 sur la couche nettoyée (`python -m src.bruit`, #122). Résult
 
 - Sur 17 lignes, le bruit se mesure pour 6. Pour les autres, une saison seule n'a pas assez de départs. Là où il se mesure, il est **grand** : pour le KPI principal, la variation d'une saison à l'autre dépasse l'écart visé par l'objectif. Aucun de nos indicateurs ne se lit donc sur une saison seule. Ce sont le plancher de 20 et les marges d'erreur qui permettent de conclure, sur des saisons cumulées
 - Les deux alertes viennent de **la saisie** (les causes renseignées en 2025) et de **la météo** (2026). Aucune ne vient d'un changement dans les feux eux-mêmes. Le plan d'attribution devra séparer ces trois causes
-- Chacun reprend la ligne de son KPI dans sa fiche (Firas, Franck, Denis). La fiche de Lawson a le détail du KPI principal
+- Une information ne s'écrit qu'une fois. La référence, le bruit et le seuil d'alerte d'un KPI qui a sa fiche vont dans sa fiche, et sa ligne ici devient un renvoi, comme pour le KPI principal. Firas, Franck et Denis déplacent la leur quand ils l'écrivent dans leur fiche
 
 ### À trancher en groupe pour la v1
 
