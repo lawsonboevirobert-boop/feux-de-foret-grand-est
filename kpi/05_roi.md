@@ -121,7 +121,7 @@ Un paramètre à la fois, à partir du scénario central (`sensibilite.csv`). La
 |---|---|---|---|---|---|---|
 | **jours économisés (5,9)** | estimé | −0,05 | +0,51 | +1,27 | +1,84 | **−48 %** |
 | départs couverts gagnés (−0,6) | estimé | +1,41 | +1,07 | +0,74 | +0,56 | +209 % |
-| valeur d'un départ couvert (2) | hypothèse | +1,41 | +1,07 | +0,74 | +0,56 | +209 % (au-delà de 6,1 jours) |
+| valeur d'un départ couvert (2) | hypothèse | +1,41 | +1,07 | +0,74 | +0,56 | +209 % (au-delà de 6,2 jours) |
 | suivi par saison (1) | hypothèse | +1,30 | +1,04 | +0,77 | +0,61 | +251 % |
 | mise en place (3) | hypothèse | +1,12 | +0,98 | +0,82 | +0,71 | +417 % |
 | bénéfice la 1ʳᵉ saison (50 %) | hypothèse | +0,79 | +0,85 | +0,93 | +1,00 | jamais |
@@ -135,7 +135,7 @@ Un paramètre à la fois, à partir du scénario central (`sensibilite.csv`). La
 | valeur d'un départ couvert (2) | hypothèse | −0,81 | −0,69 | −0,54 | −0,42 | +161 % (au-delà de 5,2 jours) |
 | suivi, mise en place, 1ʳᵉ saison | hypothèse | autour de −0,6 | | | | jamais, ou au-delà de ±900 % |
 
-**L'hypothèse critique, dans les deux cas, ce sont les jours de renfort : économisés ou ajoutés.** C'est un bénéfice avec la baseline « modéré », comme le prévoit le cours. On le vérifie par le calcul : avec la vraie Météo des forêts de 2024-2026, la pratique « modéré » a utilisé 60 jours dans le 67, la règle 31. Ça fait 9,7 jours économisés par saison, 65 % de plus que notre estimation. La conclusion de la baseline « modéré » tient donc. Ces 3 saisons sont courtes, et 2026 en fait la moitié.
+**L'hypothèse critique, dans les deux cas, ce sont les jours de renfort : économisés ou ajoutés.** C'est un bénéfice avec la baseline « modéré », comme le prévoit le cours. On le vérifie par le calcul : avec la vraie Météo des forêts de 2024-2026, la pratique « modéré » a utilisé 60 jours dans le 67, la règle 31. Ça fait 9,7 jours économisés par saison, 64 % de plus que notre estimation. La conclusion de la baseline « modéré » tient donc. Ces 3 saisons sont courtes, et 2026 en fait la moitié.
 
 **Le paramètre qui ne joue pas :** le prix d'une journée de renfort. Il multiplie les coûts et les bénéfices par le même nombre.
 
