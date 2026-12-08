@@ -40,7 +40,7 @@ Termes : [glossaire](glossaire.md). Les choix sont aussi dans le [journal des d�
 Le détail de chaque case :
 
 - **Objectif 1 (Q3, Q4)**
-  - **impact fort, établi pour le choix des jours.** Sur 9 saisons, la règle couvre 97 départs sur 614 (15,8 %, marge de 11,1 % à 20,8 %), avec 131 jours de renfort. Le même nombre de jours tirés au hasard en couvrirait environ 36, soit 61 de moins. La conclusion tient dans 8 variantes de calcul sur 8 ([marges des KPI](02_fiches_indicateurs.md), fiche de Lawson). Dans le 67 seul : 19 départs sur 63 (30 %)
+  - **impact fort, établi pour le choix des jours.** Sur 9 saisons, la règle couvre 97 départs sur 614 (15,8 %, marge de 11,1 % à 20,8 %), avec 131 jours de renfort. Le même nombre de jours tirés au hasard en couvrirait environ 36, soit 61 de moins. La conclusion tient dans 8 variantes de calcul sur 8 ([fiche de Lawson](02_fiches_indicateurs.md), RACER, « Robust »). Dans le 67 seul : 19 départs sur 63 (30 %)
   - **réserve écrite :** couvrir un départ ne veut pas dire l'éteindre plus tôt. L'effet du renfort sur les feux reste une **hypothèse**, à attribuer avec la partie B du [plan d'attribution](03_attribution.md)
   - **coût faible :** le nombre de jours ne change pas (20 par saison, supposé, #41), seuls les jours choisis changent. Ce qui s'ajoute : recaler le seuil chaque hiver (un calcul sur des sources publiques, le script existe) et suivre le KPI une fois par an
 - **Objectif 4 (Q2)**
