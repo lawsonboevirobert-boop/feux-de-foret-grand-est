@@ -1,6 +1,9 @@
 {
   "annees": 13,
   "fwi_moyen": 0.868,
+  "p_fwi_moyen": 0.00012,
   "jours_fwi_au_dessus_du_seuil": 0.901,
-  "fwi_moyen_67": 0.577
+  "p_jours_fwi_au_dessus_du_seuil": 2.7e-05,
+  "fwi_moyen_67": 0.577,
+  "p_fwi_moyen_67": 0.039
 }
