@@ -92,5 +92,18 @@ class TestSeries(unittest.TestCase):
         self.assertEqual((s["numerateur"].iloc[0], s["denominateur"].iloc[0]), (1, 2))
 
 
+class TestSaisonsAvecFwi(unittest.TestCase):
+    def test_saison_sans_fichier_fwi_pas_lue(self):
+        # une machine sans le FWI 2026 : 2026 n'a que des valeurs vides, elle ne doit pas sortir à 0 jour
+        dates = pd.date_range("2025-03-01", "2026-10-31", freq="D")
+        fwi = pd.Series(30.0, index=dates)
+        fwi[fwi.index.year == 2026] = float("nan")
+        self.assertEqual(series.saisons_avec_fwi(fwi, [2025, 2026]), [2025])
+
+    def test_saison_avec_fwi_lue(self):
+        dates = pd.date_range("2026-03-01", "2026-08-31", freq="D")
+        self.assertEqual(series.saisons_avec_fwi(pd.Series(30.0, index=dates), [2025, 2026]), [2026])
+
+
 if __name__ == "__main__":
     unittest.main()

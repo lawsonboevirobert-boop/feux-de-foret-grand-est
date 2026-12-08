@@ -136,6 +136,14 @@ Modèle d'entrée :
 - **Décidé par :** proposé par Lawson le 25/11, à valider par le groupe en relecture de la PR.
 - **Liens :** [test de H3](../docs/analyse/test-h3.md), [le seuil et le KPI](../docs/analyse/seuil-et-kpi.md), #94, #98
 
+## 2026-11-22 - FWI moyen d'un département : pondéré par la forêt de ses communes
+
+- **Décision :** le FWI d'un département, celui que lisent le KPI principal, la fiche de Franck et le ROI, est la moyenne du FWI de ses communes (chaque commune prend la valeur de sa maille), pondérée par leur surface de forêt (`surface_foret_ha` de `foret_commune.csv`). Le FWI du Grand Est pondère ensuite chaque département par sa forêt. La moyenne simple reste calculée à côté, pour vérifier que le choix ne change pas le résultat
+- **Raison :** on parle d'un indice de feux de forêt. Avec la moyenne simple, un village de plaine sans forêt pèse autant que Haguenau (remarque de Denis sur #61)
+- **Ce que ça change :** la moyenne pondérée est un peu plus basse (5,99 au lieu de 6,31 dans le 67, de mars à octobre 2016-2025). Pour le KPI de Franck, les deux moyennes donnent la même conclusion (tableau « Valeur de départ » de sa fiche)
+- **Décidé par :** Franck et Firas, pondération proposée par Denis
+- **Liens :** #61, #89, #91. C'est une partie d'une décision du pipeline : l'entrée complète (format des tables, table commune → maille) est dans le [journal de l'UE01.A](../docs/decisions.md), 22/11
+
 ## 2026-11-20 - Part de résineux : la forêt mixte compte pour moitié (proposition)
 
 - **Décision :** pour la 3ᵉ variable de H3, la part de résineux d'une commune est `(conifères + 0,5 × mixte) ÷ forêt avec couvert arboré` (colonne `part_resineux` de `foret_commune.csv`). La version sans la forêt mixte (`part_resineux_stricte`) est gardée en test de sensibilité : on refait le test de H3 avec elle, et on dit si le résultat change.
