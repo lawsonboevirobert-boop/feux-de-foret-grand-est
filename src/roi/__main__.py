@@ -7,7 +7,9 @@
 - ecarts.csv : les deux écarts estimés par saison, et le plafond du bénéfice ;
 - scenarios.csv : ROI, délai de retour et totaux des trois scénarios ;
 - echeancier.csv : l'échéancier de chaque scénario ;
-- sensibilite.csv : un paramètre à la fois, et la variation qui fait basculer la décision.
+- sensibilite.csv : un paramètre à la fois, et la variation qui fait basculer la décision ;
+- etes.csv : le ROI central selon la part des saisons qui sont des étés comme 2026 (la fréquence qui le fait
+  basculer est dans ecarts.csv).
 Deux baselines, parce que le seuil actuel du SDIS n'est pas publié (#41) : « modéré ou plus » et « élevé ou plus ».
 """
 
