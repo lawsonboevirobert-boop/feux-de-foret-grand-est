@@ -123,6 +123,7 @@ Statuts :
 | années de calage, années de test | Les années qui servent à fixer un seuil ou une règle, et celles où on la juge. Elles ne se recouvrent jamais et sont fixées avant les calculs ([décisions](decisions.md), 19/11). | définition du groupe |
 | validation glissante | Chaque saison est jugée avec un seuil calé sur les saisons d'avant, donc sans l'avoir vue. Pour la règle de Q4 : 9 saisons jugées, de 2017 à 2025. | définition du groupe |
 | plancher de 20 | En dessous de 20 départs (ou 20 causes connues, ou 20 jours de renfort), on ne lit aucun taux : on cumule des saisons ou on écrit « à mesurer ». | définition du groupe |
+| saison lisible | Une saison dont le dénominateur atteint le plancher de 20. Seules les saisons lisibles servent de référence et entrent dans le bruit. | définition du groupe |
 
 ### L'incertitude
 

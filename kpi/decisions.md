@@ -17,6 +17,29 @@ Modèle d'entrée :
 
 ---
 
+## 2026-12-08 - Référence, historique retenu et bruit des indicateurs du jeu
+
+- **Décision :**
+  - **unité de temps** : la saison entière, sur la période de la fiche (l'année entière, ou mars à octobre). On compare toujours une saison entière à une autre : la saisonnalité à l'intérieur de l'année (juin contre août, semaine contre week-end) ne joue pas
+  - **saison lisible** : son dénominateur atteint le plancher de 20 (départs, causes connues ou jours de renfort), comme pour tout taux du jeu
+  - **référence** : la dernière saison lisible avant celle qu'on lit (2025 se compare à 2023, puisque 2024 n'a que 10 départs)
+  - **tendance, avant le bruit** : corrélation de rang entre l'année et la valeur (tendance si la valeur p est sous 5 %), et moyennes par blocs de 5 ans quand la série est assez longue
+  - **historique retenu** :
+    - pour tout indicateur qui compte des feux de la BDIFF : **2020-2025**. Avant 2020, 1 à 5 départements sur 10 ont des feux saisis chaque année, et jamais les mêmes ; depuis 2020, 5 à 10. Une variation avant 2020 mesure surtout la saisie
+    - pour les jours de renfort, qui ne dépendent que du FWI (complet, sans trou de saisie) : **2017-2025**, les saisons où la règle de Q4 est jugée sans avoir vu la saison
+    - pour la tendance de la météo seule : 2006-2025
+  - **bruit** : la plus forte variation, en valeur absolue, entre deux saisons lisibles qui se suivent. La variation médiane est donnée à côté. En dessous de 3 variations, le bruit est « non estimable »
+  - **seuil d'alerte** : au-delà de la plus forte variation observée. Une variation égale à la plus forte déjà vue reste dans le bruit
+- **Raison :** la consigne et la séance 3 : comparer des périodes équivalentes, vérifier d'abord la tendance, estimer le bruit sur une période où le niveau est stable, et dire « non estimable » plutôt qu'inventer un bruit. La saisie de la BDIFF est la plus grosse cause de variation qui n'a rien à voir avec les feux : le nombre de départements renseignés monte nettement (corrélation de rang de 0,72 avec l'année, valeur p de 0,0003 ; moyenne par bloc de 5 ans : 2,0, 3,6, 3,8, puis 7,8 départements).
+- **Ce qu'on avait déjà vu :** les valeurs saison par saison du KPI principal étaient publiées depuis le 07/12 (#115), et les nombres de feux par an sont dans l'analyse des années (#112). La méthode a été écrite avant de calculer les variations et les seuils, et n'a pas été changée après.
+- **Alternatives écartées :**
+  - tout l'historique 2006-2025 pour les indicateurs de la BDIFF (la précision y monte avec la saisie : corrélation de 0,93 sur 2017-2025, alors qu'elle n'a pas de tendance mesurable depuis 2020)
+  - une moyenne des trois saisons précédentes comme référence (avec 5 saisons lisibles, il n'y aurait presque aucune saison à lire)
+  - comparer des mois entre eux (aucun indicateur du jeu ne se lit au mois)
+  - un bruit estimé sur 1 ou 2 variations (une « plus forte variation » sur 2 valeurs ne veut rien dire)
+- **Décidé par :** Lawson, à valider en relecture de la PR.
+- **Liens :** #122, `python -m src.bruit`
+
 ## 2026-12-08 - Indicateurs impossibles à calculer : collecter, approximer ou renoncer
 
 - **Décision :** pour chaque chiffre qu'on voudrait et qu'on n'a pas, un seul des trois choix :
