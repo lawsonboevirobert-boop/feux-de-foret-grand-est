@@ -35,7 +35,7 @@ Firas demandait aussi ce que donne la saison 2026, la plus récente. La BDIFF s'
 
 ## Hypothèses à vérifier
 
-Chaque hypothèse a maintenant un seuil chiffré et ce qui la réfuterait, fixés avant les calculs dans les fiches indicateurs ([kpi/02](../../kpi/02_fiches_indicateurs.md)) et dans le [journal](../decisions.md) (#40).
+Chaque hypothèse a maintenant un seuil chiffré et ce qui la réfuterait, fixés avant les calculs dans les fiches indicateurs ([kpi/02](../../kpi/02_fiches_indicateurs.md)) et dans le [journal du dossier KPI](../../kpi/decisions.md) (#40).
 
 | # | Hypothèse | Question |
 |---|---|---|
