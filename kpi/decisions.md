@@ -17,6 +17,20 @@ Modèle d'entrée :
 
 ---
 
+## 2026-12-08 - Classement des objectifs : un en tête, deux reportés, un abandonné (proposition)
+
+- **Décision :**
+  - en tête : l'objectif 1, la règle de déclenchement de Q4 (Q3, Q4). C'est lui qui fait l'objet du dossier de ROI
+  - reporté : l'objectif 4, la prévention ciblée sur la cause involontaire (Q2). Il repose sur 13,2 % de causes connues, une saisie des causes qui change et un bénéfice qui n'est qu'une hypothèse. Coût du report : une saison de plus sans prévention ciblée, avec un effet qu'on ne sait pas chiffrer
+  - reporté : l'objectif 3, les moyens fixes dans les 10 communes prioritaires (Q1). La donnée manque (11 départs, saisons mesurées publiées en 2027 et 2028). Coût du report : le placement actuel est gardé, et la réponse n'arrive pas avant 2028
+  - abandonné : l'action de l'objectif 2, un seuil propre au 67 (Q5). Elle fait moins bien que le seuil régional (−10 %, aucun tirage à +20 %). Coût : presque nul
+- **Raison :** la méthode de la consigne. On reporte d'abord ce dont la donnée manque, puis on classe le reste en lisant l'impact et le coût ensemble, sans diviser l'un par l'autre. Le détail est dans le [classement](04_classement.md).
+- **Alternatives écartées :**
+  - mettre l'objectif 4 en tête, parce qu'il est le plus simple à expliquer (son bénéfice n'est pas mesuré) ;
+  - classer l'objectif 3 sur ses 11 départs (marge de 0 % à 50 %).
+- **Décidé par :** proposé par Lawson, à valider par le groupe en relecture de la PR.
+- **Liens :** #127, [classement](04_classement.md)
+
 ## 2026-12-08 - Plan d'attribution : points de comparaison et période
 
 - **Décision :**
