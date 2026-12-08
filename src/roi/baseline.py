@@ -15,16 +15,38 @@ ANNEES_MDF = [2024, 2025, 2026]
 BUDGET = 20
 
 
-def seuil_equivalent(jour_departement, niveau, departement="67"):
-    """Le FWI du département dépassé (au sens large) autant de jours que le niveau de la Météo des forêts, juin à
-    septembre 2024-2026. Rend aussi le nombre de jours de la Météo des forêts. NaN si aucun jour n'atteint le niveau."""
+def jours_apparies(jour_departement, departement="67"):
+    """Les jours de juin à septembre 2024-2026 où il y a à la fois le niveau de la Météo des forêts et le FWI.
+    On ne compte les jours d'un niveau et on ne cherche le seuil de FWI que sur ces jours-là : sans le fichier FWI
+    d'une année (2026 sur une machine qui ne l'a pas), compter ses jours de Météo des forêts sans son FWI ferait
+    tomber le seuil, et changerait tout le ROI sans prévenir."""
     d = jour_departement[jour_departement["departement"] == departement].set_index("date")
-    publie = d[d["niveau"].notna()]
-    n = int((publie["niveau"].astype(int) >= niveau).sum())
-    f = d["fwi_moyen"][d.index.month.isin(MOIS_PUBLICATION) & d.index.year.isin(ANNEES_MDF)].dropna()
+    d = d[d.index.month.isin(MOIS_PUBLICATION) & d.index.year.isin(ANNEES_MDF)]
+    return d[d["niveau"].notna() & d["fwi_moyen"].notna()]
+
+
+def seuil_equivalent(jour_departement, niveau, departement="67"):
+    """Le FWI du département dépassé (au sens large) autant de jours que le niveau de la Météo des forêts, sur les
+    jours appariés de juin à septembre 2024-2026. Rend aussi ce nombre de jours. NaN si aucun jour n'atteint le niveau."""
+    d = jours_apparies(jour_departement, departement)
+    n = int((d["niveau"].astype(int) >= niveau).sum())
     if n == 0:
         return float("nan"), 0
-    return float(np.sort(f.to_numpy())[::-1][n - 1]), n
+    return float(np.sort(d["fwi_moyen"].to_numpy())[::-1][n - 1]), n
+
+
+def annees_manquantes(jour_departement, departement="67"):
+    """Les années de la Météo des forêts sans aucun jour apparié avec le FWI : à signaler, le calage est plus court."""
+    d = jours_apparies(jour_departement, departement)
+    return [a for a in ANNEES_MDF if a not in set(d.index.year)]
+
+
+def jours_mdf(jour_departement, niveau, annee, departement="67"):
+    """Les jours où la vraie Météo des forêts a annoncé au moins `niveau` dans le département, une saison donnée
+    (sourcé, archives de la Météo des forêts)."""
+    d = jour_departement[jour_departement["departement"] == departement]
+    d = d[(d["date"].dt.year == annee) & d["niveau"].notna()]
+    return int((d["niveau"].astype(int) >= niveau).sum())
 
 
 def jours_baseline(jour_departement, seuil, annees, departement="67"):

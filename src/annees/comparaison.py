@@ -7,6 +7,7 @@ aussi : il est calculé de la même façon tous les jours.
 """
 
 import pandas as pd
+from scipy.stats import spearmanr
 
 GRAND_EST = ["08", "10", "51", "52", "54", "55", "57", "67", "68", "88"]
 MOIS_SAISON = range(3, 11)              # mars à octobre, comme pour le seuil de renfort
@@ -57,9 +58,11 @@ def correlations(table):
     """Corrélation de rang (Spearman) entre le FWI de l'année et les feux de végétation des SIS,
     sur les années où les deux existent."""
     t = table.dropna(subset=["feux_vegetation_sis", "fwi_moyen"])
-    return {
-        "annees": len(t),
-        "fwi_moyen": float(t["fwi_moyen"].corr(t["feux_vegetation_sis"], method="spearman")),
-        "jours_fwi_au_dessus_du_seuil": float(t["jours_fwi_au_dessus_du_seuil"].corr(t["feux_vegetation_sis"], method="spearman")),
-        "fwi_moyen_67": float(t["fwi_moyen"].corr(t["feux_vegetation_sis_67"], method="spearman")),
-    }
+    resultat = {"annees": len(t)}
+    for nom, x, y in (("fwi_moyen", "fwi_moyen", "feux_vegetation_sis"),
+                      ("jours_fwi_au_dessus_du_seuil", "jours_fwi_au_dessus_du_seuil", "feux_vegetation_sis"),
+                      ("fwi_moyen_67", "fwi_moyen", "feux_vegetation_sis_67")):
+        rho, p = spearmanr(t[x].astype(float), t[y].astype(float))
+        resultat[nom] = float(rho)
+        resultat["p_" + nom] = float(p)   # la chance d'un lien aussi fort si le FWI n'avait rien à voir avec les feux
+    return resultat
