@@ -18,10 +18,10 @@ Termes : [glossaire](glossaire.md). Choix (point de comparaison, critère, péri
 | **Action évaluée** | remplacer la pratique actuelle (un niveau de la Météo des forêts, valeur non publiée, #41) par la règle de Q4 | lancer patrouilles et guet les jours de renfort de la règle |
 | **Indicateur suivi** | taux de départs couverts à 20 jours de renfort par saison (KPI principal, [fiche de Lawson](02_fiches_indicateurs.md)) | part des départs des jours de renfort qui atteignent 1 ha, dans le 67 |
 | **Variation attendue** | plus de départs couverts que la pratique actuelle, au même nombre de jours | une baisse : un feu repéré plus tôt s'étend moins. Aucune source ne chiffre l'effet d'une patrouille : on ne fixe que le sens (supposé) |
-| **Référence** | 15,8 % des départs couverts (97 sur 614, marge 11,1 % à 20,8 %), Grand Est, 2017-2025, chaque saison jugée avec un seuil qui ne l'a pas vue | avant toute action, 16 % dans le 67 (3 départs sur 19, marge 0 % à 38 %) et 22 % dans le Grand Est (21 sur 97, marge 14 % à 30 %), 2017-2025 |
-| **Bruit** | 24,7 points d'une saison lisible à la suivante, variation médiane 12,6 points (2020-2025) | non estimable : aucune saison n'a 20 départs les jours de renfort dans le 67 |
+| **Référence** | celle du KPI principal : la dernière saison lisible. Sur les saisons cumulées, la valeur de la règle avant toute action. Les deux sont dans la [fiche de Lawson](02_fiches_indicateurs.md#référence-bruit-et-seuil-dalerte-séance-3-0812) | avant toute action, 16 % dans le 67 (3 départs sur 19, marge 0 % à 38 %) et 22 % dans le Grand Est (21 sur 97, marge 14 % à 30 %), 2017-2025 |
+| **Bruit** | celui du KPI principal, dans la même [fiche](02_fiches_indicateurs.md#référence-bruit-et-seuil-dalerte-séance-3-0812) | non estimable : aucune saison n'a 20 départs les jours de renfort dans le 67 |
 
-Le bruit et les seuils d'alerte de chaque indicateur sont dans le [tableau du jeu](02_fiches_indicateurs.md#référence-bruit-et-seuil-dalerte-de-chaque-indicateur-séance-3).
+Le bruit et les seuils d'alerte des autres indicateurs sont dans le [tableau du jeu](02_fiches_indicateurs.md#référence-bruit-et-seuil-dalerte-de-chaque-indicateur-séance-3).
 
 ## 2. Les explications possibles d'une variation
 
@@ -33,7 +33,7 @@ Une corrélation dans le temps ne dit pas pourquoi l'indicateur bouge. Pour chaq
 |---|---|---|
 | **la règle choisit mieux les jours** | sur les mêmes départs et la même saison, la règle de Q4 couvre plus de départs que la pratique actuelle, au même nombre de jours | rejouer les deux règles sur la même saison et compter l'écart (règle de lecture A) |
 | **autre chose a changé : l'été ou le budget** | un été plus chaud ou plus de jours payés font monter le taux de **toutes** les règles. Exemple : 0 % en 2021, sans aucun jour de renfort, puis 24,7 % en 2022 | comparer les règles sur la même saison, ce qui retire l'été ; vérifier le garde-fou des jours de renfort et le gain sur le hasard |
-| **pas un vrai changement : saisie ou hasard** | plus de départements saisis dans la BDIFF, ou un nombre de départs qui bouge de plus de 119 d'une saison à l'autre ; un écart qui reste dans la marge d'erreur | les garde-fous du nombre de départs et des départements renseignés ; la marge de l'écart (bootstrap par jour) |
+| **pas un vrai changement : saisie ou hasard** | plus de départements saisis dans la BDIFF, ou un nombre de départs qui dépasse son seuil d'alerte ; un écart qui reste dans la marge d'erreur | les garde-fous du nombre de départs et des départements renseignés ; la marge de l'écart (bootstrap par jour) |
 
 ### B. La part des départs de 1 ha ou plus baisse les jours de renfort
 
@@ -94,7 +94,7 @@ Fixée le 08/12, avant tout résultat après l'action.
 - **On conclut à un effet si les cinq conditions tiennent :**
   1. l'effet est négatif et sa marge (bootstrap par jour) exclut 0 ;
   2. chaque type de jour a au moins 20 départs, avant comme après ;
-  3. aucune alerte de saisie : nombre de départs dans le bruit (écart de 119 au plus), départements renseignés stables ;
+  3. aucune alerte de saisie : nombre de départs sous son seuil d'alerte, départements renseignés stables ;
   4. le nombre de départs par jour de renfort n'a pas monté au-delà du bruit. Sinon, c'est peut-être l'effet de détection : on lit à la place le **nombre** de feux de 1 ha ou plus par jour de renfort ;
   5. dans le 68, la même différence ne bouge pas dans le même sens.
 - **On ne conclut pas** si une seule condition manque. On écrit laquelle
