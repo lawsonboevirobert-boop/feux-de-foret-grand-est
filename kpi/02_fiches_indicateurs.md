@@ -128,6 +128,7 @@ Chiffres recalculés le 20/11/2026 sur `feux.csv` (736 feux dont 1 doublon proba
 - **Décision du SDIS :** quelle part du budget va à la prévention, et sur quel levier
 - **Objectif SMART :** d'ici le rendu du 11/12/2026, montrer sur les départs du Grand Est 2006-2025 de cause connue que la cause involontaire reste au-dessus de 50 % dans chaque sous-ensemble fixé à l'avance, avec le taux de cause renseignée à côté. Détail dans [kpi/01](01_diagnostic_objectifs.md)
   - valeur de départ : **60 %** (58 sur 97 causes connues)
+  - marge d'erreur de la valeur de départ : **de 49,5 % à 69,4 %** (à 95 %, en tirant 10 000 fois des jours entiers, car les feux d'un même jour ne sont pas indépendants ; 49,8 % à 69,0 % avec l'intervalle de Wilson ; `python -m src.marges`, [marges des KPI](../docs/analyse/marges-kpi.md), #114). La borne basse passe juste sous 50 % : la cause involontaire reste la première dans toute la marge, mais avec 97 causes connues on ne peut pas exclure qu'elle soit un peu en dessous de la moitié
   - pourquoi 50 % : au-dessus, la cause involontaire est majoritaire et la prévention vise d'abord les travaux et les particuliers. En dessous, le levier n'est pas clair
 
 ### Indicateur principal : part des départs de cause involontaire parmi les causes connues
@@ -181,10 +182,10 @@ Chiffres recalculés le 20/11/2026 sur `feux.csv` (736 feux dont 1 doublon proba
 ### RACER
 
 - **Relevant :** il dit sur quel levier la prévention aurait le plus de prise. C'est la décision de Q2
-- **Accepted :** les catégories sont celles de la BDIFF, que le SDIS connaît. Le regroupement en leviers est à valider avec eux (#41)
-- **Credible :** faible tant que 87 % des causes manquent. Il devient crédible seulement parce que la part involontaire tient dans tous les sous-ensembles qui passent le plancher
+- **Accepted :** les catégories sont celles de la BDIFF, que le SDIS saisit lui-même. Le regroupement en leviers ne fait que réunir les deux causes involontaires (travaux et particulier) : il n'y a rien à inventer ni à faire valider
+- **Credible :** faible tant que 87 % des causes manquent. Il devient crédible seulement parce que la part involontaire tient dans tous les sous-ensembles qui passent le plancher, et parce qu'elle est donnée avec sa marge d'erreur
 - **Easy :** oui, un comptage sur `feux.csv`
-- **Robust :** bon sur le Grand Est (entre 57 % et 63 %), mauvais sur le 67 seul (13 causes) et avant 2019 (17 causes)
+- **Robust :** moyen. Sur le Grand Est, la part tient entre 57 % et 63 % dans les sous-ensembles, mais la marge d'erreur va de 49,5 % à 69,4 % : avec 97 causes, la conclusion « l'involontaire est la première cause » tient, la conclusion « plus de la moitié » tient de justesse. Mauvais sur le 67 seul (13 causes) et avant 2019 (17 causes). Pour resserrer la marge, il faut plus de causes renseignées : c'est le garde-fou 1
 
 ### Garde-fous
 
