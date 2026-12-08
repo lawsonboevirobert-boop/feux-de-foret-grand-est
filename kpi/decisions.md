@@ -17,6 +17,25 @@ Modèle d'entrée :
 
 ---
 
+## 2026-12-08 - Dossier de ROI : compté en jours de renfort, deux baselines, horizon de 5 saisons (proposition)
+
+- **Décision :**
+  - **unité** : le jour de renfort. Aucun prix public d'une journée de renfort (#41) : tout est compté en jours, et on passe en euros en multipliant par ce prix. Le ROI est un rapport, il ne dépend pas du prix
+  - **baseline** : la pratique actuelle, sans plafond. Le seuil du SDIS n'est pas publié : on fait le calcul deux fois, déclenchement au niveau « modéré ou plus », puis « élevé ou plus ». Avant 2024, la Météo des forêts n'existe pas : on la reconstitue avec le FWI du 67, au seuil qui donne autant de jours de juin à septembre 2024-2026 que le niveau visé (statut « estimé »)
+  - **horizon** : 5 saisons, de 2027 à 2031. C'est assez pour lire le KPI sur des saisons cumulées (une saison seule est dans le bruit), et la règle est recalée chaque hiver de toute façon
+  - **hypothèses** (en jours de renfort), fixées avant de lancer le calcul :
+    - valeur d'un départ couvert : 2 (scénario prudent 5 ou 0,5, optimiste l'inverse, selon le sens défavorable au ROI) ;
+    - mise en place : 3 (prudent 5, optimiste 1) ;
+    - suivi chaque saison, mesure du KPI comprise : 1 (prudent 2, optimiste 0,5) ;
+    - part du bénéfice la première saison : 50 % (prudent 25 %, optimiste 100 %).
+- **Raison :** la consigne demande de dire quand on n'a pas l'information, de ne compter que ce que la recommandation ajoute à la baseline, et de donner un statut à chaque chiffre. Faire le calcul pour les deux seuils possibles évite de choisir celui qui arrange.
+- **Alternatives écartées :**
+  - inventer un prix de la journée en euros (aucune source) ;
+  - une seule baseline au niveau « modéré » (c'est la plus favorable à la règle) ;
+  - un horizon d'une saison (dans le bruit).
+- **Décidé par :** Lawson, à valider par le groupe en relecture de la PR.
+- **Liens :** #129, `python -m src.roi`, [dossier de ROI](05_roi.md)
+
 ## 2026-12-08 - Classement des objectifs : un en tête, deux reportés, un abandonné (proposition)
 
 - **Décision :**
