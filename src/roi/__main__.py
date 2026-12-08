@@ -41,8 +41,12 @@ def main():
     feux = lire("feux_travail.csv", parse_dates=["date"])
     f67 = feux[feux["departement"] == "67"]
     fwi = regle.fwi_grand_est(jd, foret)
-    q4, _ = series.jours_q4(fwi, series.REGLE_Q4 + [2026])
+    q4, _ = series.jours_q4(fwi, series.saisons_avec_fwi(fwi, series.REGLE_Q4 + [2026]))
     renseignees = baseline.annees_renseignees(jd)
+    manquantes = baseline.annees_manquantes(jd)
+    if manquantes:
+        print(f"ATTENTION : pas de FWI pour {manquantes}. La baseline est calée sur les seules autres années de la "
+              "Météo des forêts : les chiffres ne seront pas ceux du dossier (kpi/05_roi.md).")
     SORTIE.mkdir(parents=True, exist_ok=True)
 
     toutes_saisons, tous_ecarts, tous_scen, tous_ech, toutes_sens = [], [], [], [], []

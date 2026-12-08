@@ -69,6 +69,15 @@ class TestBaseline(unittest.TestCase):
         # 3 jours « modéré » : le 3e FWI le plus haut est 17
         self.assertEqual((seuil, n), (17.0, 3))
 
+    def test_seuil_equivalent_sans_fwi_dune_annee(self):
+        # 2025 a ses niveaux mais pas de FWI (fichier manquant) : ses jours « modéré » ne comptent pas
+        dates = pd.date_range("2024-06-01", "2024-06-10").append(pd.date_range("2025-06-01", "2025-06-05"))
+        jd = pd.DataFrame({"date": dates, "departement": "67",
+                           "fwi_moyen": list(range(10, 20)) + [float("nan")] * 5,
+                           "niveau": [1] * 7 + [2] * 3 + [2] * 5})
+        self.assertEqual(baseline.seuil_equivalent(jd, 2), (17.0, 3))
+        self.assertEqual(baseline.annees_manquantes(jd), [2025, 2026])
+
     def test_plafond_couverts(self):
         feux = pd.DataFrame({"date": pd.to_datetime(["2022-07-01"] * 3 + ["2022-07-02"] * 2 + ["2022-07-03"])})
         self.assertEqual(baseline.plafond_couverts(feux, [2022], budget=2), 5)
