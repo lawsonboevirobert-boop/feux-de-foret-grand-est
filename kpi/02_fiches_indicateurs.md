@@ -374,6 +374,34 @@ On est fin 2027, le SDIS a mal réglé son dispositif renforcé à cause de cet 
 | Nombre de jours en niveau « modéré » ou plus de la Météo des forêts | écarté | dépend surtout de la météo de l'année. S'il double, personne ne fait rien de différent : métrique de vanité |
 | Taux de départs couverts dans le 67 seul | écarté comme KPI | 13 départs sur 3 saisons : il se joue à un feu. Donné pour information |
 
+### Référence, bruit et seuil d'alerte (séance 3, 08/12)
+
+La méthode, commune à tout le jeu, est dans le [journal](decisions.md) (08/12). Pour ce KPI :
+
+- **Référence :** la dernière saison lisible (au moins 20 départs), sur l'année entière comme le KPI. On compare toujours une saison entière à une autre, donc la saisonnalité à l'intérieur de l'année ne joue pas
+- **[a %] mesuré** sur la couche nettoyée, avec la règle de Q4 (`python -m src.bruit`, détail dans [`series.csv`](../docs/analyse/bruit/series.csv)) :
+
+| Saison | Départs couverts | Jours de renfort | Taux | Lisible |
+|---|---|---|---|---|
+| 2020 | 22 sur 175 | 20 | 12,6 % | oui |
+| 2021 | 0 sur 70 | 0 | 0 % | oui |
+| 2022 | 43 sur 174 | 20 | 24,7 % | oui |
+| 2023 | 17 sur 55 | 20 | 30,9 % | oui |
+| 2024 | 0 sur 10 | 0 | 0 % | non (10 départs) |
+| 2025 | 11 sur 58 | 11 | 19,0 % | oui |
+| 2017-2025 cumulé | 97 sur 614 | 131 | **15,8 %** (marge 11,1 % à 20,8 %) | |
+
+- **Historique retenu :** 2020-2025. Avant 2020, la BDIFF n'a des feux saisis que dans 1 à 5 départements par an : une variation y mesure la saisie, pas la règle
+- **Tendance :** aucune qui se mesure (corrélation de rang de 0,60 avec l'année sur les 5 saisons lisibles, valeur p de 0,28)
+- **Bruit :** la plus forte variation d'une saison lisible à la suivante est de **24,7 points** (0 % en 2021, 24,7 % en 2022). La variation médiane est de 12,6 points. Ce qui fait le bruit, c'est d'abord l'été : en 2021 et en 2024, le FWI n'a jamais dépassé le seuil recalé, donc 0 jour de renfort et 0 % quelle que soit la qualité de la règle
+- **Seuil d'alerte :** une saison qui s'écarte de **plus de 25 points** de la dernière saison lisible. La dernière lecture est dans le bruit : 19,0 % en 2025 contre 30,9 % en 2023, soit 11,9 points de moins
+- **Décision liée :** dans le bruit, on recale le seuil avant la saison suivante comme prévu, sans rien changer. Au-delà, avant de recaler, on cherche l'explication avec le plan d'attribution : la saisie (départements renseignés, nombre de départs), l'été (jours au-dessus du seuil) ou la règle. Si c'est une baisse alors que la saison a eu ses 20 jours de renfort, la règle ne choisit plus les bons jours : on la reteste contre le FWI seul à seuil fixe avant la saison suivante
+- **L'écart visé dépasse-t-il le bruit ? Non.**
+  - l'objectif 1 visait +4 points (19 % → 23 %), moins que la variation médiane d'une saison à l'autre. C'est une autre façon de dire ce qu'avait montré la marge (point 6 de l'objectif)
+  - l'objectif v1 (au moins 11 % sur 2026) tolère 4,8 points sous 15,8 % : lui aussi est dans le bruit d'une saison. Une saison seule ne confirme ni ne réfute la règle. 2026 se lira donc deux fois : seule contre l'objectif v1, et cumulée avec 2017-2025, avec sa marge
+  - un point joue pour 2026 : elle a déjà eu ses 20 jours de renfort (du 29/04 au 08/07, seuil recalé à 20,4). Un échec ne pourra pas venir d'un été sans aucun jour de renfort, comme 2021
+- **Garde-fous du KPI** (jours de renfort, précision, nombre de départs) : leur ligne est dans le [tableau du jeu](#référence-bruit-et-seuil-dalerte-de-chaque-indicateur-séance-3)
+
 ### Ce que ça donne pour le seuil
 
 - Dans le 67, le FWI moyen vaut environ 27 les jours « modéré » de la Météo des forêts et 43 les jours « élevé » (médianes, de juin 2024 à août 2026 : 44 et 6 jours)
