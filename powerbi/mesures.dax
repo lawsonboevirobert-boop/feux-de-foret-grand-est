@@ -257,3 +257,25 @@ Départements renseignés =
 -- combien de départements ont saisi au moins un feu dans la BDIFF : ce qui fait monter ou baisser les feux saisis
 DISTINCTCOUNT ( Incendies[Code département] )
 // infobulle de l'histogramme BDIFF de la page Synthèse : 2 en 2018, 9 en 2020, 10 en 2025
+
+// ---------- La règle recommandée (#143) ----------
+// Tables RegleSaisons et RegleResultats (requêtes 13 et 14), reliées à rien : les chiffres sortent de python -m src.q4,
+// budget de 20 jours par saison, Grand Est, 2017-2025. Règle recommandée = « seuil recalé avec plafond ».
+
+Jours, seuil fixe =
+CALCULATE ( SUM ( RegleSaisons[Jours de renfort] ), RegleSaisons[Règle] = "seuil fixe" )
+
+Jours, règle recommandée =
+CALCULATE ( SUM ( RegleSaisons[Jours de renfort] ), RegleSaisons[Règle] = "seuil recalé avec plafond" )
+// histogramme de la page Quand, par saison : jamais plus de 20 jours, 131 sur les 9 saisons
+
+Taux couverts (règle recommandée) =
+-- départs couverts ÷ départs, 2017-2025, Grand Est : 97 sur 614, soit 15,8 %
+CALCULATE ( DIVIDE ( SUM ( RegleSaisons[Départs couverts] ), SUM ( RegleSaisons[Départs] ) ), RegleSaisons[Règle] = "seuil recalé avec plafond" )
+// format : 0.0%. Sa version texte, Taux couverts (règle recommandée) (texte), suit le modèle des autres
+
+Accueil : départs couverts par la règle =
+-- fixée sur la règle recommandée, 2017-2025, Grand Est : « 97 sur 614 »
+VAR r = "seuil recalé avec plafond"
+RETURN CALCULATE ( SUM ( RegleSaisons[Départs couverts] ), RegleSaisons[Règle] = r ) & " sur "
+    & CALCULATE ( SUM ( RegleSaisons[Départs] ), RegleSaisons[Règle] = r )
