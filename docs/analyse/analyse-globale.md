@@ -15,6 +15,19 @@ Le SDIS du Bas-Rhin n'a pas le budget pour renforcer son dispositif sur tout le 
 
 Les chefs de centre reprochent deux choses au seuil actuel : des jours annoncés à danger élevé où aucun feu ne part (fausses alertes), et des feux qui partent des jours où l'indice est au plus bas (feux manqués).
 
+## Nos deux problématiques
+
+Le SDIS demande deux choses, on a donc deux problématiques. Tout le groupe les porte : chacun doit pouvoir présenter les deux.
+
+1. **Où le SDIS 67 doit-il concentrer ses moyens, humains et financiers, contre les départs de feu ?**
+   - Q1 : quelles communes surveiller en premier ?
+   - Q2 : sur quelle cause mettre l'argent de la prévention ?
+2. **À partir de quel niveau de danger le SDIS 67 doit-il lancer le dispositif renforcé, sans dépasser son budget ?**
+   - Q3 et Q4 : quelle règle de déclenchement couvre le plus de départs avec le budget ?
+   - Q5 : faut-il un seuil propre au Bas-Rhin ?
+
+La comparaison avec le Grand Est et la France (l'autre partie de Q5) sert de contexte aux deux.
+
 ## Nos questions
 
 À trois, nous avions 22 questions, dont beaucoup se recoupaient. Nous en gardons 5, chacune liée à une décision que la direction devra prendre.

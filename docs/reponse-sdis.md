@@ -2,22 +2,60 @@
 
 Pour la direction du SDIS du Bas-Rhin. Équipe du projet HETIC EU01 (Grand Est) : Lawson Robert, Denis Wilson-Bahun, Franck Kevin Tambou, Firas.
 
-Version de travail du 06/12/2026, à finaliser pour le 11/12/2026.
+Version de travail du 08/12/2026, à finaliser pour le 11/12/2026.
 
-Vous nous avez posé deux questions : où concentrer vos moyens contre les départs de feu, et à partir de quel niveau de la Météo des forêts lancer le dispositif renforcé, sachant que le budget ne permet pas de renforcer partout tout l'été. Nos réponses s'appuient sur les données publiques de 2006 à 2026 : la base des incendies de forêt (BDIFF), la Météo des forêts, l'indice FWI de Copernicus, la BD Forêt de l'IGN et les statistiques d'interventions des SIS. Les montants en euros attendent vos chiffres (partie 5).
+Vous nous avez posé deux questions. Elles donnent les deux problématiques de ce document :
+
+1. **Où le SDIS 67 doit-il concentrer ses moyens, humains et financiers, contre les départs de feu ?** (partie 2)
+2. **À partir de quel niveau de danger le SDIS 67 doit-il lancer le dispositif renforcé, sans dépasser son budget ?** (partie 3)
+
+Nos réponses s'appuient sur les données publiques de 2006 à 2026 : la base des incendies de forêt (BDIFF), la Météo des forêts, l'indice FWI de Copernicus, la BD Forêt de l'IGN et les statistiques d'interventions des SIS. Les montants en euros attendent vos chiffres (partie 6).
 
 ## 1. En bref
 
-- Déclenchez le renfort sur l'indice FWI, avec un seuil recalé chaque hiver et un plafond de jours par saison. Parmi les règles testées qui tiennent le budget chaque saison, c'est celle qui couvre le plus de départs.
+**Où concentrer vos moyens**
+
+- Testez en 2027 la surveillance des 10 communes où les départs se concentrent, avant d'y mettre des moyens lourds. La méthode a donné 27 % des départs pour 8,3 % de la surface, mais sur 11 départs seulement (3 sur 11).
+- Mettez la prévention sur les causes involontaires : les travaux d'abord, puis les particuliers. Et faites renseigner la cause des feux : elle manque pour 87 % d'entre eux.
+
+**Quand lancer le dispositif renforcé**
+
+- Si vous gardez la Météo des forêts, déclenchez à « modéré », avec un plafond de jours. Dans le Bas-Rhin, « élevé » n'a été atteint que 6 jours de 2024 à 2026, et « modéré » sans plafond aurait demandé 54 jours de juin à septembre 2026, pour un budget supposé de 20.
+- Mieux : déclenchez sur l'indice FWI, avec un seuil recalé chaque hiver et un plafond de jours par saison. Parmi les règles testées qui tiennent le budget chaque saison, c'est celle qui couvre le plus de départs : 97 sur 614 en 131 jours, de 2017 à 2025, dans le Grand Est.
 - Le FWI suit les feux réels : d'une année à l'autre, il monte et descend avec les interventions des SIS sur des feux de végétation dans tout le Grand Est.
+- Gardez le seuil régional : un seuil propre au Bas-Rhin n'apporte rien. Ajouter le calendrier, l'historique des secteurs ou la part de résineux ne choisit pas mieux les jours.
+
+**À savoir pour les deux**
+
 - 2026 a été la saison la plus dangereuse depuis 2006 d'après le FWI. Préparez 2027 en supposant qu'une saison de ce type peut revenir.
-- Un seuil propre au Bas-Rhin n'apporte rien : gardez le seuil régional.
-- Ajouter le calendrier, l'historique des secteurs ou la part de résineux ne choisit pas mieux les jours.
-- Placez les moyens fixes sur les 10 communes où les départs se concentrent : 27 % des départs de mars à octobre pour 8,3 % de la surface.
-- Mettez la prévention sur les causes involontaires (travaux, particuliers), et faites renseigner la cause des feux : elle manque pour 87 % d'entre eux.
 - Même bien réglé, le renfort couvrira environ un départ sur six. Le reste se joue dans la prévention et l'intervention toute l'année.
 
-## 2. Quand lancer le dispositif renforcé
+## 2. Où concentrer vos moyens
+
+**Notre réponse :** testez en 2027 la surveillance de 10 communes, et mettez la prévention d'abord sur les travaux, puis sur les particuliers.
+
+### Quelles communes surveiller en premier ?
+
+Dans le Bas-Rhin, les 10 communes qui avaient eu le plus de départs sur 2020-2023 ont reçu 3 des 11 départs de mars à octobre 2024-2025 (27 %), alors qu'elles font 8,3 % de la surface du département. C'est une piste pour placer un guet ou des patrouilles, pas encore une preuve : avec 11 départs, la marge d'erreur va de 0 % à 50 %.
+
+Pour 2027, avec la même règle, classées sur les départs de mars à octobre 2020 à 2025 : Haguenau (8 départs), Strasbourg (4), Mertzwiller (3), puis Plaine, Niederbronn-les-Bains, Kutzenhausen, Saverne, Saulxures et Albé (2 chacune), et Wangenbourg-Engenthal (1). Elles font 8,6 % de la surface du département.
+
+- la liste se refait avant chaque saison, avec une règle écrite à l'avance : le nombre de départs, puis la surface brûlée, puis le code commune en cas d'égalité
+- elle ne donne qu'un nombre de départs par commune sur six saisons, sans date ni cause
+- pour 2027, testez cette liste avec des moyens légers (patrouilles, guet mobile). Attendez les feux de 2026 et 2027 avant d'y mettre des moyens lourds
+- garder la liste sous 10 % de la surface du département (environ 48 000 ha), sinon le gain par hectare disparaît
+
+### Sur quelle cause mettre l'argent de la prévention ?
+
+Quand la cause d'un feu est connue, elle est involontaire (travaux, particuliers) dans 60 % des cas (58 sur 97, Grand Est 2006-2025). La malveillance en fait 20 %, les causes accidentelles (lignes électriques, véhicules) 19 %. La part involontaire reste entre 57 % et 63 % quand on retire les Ardennes, qu'on ne garde que les feux de 1 ha ou plus, ou qu'on se limite à 2019-2025. Ces parts portent sur les 97 feux de cause connue et ne valent pas pour les 87 % restants : les gros feux ont plus souvent une cause saisie (17,6 % des feux de 1 ha ou plus, contre 11,5 % des plus petits).
+
+- premier levier : la prévention auprès des entreprises de travaux (33 causes connues sur 97, 34 %), puis des particuliers (25, 26 %)
+- limite forte : la cause n'est saisie que pour 13 % des feux du Grand Est, et pour 13 feux du Bas-Rhin seulement. Faire renseigner la cause dans la BDIFF après chaque intervention est la condition pour suivre ce levier
+- nous ne publions jamais la cause par commune : avec la date, elle permettrait de reconnaître un feu de malveillance dans une petite commune
+
+## 3. Quand lancer le dispositif renforcé
+
+**Notre réponse :** aucun niveau de la Météo des forêts ne suffit seul. Si vous gardez le bulletin, prenez « modéré », avec un plafond de jours. Nous recommandons plutôt l'indice FWI, avec un seuil recalé chaque hiver et un plafond de jours.
 
 ### Le seuil actuel se trompe dans les deux sens
 
@@ -50,7 +88,7 @@ Testée sur les saisons 2017 à 2025 avec 20 jours par saison :
 - avec le seuil recalé et le plafond, vous ne dépassez jamais le budget, et les jours retenus ont 2,7 fois plus de départs que des jours pris au hasard
 - les saisons fraîches (2021, 2024) n'ont aucun jour au-dessus du seuil : le budget n'est pas dépensé ces années-là
 - le résultat est le même avec 10 ou 30 jours par saison
-- avec 20 jours, un été chaud épuise le budget dès juillet : le 09/07 en 2020, le 11/07 en 2023. Il ne reste alors plus de renfort pour le pic d'août et de septembre. Sur 2017-2025, 157 départs tombent un jour au-dessus du seuil mais après l'épuisement du budget, plus que les 97 couverts. Votre budget réel (partie 7) est donc le chiffre qui change le plus le résultat
+- avec 20 jours, un été chaud épuise le budget dès juillet : le 09/07 en 2020, le 11/07 en 2023. Il ne reste alors plus de renfort pour le pic d'août et de septembre. Sur 2017-2025, 157 départs tombent un jour au-dessus du seuil mais après l'épuisement du budget, plus que les 97 couverts. Votre budget réel (partie 6) est donc le chiffre qui change le plus le résultat
 
 Pour 2027, le seuil se recale sur les saisons 2016 à 2026. Le dernier seuil calculé, celui de 2025, est un FWI de 20,4.
 
@@ -66,11 +104,11 @@ C'est une raison de plus de déclencher sur le FWI : il dit quelles saisons sero
 
 ### 2026, la saison la plus dangereuse de la série
 
-De mars à août 2026, le FWI moyen du Grand Est atteint 14,5, contre 11,7 pour le record précédent (2020), et 50 jours dépassent le seuil de 23,0, contre 32 en 2020. Avec 20 jours de budget et ce seuil, le 20e jour serait tombé le 13 juillet. Sur toute la France, le département médian a eu 74 jours « modéré » ou plus de juin à septembre 2026, contre 25 en 2025 ; dans le Grand Est, le niveau « très élevé » est apparu pour la première fois depuis le début du bulletin, en 2024, le 30 juillet, en Meurthe-et-Moselle et en Moselle. La Météo des forêts va dans le même sens : 54 jours « modéré » ou plus dans le Bas-Rhin de juin à septembre 2026, contre 5 en 2025. Le nombre de feux de 2026 ne sera connu qu'en 2027 : vos interventions de 2026 (partie 7) permettraient de vérifier cette saison dès maintenant.
+De mars à août 2026, le FWI moyen du Grand Est atteint 14,5, contre 11,7 pour le record précédent (2020), et 50 jours dépassent le seuil de 23,0, contre 32 en 2020. Avec 20 jours de budget et ce seuil, le 20e jour serait tombé le 13 juillet. Sur toute la France, le département médian a eu 74 jours « modéré » ou plus de juin à septembre 2026, contre 25 en 2025 ; dans le Grand Est, le niveau « très élevé » est apparu pour la première fois depuis le début du bulletin, en 2024, le 30 juillet, en Meurthe-et-Moselle et en Moselle. La Météo des forêts va dans le même sens : 54 jours « modéré » ou plus dans le Bas-Rhin de juin à septembre 2026, contre 5 en 2025. Le nombre de feux de 2026 ne sera connu qu'en 2027 : vos interventions de 2026 (partie 6) permettraient de vérifier cette saison dès maintenant.
 
 ### Si vous gardez la Météo des forêts
 
-Un FWI de 20 correspond à un jour « modéré » plutôt bas : dans le Bas-Rhin, la moitié des jours « modéré » ont un FWI au-dessus de 27. Le niveau « modéré » est donc le plus proche de notre règle, à deux conditions : un plafond de jours, car le Bas-Rhin a eu 54 jours « modéré » ou « élevé » de juin à septembre 2026 ; et une solution pour mars-avril, quand le bulletin n'est pas publié.
+Un FWI de 20 correspond à un jour « modéré » plutôt bas : dans le Bas-Rhin, la moitié des jours « modéré » ont un FWI au-dessus de 27. Le niveau « modéré » est donc le plus proche de notre règle, à deux conditions : un plafond de jours, car le Bas-Rhin a eu 54 jours « modéré » ou « élevé » de juin à septembre 2026 ; et une solution pour mars-avril, quand le bulletin n'est pas publié. Nous n'avons pas testé « modéré » avec un plafond : le bulletin n'existe que depuis 2024, et les feux de 2026 ne sont pas encore publiés.
 
 ### Un seuil régional suffit
 
@@ -80,26 +118,7 @@ Nous avons calé sur 2006-2016 un seuil pour le Bas-Rhin seul, et l'avons compar
 
 Nous avons testé une règle qui ajoute au FWI le type de jour (week-end, férié, vacances scolaires), l'historique de feux du secteur et la part de résineux, calée sur 2017-2022 et testée sur 2023-2025. À nombre de jours égal, elle couvre 24 départs sur 123, contre 23 pour le FWI seul. Le week-end, les fériés et les résineux ne changent presque rien ; l'historique suit surtout les départements qui saisissent beaucoup de feux dans la BDIFF. La règle et le critère avaient été fixés avant de regarder les années de test.
 
-## 3. Où placer les moyens fixes
-
-Dans le Bas-Rhin, les 10 communes qui avaient eu le plus de départs sur 2020-2023 ont reçu 3 des 11 départs de mars à octobre 2024-2025 (27 %), alors qu'elles font 8,3 % de la surface du département. C'est là qu'un guet ou des patrouilles prépositionnées couvrent le plus de départs par hectare surveillé.
-
-Pour 2027, avec la même règle, classées sur les départs de mars à octobre 2020 à 2025 : Haguenau (8 départs), Strasbourg (4), Mertzwiller (3), puis Plaine, Niederbronn-les-Bains, Kutzenhausen, Saverne, Saulxures et Albé (2 chacune), et Wangenbourg-Engenthal (1). Elles font 8,6 % de la surface du département.
-
-- la liste se refait avant chaque saison, avec une règle écrite à l'avance : le nombre de départs, puis la surface brûlée, puis le code commune en cas d'égalité
-- elle ne donne qu'un nombre de départs par commune sur six saisons, sans date ni cause
-- le chiffre repose sur 11 départs : il faut le confirmer sur 2026 et 2027 avant d'y engager des moyens lourds
-- garder la liste sous 10 % de la surface du département (environ 48 000 ha), sinon le gain par hectare disparaît
-
-## 4. Contre quoi faire de la prévention
-
-Quand la cause d'un feu est connue, elle est involontaire (travaux, particuliers) dans 60 % des cas (58 sur 97, Grand Est 2006-2025). La malveillance en fait 20 %, les causes accidentelles (lignes électriques, véhicules) 19 %. La part involontaire reste entre 57 % et 63 % quand on retire les Ardennes, qu'on ne garde que les feux de 1 ha ou plus, ou qu'on se limite à 2019-2025. Ces parts portent sur les 97 feux de cause connue et ne valent pas pour les 87 % restants : les gros feux ont plus souvent une cause saisie (17,6 % des feux de 1 ha ou plus, contre 11,5 % des plus petits).
-
-- premier levier : la prévention auprès des entreprises de travaux (33 causes connues sur 97, 34 %), puis des particuliers (25, 26 %)
-- limite forte : la cause n'est saisie que pour 13 % des feux du Grand Est, et pour 13 feux du Bas-Rhin seulement. Faire renseigner la cause dans la BDIFF après chaque intervention est la condition pour suivre ce levier
-- nous ne publions jamais la cause par commune : avec la date, elle permettrait de reconnaître un feu de malveillance dans une petite commune
-
-## 5. Le Bas-Rhin comparé au Grand Est et à la France
+## 4. Le Bas-Rhin comparé au Grand Est et à la France
 
 - Dans le Grand Est, 735 feux de forêt ont été saisis dans la BDIFF de 2006 à 2025, dont la moitié dans les Vosges. Le Bas-Rhin en compte 83, sur 8 années renseignées ; les 12 autres n'ont aucun feu saisi, ce qui ne veut pas dire zéro feu. À surface de forêt égale, il a 0,54 feu par année renseignée pour 10 000 ha, 3e des 10 départements après les Vosges (0,80) et les Ardennes (0,66). Ce classement dépend aussi de la saisie : 8 années renseignées dans le Bas-Rhin, 15 dans les Vosges.
 - En France, côté danger météo, de juin à septembre 2024-2026, la Météo des forêts a classé le Bas-Rhin « modéré » ou plus 59 jours sur 360 (16 %), contre 29 % pour le département médian. Il est 80e sur 96, et n'a eu que 6 jours « élevé », contre 18 pour le département médian.
@@ -107,7 +126,7 @@ Quand la cause d'un feu est connue, elle est involontaire (travaux, particuliers
 
 Le danger météo est donc plus faible dans le Bas-Rhin qu'ailleurs, mais les départs y sont nombreux. C'est un argument de plus pour la prévention, et pour ne pas compter sur le seul indice météo.
 
-## 6. Les limites de nos chiffres
+## 5. Les limites de nos chiffres
 
 - la BDIFF ne contient que les feux saisis, et le Bas-Rhin a 12 années sur 20 sans aucun feu saisi. Nos tests portent donc sur le Grand Est ; le Bas-Rhin seul est donné pour information
 - les jours de renfort sont simulés : nous ne savons pas combien de départs un renfort réel aurait évités, ni s'il aurait réduit les surfaces brûlées
@@ -115,7 +134,7 @@ Le danger météo est donc plus faible dans le Bas-Rhin qu'ailleurs, mais les d�
 - 2020 et 2022 font plus de la moitié des départs de 2017-2025 : nos résultats dépendent beaucoup de ces deux étés
 - tout est compté en jours de renfort, pas en euros
 
-## 7. Ce qu'il nous faut de vous
+## 6. Ce qu'il nous faut de vous
 
 Notre demande (#41) porte sur :
 

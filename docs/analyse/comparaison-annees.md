@@ -60,7 +60,7 @@ Corrélation de rang (Spearman) sur les 13 années où les SIS ont le détail de
 
 La valeur p est la chance d'observer un lien aussi fort si le FWI n'avait rien à voir avec le nombre de feux : même sur 13 années, elle est très faible pour le Grand Est (calcul proposé par Denis sur #112).
 
-- C'est un argument de plus pour déclencher le renfort sur le FWI (réponse au SDIS, partie 2) : d'une année à l'autre, il dit quelles saisons auront beaucoup de feux.
+- C'est un argument de plus pour déclencher le renfort sur le FWI (réponse au SDIS, partie 3) : d'une année à l'autre, il dit quelles saisons auront beaucoup de feux.
 - Le lien est plus faible pour le Bas-Rhin seul. Un seul département a moins de feux, et certaines années s'écartent : 2017 est l'année la plus basse (164 feux de végétation) alors que son FWI est dans la moyenne (5,8).
 - C'est une corrélation entre années, sur 13 valeurs : elle ne dit pas quel jour un feu part. Le choix des jours est testé à part (`test-h3.md`, `budget-jours-q4.md`).
 
