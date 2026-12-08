@@ -21,7 +21,8 @@ Modèle d'entrée :
 
 - **Décision :**
   - **unité** : le jour de renfort. Aucun prix public d'une journée de renfort (#41) : tout est compté en jours, et on passe en euros en multipliant par ce prix. Le ROI est un rapport, il ne dépend pas du prix
-  - **baseline** : la pratique actuelle, sans plafond. Le seuil du SDIS n'est pas publié : on fait le calcul deux fois, déclenchement au niveau « modéré ou plus », puis « élevé ou plus ». Avant 2024, la Météo des forêts n'existe pas : on la reconstitue avec le FWI du 67, au seuil qui donne autant de jours de juin à septembre 2024-2026 que le niveau visé (statut « estimé »)
+  - **baseline** : la pratique actuelle, sans plafond. Le seuil du SDIS n'est pas publié : on fait le calcul deux fois, déclenchement au niveau « modéré ou plus », puis « élevé ou plus ». Avant 2024, la Météo des forêts n'existe pas : on la reconstitue avec le FWI du 67, au seuil qui donne autant de jours que le niveau visé, sur les jours de juin à septembre 2024-2026 où l'on a à la fois le niveau et le FWI (statut « estimé »)
+  - **hypothèse critique** : la fréquence des étés comme 2026, seuls à faire économiser des jours avec la baseline « modéré ». Ajoutée le 08/12 après la relecture de Franck : corriger le calage de la baseline a fait passer les jours économisés de 5,9 à 1,1 par saison, et le ROI central de +0,89 à −0,38
   - **horizon** : 5 saisons, de 2027 à 2031. C'est assez pour lire le KPI sur des saisons cumulées (une saison seule est dans le bruit), et la règle est recalée chaque hiver de toute façon
   - **hypothèses** (en jours de renfort), fixées avant de lancer le calcul :
     - valeur d'un départ couvert : 2 (scénario prudent 5 ou 0,5, optimiste l'inverse, selon le sens défavorable au ROI) ;

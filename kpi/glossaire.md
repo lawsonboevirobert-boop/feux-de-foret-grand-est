@@ -78,7 +78,7 @@ Statuts :
 | sensibilité | On fait varier un paramètre à la fois et on regarde si la conclusion change. | cours |
 | hypothèse critique | Le paramètre qui fait basculer la décision pour la plus petite variation, en pourcentage. Elle se vérifie par le calcul. | cours |
 | jour de renfort (unité du ROI) | Notre dossier de ROI compte tous les coûts et les bénéfices en jours de renfort, faute de prix public d'une journée (#41). Pour avoir des euros, on multiplie par ce prix ; le ROI n'en dépend pas. | définition du groupe |
-| baseline reconstituée | La pratique actuelle supposée (déclencher dès le niveau « modéré », ou dès « élevé », sans plafond), reconstituée avant 2024 avec le FWI du 67 au seuil qui donne autant de jours que la Météo des forêts de juin à septembre 2024-2026. | définition du groupe |
+| baseline reconstituée | La pratique actuelle supposée (déclencher dès le niveau « modéré », ou dès « élevé », sans plafond), reconstituée avant 2024 avec le FWI du 67 au seuil qui donne autant de jours que la Météo des forêts, sur les jours de juin à septembre 2024-2026 où l'on a à la fois le niveau et le FWI. | définition du groupe |
 | journée-département | Un jour de renfort dans un département. Sert à comparer une règle par département (la Météo des forêts) et une règle pour tout le Grand Est (10 journées-départements par jour). | définition du groupe |
 
 ## 2. Les termes de nos indicateurs
