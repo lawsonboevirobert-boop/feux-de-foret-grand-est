@@ -99,5 +99,5 @@ L'objectif 1 passe en tête parce qu'il est le seul dont l'impact est mesuré et
 
 ## 6. Ce qui suit
 
-L'objectif 1 fait l'objet du dossier de ROI. Son plan d'attribution (partie B) dit quel écart, sur quel indicateur, confirmerait le bénéfice.
+L'objectif 1 fait l'objet du [dossier de ROI](05_roi.md). Son plan d'attribution (partie B) dit quel écart, sur quel indicateur, confirmerait le bénéfice.
 
