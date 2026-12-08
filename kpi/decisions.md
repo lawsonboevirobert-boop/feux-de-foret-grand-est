@@ -2,7 +2,7 @@
 
 Les décisions du cours de KPI (UE01.B), la plus récente en haut : choix d'un indicateur, d'une période, d'un historique, d'un groupe de comparaison, objectifs abandonnés ou reportés, indicateurs impossibles à calculer. Les décisions du pipeline et de l'organisation restent dans le journal de l'UE01.A (`docs/decisions.md`). Les termes sont définis dans le [glossaire](glossaire.md).
 
-Les entrées du 18/11 au 25/11 viennent du journal de l'UE01.A, déplacées ici le 08/12 sans changer leur contenu (seuls les liens ont été corrigés).
+Les entrées du 18/11 au 25/11 viennent du journal de l'UE01.A, déplacées ici le 08/12 sans changer leur contenu (seuls les liens ont été corrigés). Celle du 22/11 est différente : elle ne reprend que la partie d'une décision du pipeline qui touche aux indicateurs, et renvoie à l'entrée complète.
 
 Modèle d'entrée :
 
