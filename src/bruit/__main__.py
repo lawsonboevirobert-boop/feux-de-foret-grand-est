@@ -34,7 +34,7 @@ def indicateurs(jd, foret, feux):
     de plus que l'historique (2026) : elle n'entre pas dans le bruit, elle est lue contre sa référence."""
     fwi = regle.fwi_grand_est(jd, foret)
     fwi67 = jd[jd["departement"] == "67"].set_index("date")["fwi_moyen"]
-    avec_2026 = series.REGLE_Q4 + [2026]
+    avec_2026 = series.saisons_avec_fwi(fwi, series.REGLE_Q4 + [2026])
     jours, avant_plafond = series.jours_q4(fwi, avec_2026)
     ha1 = feux["surface_parcourue_ha"] >= 1
     ecart, j_region, j_67 = series.ecart_67(feux, fwi, fwi67, series.BDIFF)
@@ -78,7 +78,7 @@ def indicateurs(jd, foret, feux):
         ("depts", "Départements renseignés dans la BDIFF", "tendance (saisie)", "groupe", "départements",
          "2006-2025", series.departements_renseignes(jd)),
         ("jours_fwi_fixe", f"Jours au-dessus du FWI fixe de la fiche ({seuil_fiche:.1f})", "tendance (météo)", "groupe", "jours",
-         "2006-2025, 2026 lue", series.jours_fwi_fixe(fwi, seuil_fiche, series.TOUT + [2026])),
+         "2006-2025, 2026 lue", series.jours_fwi_fixe(fwi, seuil_fiche, series.saisons_avec_fwi(fwi, series.TOUT + [2026]))),
     ]
 
 

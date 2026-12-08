@@ -55,6 +55,14 @@ def taux_couverts(feux, jours, annees=REGLE_Q4, masque=None):
     return taux(annees, par_annee(couverts), par_annee(f))
 
 
+def saisons_avec_fwi(fwi, annees):
+    """Les saisons où le FWI existe au moins un jour de mars à octobre. Sans le fichier FWI d'une année (2026
+    sur une machine qui ne l'a pas téléchargé), la saison n'est pas lue : sinon elle sortirait à 0 jour."""
+    f = fwi.dropna()
+    presentes = set(f[regle.en_saison(f.index)].index.year)
+    return [a for a in annees if a in presentes]
+
+
 def jours_par_saison(jours, annees):
     jours = pd.DatetimeIndex(jours)
     return compte(annees, pd.Series(jours.year).value_counts())
