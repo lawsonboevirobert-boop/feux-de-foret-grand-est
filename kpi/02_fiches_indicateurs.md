@@ -272,6 +272,7 @@ Ce que disent les données (diagnostic) :
 | Granularité | un jour × une zone |
 | Fréquence | une fois par saison, à la fin de la saison. Le seuil est revu avant chaque saison |
 | Gain sur le hasard | à afficher à côté : part des départs couverts ÷ part des jours de renfort dans la saison. FWI seul : × 7,2 |
+| Propriétaire | au SDIS 67, le service qui déclenche le dispositif renforcé (supposé, à confirmer, #41). Il recale le seuil chaque hiver et mesure le taux à la fin de chaque saison |
 
 Pourquoi il faut toujours lire le nombre de jours : le taux monte tout seul si la règle déclenche plus de jours. Avec le même FWI, passer de 6 à 13 jours par saison fait monter le taux de 19 % à 33 % sans que la règle soit meilleure (voir ci-dessous).
 
