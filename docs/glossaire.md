@@ -2,6 +2,8 @@
 
 Les termes inconnus de la commande et ceux des trois analyses individuelles, alignés sur l'[analyse globale](analyse/analyse-globale.md). Doublons fusionnés.
 
+Les termes du cours de KPI et ceux de nos indicateurs sont dans le [glossaire du dossier KPI](../kpi/glossaire.md). Quand un terme est défini dans les deux, c'est celui du dossier KPI qui vaut pour les indicateurs.
+
 Statuts :
 
 - **vérifié** : définition confirmée par une source officielle (voir « Sources » en bas) ;

@@ -100,5 +100,7 @@ Un fichier déjà présent n'est pas retéléchargé. Si une source est en panne
 | [Analyses individuelles](docs/analyse/) | Analyse de la commande de chaque membre (partie B) |
 | [Glossaire](docs/glossaire.md) | Termes de la commande et des analyses |
 | [Journal des décisions](docs/decisions.md) | Choix du groupe, avec date et justification |
+| [Glossaire du dossier KPI](kpi/glossaire.md) | Termes du cours de KPI, de nos indicateurs et de nos données |
+| [Décisions du dossier KPI](kpi/decisions.md) | Choix sur les indicateurs, les périodes et les objectifs |
 | [Inventaire des sources](docs/sources/inventaire.md) | Sources de données envisagées |
 | [Tableau de bord Power BI](powerbi/README.md) | Ouvrir le projet, les 4 pages, les chiffres à retrouver |

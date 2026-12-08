@@ -272,6 +272,7 @@ Ce que disent les données (diagnostic) :
 | Granularité | un jour × une zone |
 | Fréquence | une fois par saison, à la fin de la saison. Le seuil est revu avant chaque saison |
 | Gain sur le hasard | à afficher à côté : part des départs couverts ÷ part des jours de renfort dans la saison. FWI seul : × 7,2 |
+| Propriétaire | au SDIS 67, le service qui déclenche le dispositif renforcé (supposé, à confirmer, #41). Il recale le seuil chaque hiver et mesure le taux à la fin de chaque saison |
 
 Pourquoi il faut toujours lire le nombre de jours : le taux monte tout seul si la règle déclenche plus de jours. Avec le même FWI, passer de 6 à 13 jours par saison fait monter le taux de 19 % à 33 % sans que la règle soit meilleure (voir ci-dessous).
 
@@ -415,6 +416,7 @@ Chiffres recalculés le 25/11/2026 avec le FWI du pipeline, pondéré par la for
 | Périmètre | Bas-Rhin, comparé au Grand Est |
 | Granularité | un jour × une zone |
 | Fréquence | une fois, avant la saison 2027. À refaire si le SDIS donne son budget (#41) ou si la zone change (#62) |
+| Propriétaire | au SDIS 67, le service qui déclenche le dispositif renforcé, comme pour le KPI de Lawson (supposé, à confirmer, #41). Il refait la comparaison avant la saison 2027, puis si le budget de jours ou la zone change |
 
 Pourquoi un écart et pas deux taux séparés : la décision ne porte pas sur le niveau du taux (c'est le KPI de Lawson) mais sur la différence entre deux règles. Un écart de 0 veut dire « le seuil régional suffit ».
 
