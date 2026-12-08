@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Le détail par commune et par année, pour vérifier un cas",
+                    "value": "Combien de feux dans cette commune, cette année-là ?",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "17pt",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Une ligne = une commune et une année avec au moins un feu saisi. La cause n'apparaît jamais par commune (données personnelles).",
+                    "value": "Annexe, pour vérifier un cas. Une ligne = une commune et une année avec au moins un feu saisi. La cause n'apparaît jamais par commune (données personnelles).",
                     "textStyle": {
                       "fontWeight": "normal",
                       "fontSize": "9pt",

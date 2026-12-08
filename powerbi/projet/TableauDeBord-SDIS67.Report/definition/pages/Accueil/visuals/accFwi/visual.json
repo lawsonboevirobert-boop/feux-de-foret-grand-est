@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "accFwi",
   "position": {
-    "x": 332,
+    "x": 964,
     "y": 280,
     "z": 4,
     "width": 300,
@@ -20,15 +20,15 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Incendies"
+                      "Entity": "RegleSaisons"
                     }
                   },
-                  "Property": "Accueil : départs couverts par le FWI"
+                  "Property": "Accueil : départs couverts par la règle"
                 }
               },
-              "queryRef": "Incendies.Accueil : départs couverts par le FWI",
-              "nativeQueryRef": "Accueil : départs couverts par le FWI",
-              "displayName": "départs couverts en 19 jours, 2023-2025"
+              "queryRef": "RegleSaisons.Accueil : départs couverts par la règle",
+              "nativeQueryRef": "Accueil : départs couverts par la règle",
+              "displayName": "départs couverts en 131 jours, 2017-2025"
             }
           ]
         }
@@ -234,7 +234,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Avec un seuil sur le FWI'"
+                  "Value": "'Avec la règle FWI recommandée'"
                 }
               }
             },
