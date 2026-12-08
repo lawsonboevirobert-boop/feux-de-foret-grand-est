@@ -1,0 +1,66 @@
+# Journal des décisions du dossier KPI
+
+Les décisions du cours de KPI (UE01.B), la plus récente en haut : choix d'un indicateur, d'une période, d'un historique, d'un groupe de comparaison, objectifs abandonnés ou reportés, indicateurs impossibles à calculer. Les décisions du pipeline et de l'organisation restent dans le journal de l'UE01.A (`docs/decisions.md`). Les termes sont définis dans le [glossaire](glossaire.md).
+
+Les entrées du 18/11 au 25/11 viennent du journal de l'UE01.A, déplacées ici le 08/12 sans changer leur contenu (seuls les liens ont été corrigés).
+
+Modèle d'entrée :
+
+```
+## AAAA-MM-JJ - Titre court
+- Décision :
+- Raison :
+- Alternatives écartées :
+- Décidé par :
+- Liens : (issues, PR, documents)
+```
+
+---
+
+## 2026-11-25 - Q4 : tenir le budget de jours, protocole figé avant le calcul (proposition)
+
+- **Décision :** pour transformer le FWI seul en jours de renfort, on compare quatre règles sur les années du FWI seul (calage 2006-2016, test 2017-2025, Grand Est) : seuil fixe, seuil fixe avec plafond de 20 jours par saison, seuil recalé avant chaque saison sur les 11 saisons précédentes, et les deux ensemble. On recommande celle qui couvre le plus de départs sans dépasser le budget dans aucune saison ; à moins de 5 % d'écart, la plus simple.
+- **Raison :** H3 n'est pas validée (#99), donc la règle reste le FWI seul. Mais un seuil fixe ne tient pas le budget : calé pour 20 jours par saison sur 2006-2016, il en donne 44 sur 2017-2025. Sur 2023-2025, aucune saison ne dépasse le budget, donc un plafond ne s'y teste pas : on prend les années du FWI seul du journal du 19/11.
+- **Alternatives écartées :** tester sur 2023-2025 (le plafond n'y joue jamais) ; un plafond qui garde les jours les plus chauds de la saison (il faut connaître la fin de la saison) ; un seuil propre au 67 (la fiche de Franck montre qu'il n'apporte rien).
+- **Décidé par :** proposé par Lawson le 25/11, à valider par le groupe en relecture de la PR.
+- **Liens :** [Q4 : tenir le budget](../docs/analyse/budget-jours-q4.md), [test de H3](../docs/analyse/test-h3.md), #86, #99, #102
+
+## 2026-11-25 - Test de H3 : valeur de départ recalée et règle figée avant le test (proposition)
+
+- **Décision :**
+  - la valeur de départ du FWI seul se lit avec le FWI du pipeline, pondéré par la forêt (#91) : seuil 23,0 calé sur 2017-2022, 23 départs couverts sur 123 sur 2023-2025, 19 jours de renfort, précision 74 %. L'objectif devient au moins 28 départs sur 123 avec 19 jours au plus
+  - la règle combinée de H3 est une régression de Poisson par secteur (communes d'un département dans une maille) et par jour, sur le FWI, le type de jour, l'historique du secteur et la part de résineux. Le score d'un jour est le nombre de départs attendus dans le Grand Est ; on renforce au-dessus d'un seuil calé pour 20 jours par saison
+  - calage de septembre 2017 à 2022 (le calendrier scolaire commence à la rentrée 2017), seuil sur les saisons 2018-2022. La règle calée est commitée dans `docs/analyse/h3/regle-calee.json` avant tout calcul sur 2023-2025
+  - le critère est celui de l'objectif : H3 validée si la règle couvre au moins 28 départs sur 123 avec 19 jours au plus
+- **Raison :** remarque de Firas sur #94 : comparer la règle combinée à l'ancien calcul du FWI seul reviendrait à comparer deux méthodes. Figer la règle et le critère avant le test, et le montrer par un commit, évite de choisir après coup la version qui arrange. Le secteur est le plus petit endroit où l'on a le FWI, le calendrier et le statut de la BDIFF ; l'historique et la part de résineux varient d'un secteur à l'autre, alors qu'ils ne varient presque pas entre 10 départements.
+- **Alternatives écartées :** une règle par département (l'historique et les résineux sur 10 valeurs seulement) ; une règle par commune (5 115 communes, presque toutes sans aucun feu) ; une grille de points faite à la main (des poids choisis sans données) ; ajouter tout de suite un plafond de jours (une autre question, à tester ensuite) ; garder 21 % comme valeur de départ (ancienne méthode).
+- **Décidé par :** proposé par Lawson le 25/11, à valider par le groupe en relecture de la PR.
+- **Liens :** [test de H3](../docs/analyse/test-h3.md), [le seuil et le KPI](../docs/analyse/seuil-et-kpi.md), #94, #98
+
+## 2026-11-20 - Part de résineux : la forêt mixte compte pour moitié (proposition)
+
+- **Décision :** pour la 3ᵉ variable de H3, la part de résineux d'une commune est `(conifères + 0,5 × mixte) ÷ forêt avec couvert arboré` (colonne `part_resineux` de `foret_commune.csv`). La version sans la forêt mixte (`part_resineux_stricte`) est gardée en test de sensibilité : on refait le test de H3 avec elle, et on dit si le résultat change.
+- **Raison :** la forêt mixte pèse lourd dans l'est du Grand Est : 22 % de la forêt avec couvert dans le 67, 25 % dans le 68, 21 % dans le 88. L'ignorer sous-estime les résineux : dans le 67, 27,8 % sans elle, 38,7 % en la comptant à moitié. Une forêt mixte contient des conifères. 0,5 est le milieu, faute de mieux.
+- **Ce qui reste à vérifier :** la définition exacte du « mixte » dans le descriptif de contenu de la BD Forêt V2 (part de conifères dans une forêt mixte). Si elle donne une fourchette, on prend son milieu à la place de 0,5. Le lien de l'IGN vers le descriptif (`DC_BDForet_2-0.pdf`) redirige aujourd'hui vers une autre page.
+- **Pourquoi l'écrire maintenant :** avant de caler la règle de H3 sur 2017-2022 (entrée du 19/11), sinon on risque de choisir la version qui arrange le résultat.
+- **Alternatives écartées :** ignorer la forêt mixte (sous-estime les résineux) ; la compter en entier (surestime) ; une variable « mixte » à part dans la règle de H3 (une 4ᵉ variable, contre la décision du 18/11 de s'en tenir à 3).
+- **Décidé par :** proposé par Denis et Firas sur #79, à valider par le groupe.
+- **Liens :** [règles de qualité](../docs/qualite/regles.md) (BD Forêt), [fiche BD Forêt](../docs/sources/fiche-bd-foret.md), #37, #79
+
+## 2026-11-19 - Années de calage et de test, fixées avant les calculs (proposition)
+
+- **Décision :** on juge toute règle de déclenchement sur des années qui n'ont pas servi à la caler. FWI seul : calage 2006-2016, test 2017-2025. Règle combinée de H3 (elle a besoin des vacances scolaires, connues à partir de 2017-2018) : calage 2017-2022, test 2023-2025, sur tout le Grand Est. Le Bas-Rhin seul est donné pour information. Les « N meilleurs jours de la saison » ne servent que de maximum théorique, jamais de valeur de départ.
+- **Raison :** relecture de Denis sur #56. Choisir les meilleurs jours d'une saison suppose de la connaître en entier. Et le 67 n'a que 14 départs saisis sur 2023-2025 : un résultat sur le 67 seul se jouerait à un ou deux feux. Fixer les années avant de calculer évite de choisir celles qui arrangent.
+- **Ce qu'on a déjà vu :** la part des feux du week-end (29,3 %, pour 28,6 % des jours) a été calculée sur toutes les années, avant cette décision. On le signale ; le test de H3 se fera quand même sur 2023-2025.
+- **Alternatives écartées :** caler et tester sur les mêmes années (résultat trop optimiste) ; tester sur le 67 seul (trop peu de feux) ; un objectif mesuré sur la saison 2027 (la BDIFF 2027 sort en 2028).
+- **Décidé par :** proposé par Lawson et Denis le 19/11, à valider par le groupe en relecture de #56.
+- **Liens :** [le seuil et le KPI](../docs/analyse/seuil-et-kpi.md), [analyse globale](../docs/analyse/analyse-globale.md) (H3), #40, #56
+
+## 2026-11-18 - Q3 et H3 : chercher mieux que l'indice, pas prouver qu'il est mauvais
+
+- **Décision :** Q3 ne mesure plus si l'indice est fiable. Elle cherche si trois variables hors météo aident à prévoir les départs de feu en plus de l'indice : le type de jour (week-end, férié, vacances scolaires), l'historique de départs du secteur et la part de résineux. H3 devient : la règle combinée couvre au moins 20 % de départs en plus que l'indice seul, à nombre de jours de renfort égal. Les fausses alertes, les feux manqués et leur gravité passent dans Q4.
+- **Raison :** retour de la prof le 18/11 : l'ancienne H3 (« plus l'indice est élevé, plus il y a de feux, mais le lien est faible ») ne prouve rien, puisque le SDIS nous a déjà dit que l'indice déclenche mal. Il faut proposer mieux que l'indice, avec des variables qui ne sont pas dans son calcul (l'indice n'utilise que la température, l'humidité, le vent et la pluie). Les trois variables retenues expliquent des départs (les causes connues sont presque toutes humaines), le SDIS peut agir dessus (quand et où renforcer) et on a les données : BDIFF, BD Forêt, jours fériés, calendrier scolaire.
+- **Comment on la teste :** règle calée sur 2017-2022 et vérifiée sur 2023-2025, sur les départements du Grand Est (le Bas-Rhin seul a trop d'années non renseignées dans la BDIFF, et le calendrier scolaire commence en 2017-2018). Le seuil de 20 % est fixé ici, avant tout calcul. On a déjà vu les chiffres de la saison 2025 dans le Bas-Rhin (6 feux sur 9 un jour « faible » ; 5 sur 8 sans le doublon de Haguenau du 13/08/2025, corrigé le 20/11 d'après la table jour × département de #74), donc 2025 seule ne compte pas comme preuve.
+- **Alternatives écartées :** garder l'ancienne H3 (ne prouve rien) ; ajouter le vent ou la sécheresse (déjà dans l'indice) ; l'interface habitat-forêt (demande les contours des communes et la population, plus long à construire, gardée en réserve).
+- **Décidé par :** proposé par Denis après le retour de la prof, à valider par le groupe en relecture de la PR.
+- **Liens :** [analyse globale](../docs/analyse/analyse-globale.md), [glossaire](glossaire.md), [fiche jours fériés](../docs/sources/fiche-jours-feries.md), [fiche calendrier scolaire](../docs/sources/fiche-calendrier-scolaire.md), #40
