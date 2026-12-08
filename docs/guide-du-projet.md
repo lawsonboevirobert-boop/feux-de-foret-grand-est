@@ -26,12 +26,12 @@ Le cours a deux UE avec la même prof (Marine Prost) :
 
 | Membre | GitHub | Rôle | Ce qu'il peut prendre maintenant |
 |---|---|---|---|
-| Lawson Robert | @lawsonboevirobert-boop | chef de projet + sources | la réponse au SDIS du 11/12, premier jet en relecture (#105) ; faire relire le dossier KPI des séances 3 et 4 (#123, #124, #126, #130) ; relancer le SDIS (#41) |
+| Lawson Robert | @lawsonboevirobert-boop | chef de projet + sources | la réponse au SDIS du 11/12, premier jet en relecture (#105) ; faire relire et fusionner le dossier KPI des séances 3 et 4 (#124, #126, #130, #136) ; relancer le SDIS (#41) |
 | Denis Wilson-Bahun | @wilsonDenis | qualité et conformité (RGPD) | relire la méthode de #99 et #103 ; vérifier les règles RGPD dans la PR Power BI (#108) ; sa partie de la réponse (Q2) est relue (#105) |
 | Franck Kevin Tambou | @FranckTambou | pipeline et modèle | relire la lecture de l'étoile dans le Power BI (#108) ; sa partie de la réponse (Q5) est relue (#105) |
 | Firas (firas.ja) | @firasjaouahdoups3-glitch | renfort pipeline, depuis le 18/11 | les deux défauts du pipeline sous Windows signalés dans #99, corrigés (#106) ; sa partie de la réponse (Q1) est relue (#105) |
 
-Les objectifs et fiches indicateurs de chacun sont dans `kpi/`, écrits et commités par leur auteur. Séances 3 et 4 : bruit et seuil d'alerte, plan d'attribution, classement et ROI, en relecture (#123 à #130). Il reste à chacun la ligne « Propriétaire » de sa fiche (#131).
+Les objectifs et fiches indicateurs de chacun sont dans `kpi/`, écrits et commités par leur auteur. Le journal et le glossaire du dossier KPI sont fusionnés (#123). Séances 3 et 4 : bruit et seuil d'alerte, plan d'attribution, classement et ROI, en relecture (#124 à #136). La ligne « Propriétaire » est faite pour Denis, Franck et Lawson ; il reste celle de Firas (#131).
 
 Le responsable d'un domaine relit les PR de ce domaine. Un changement de rôle va dans le journal des décisions.
 
@@ -101,7 +101,7 @@ Données :
 - l'indice n'existe que de juin à septembre, alors que 43 % des feux tombent hors saison (221 en mars-avril). Chaque KPI doit dire s'il porte sur la saison ou sur l'année
 
 Travail :
-- `kpi/` : les 4 fiches, le jeu v0, les objectifs retenus et le diagnostic sont faits (#95), ainsi que les marges d'erreur (#115). Les parties D à H de la consigne (bruit et seuil d'alerte, attribution, classement, ROI, décisions et glossaire) sont en relecture, dans l'ordre #123, #124, #126, #130. Le sommaire `kpi/README.md` renvoie chaque partie de la consigne à son fichier
+- `kpi/` : les 4 fiches, le jeu v0, les objectifs retenus et le diagnostic sont faits (#95), ainsi que les marges d'erreur (#115). Les décisions et le glossaire (partie H) sont fusionnés (#123). Les parties D à G (bruit et seuil d'alerte, attribution, classement, ROI) et la correction des doublons sont en relecture, dans l'ordre #124, #126, #130, #136. Le sommaire `kpi/README.md` renvoie chaque partie de la consigne à son fichier
 - le nettoyage (#37) et la table commune → maille (#89) sont faits
 - le modèle en étoile est fait (#90) ; le Power BI le lit, avec une page FWI, en relecture (#108)
 - H3 est testée et n'est pas validée (#99) ; la règle de Q4 qui tient le budget est en relecture (#103)
@@ -127,7 +127,7 @@ Travail :
 | mer 18/11 | qualité | profil, 3 règles en tests, rapport de qualité | fait (#49, #67) |
 | jeu 19/11 | UE01.B séances 1 et 2 | diagnostic + objectifs SMART, puis `kpi/02_fiches_indicateurs.md` | fait : 4 objectifs, 4 fiches, jeu v0, diagnostic (#95) |
 | fin de semaine | | premier squelette du pipeline + tests (V1) | fait : récupération, qualité et nettoyage de toutes les sources |
-| décembre | UE01.B S3, FOAD, S4 | bruit et seuil d'alerte, plan d'attribution, classement, ROI | en relecture (#123 à #130) |
+| décembre | UE01.B S3, FOAD, S4 | bruit et seuil d'alerte, plan d'attribution, classement, ROI | journal et glossaire fusionnés (#123) ; le reste en relecture (#124 à #136) |
 | mar 8/12 | UE01.A S4 | | |
 | mer 9/12 | UE01.A S5 + FOAD 2 | modèle en étoile historisé et testé | fait (#90) ; Power BI branché dessus, en relecture (#108) |
 | jeu 10/12 | UE01.A S6 | finalisation | |
