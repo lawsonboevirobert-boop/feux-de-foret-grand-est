@@ -70,6 +70,25 @@ Pourquoi la règle des égalités compte : sur 2020-2023, 7 communes ont au moin
 - **Easy :** oui, une fois `feux.csv` prêt : un comptage. La surface des communes est publique
 - **Robust :** fragile avec peu de feux. Avec la liste 2020-2023 : 2024 donne 0 sur 1 (le seul feu est à Niederbronn-les-Bains, hors liste), 2025 donne 3 sur 10. Une saison seule ne se lit pas (voir le seuil plancher). La marge de la valeur de départ va de 0 % à 50 % : il faut au moins 20 départs avant de conclure
 
+### Référence, bruit et seuil d'alerte (Q1)
+
+Même méthode que tout le jeu ([journal](decisions.md), 08/12). Pour mon KPI, une saison se lit si le Bas-Rhin a au moins 20 départs de mars à octobre (plancher du jeu). Comptage sur `feux.csv`, le même que `python -m src.bruit` ([`bruit.csv`](../docs/analyse/bruit/bruit.csv)) :
+
+| Saison | Départs du 67, mars à octobre | Se lit ? |
+|---|---|---|
+| 2020 | 22 | oui, mais elle sert à classer la liste |
+| 2021 | - | non : année non renseignée dans la BDIFF (règle P1) |
+| 2022 | 26 | oui, mais elle sert à classer la liste |
+| 2023 | 1 | non |
+| 2024 | 1 | non |
+| 2025 | 10 | non |
+
+- **Référence :** la valeur de départ, 27 % (3 départs sur 11), sur 2024 et 2025 cumulées avec la liste classée sur 2020-2023. Je l'ai fixée avant de regarder le bruit, et jamais sur une saison seule
+- **Historique retenu :** 2020-2025, la même période que celle qui classe la liste de 2027
+- **Bruit : non estimable.** Il faudrait au moins 3 variations entre saisons lisibles qui se suivent. Je n'ai que 2020 et 2022, qui ne se suivent pas. Et ces deux années servent à classer les communes : un bruit mesuré dessus serait flatteur, puisque la liste est faite pour elles
+- **Seuil d'alerte : pas de seuil.** Mon objectif cumule déjà 2026 et 2027 (et la saison suivante tant qu'on n'a pas 20 départs). La seule mesure du hasard, c'est la marge d'erreur de la valeur de départ : de 0 % à 50 %
+- **L'écart visé dépasse-t-il le bruit ?** Mon objectif ne vise pas un écart : il demande que la liste tienne sur des saisons nouvelles, au moins 27 %. Le bruit n'est pas mesurable et la marge va de 0 % à 50 % : sur une saison du 67, aucun écart ne se lit. C'est pour ça que l'objectif se juge sur des saisons cumulées, avec au moins 20 départs
+
 ### Garde-fou : part du département couverte par les secteurs prioritaires
 
 - **Formule :** surface des K communes prioritaires ÷ surface du Bas-Rhin (479 427 ha)
@@ -660,7 +679,7 @@ Calculé le 08/12 sur la couche nettoyée (`python -m src.bruit`, #122). Résult
 |---|---|---|---|---|---|---|
 | Taux de départs couverts (règle de Q4) | KPI principal | 2020-2025, 5 saisons lisibles | non (0,60 ; p 0,28) | 24,7 points (2021 → 2022) ; 12,6 | plus de 25 points d'écart avec la dernière saison lisible : on cherche l'explication avant de recaler le seuil. Détail et objectif dans la [fiche de Lawson](#référence-bruit-et-seuil-dalerte-séance-3-0812) | 2025 : 19,0 % contre 30,9 % en 2023 : dans le bruit |
 | Feux de 1 ha ou plus couverts | KPI secondaire | 2020-2025 | - | **non estimable** : au moins 20 feux de 1 ha ou plus seulement en 2020 (44) et 2022 (34), deux saisons qui ne se suivent pas | pas de seuil. On lit plusieurs saisons cumulées | - |
-| Part des départs dans les 10 communes prioritaires | KPI secondaire | 2020-2025 | - | **non estimable** : le 67 n'a au moins 20 départs de mars à octobre qu'en 2020 (22) et 2022 (26). Ces années servent en plus à classer les communes : un bruit mesuré dessus serait flatteur | pas de seuil. L'objectif cumule déjà deux saisons (2026 et 2027) ; la marge (0 % à 50 %) reste la seule mesure du hasard | - |
+| Part des départs dans les 10 communes prioritaires | KPI secondaire | dans la [fiche de Firas](#référence-bruit-et-seuil-dalerte-q1) | | | | |
 | Écart de départs couverts, seuil propre contre seuil régional (67) | KPI secondaire | dans la [fiche de Franck](#référence-bruit-et-seuil-dalerte-de-lécart-q5) | | | | |
 | Part involontaire parmi les causes connues | KPI secondaire | 2020-2025 | - | **non estimable** : au moins 20 causes connues seulement en 2022 (22) et 2025 (24) | pas de seuil. On lit 2006-2025 cumulé, toujours avec le taux de cause renseignée (ligne plus bas) | - |
 | Jours de renfort par saison (règle de Q4) | garde-fou | 2017-2025 (le FWI n'a pas de trou de saisie) | non (−0,58 ; p 0,10) | 20 jours (2020 → 2021) ; 5,5 | le plafond fixe le haut à 20 : il ne peut pas déraper vers le haut. L'alerte utile est sur la ligne suivante | 2026 : 20 contre 11 en 2025 : dans le bruit |
