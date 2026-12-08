@@ -17,6 +17,33 @@ Modèle d'entrée :
 
 ---
 
+## 2026-12-08 - Indicateurs impossibles à calculer : collecter, approximer ou renoncer
+
+- **Décision :** pour chaque chiffre qu'on voudrait et qu'on n'a pas, un seul des trois choix :
+
+| Ce qu'on voudrait | Pourquoi on ne l'a pas | Choix | Ce qu'on fait en attendant |
+|---|---|---|---|
+| le budget de jours de renfort et le coût d'une journée | aucune source publique ne le donne | **collecter** : demandé au SDIS 67 (#41) | budget supposé de 20 jours par saison, résultats donnés aussi pour 10 et 30 jours ([fiche du KPI principal](02_fiches_indicateurs.md)) |
+| le seuil de déclenchement actuel du SDIS 67 | il n'est pas publié | **collecter** (#41) | on teste les deux valeurs possibles, « modéré » et « élevé » ([diagnostic](01_diagnostic_objectifs.md), hypothèse stratégique) |
+| le niveau officiel de la Météo des forêts avant juin 2024 et hors juin-septembre | les archives publiques commencent le 3 juin 2024 et il n'y a pas de bulletin hors de la période de publication | **approximer** par le FWI de Copernicus | le biais est écrit dans chaque fiche qui s'en sert : ce n'est pas l'indice officiel |
+| le niveau prévu la veille, sur toute la période | les prévisions de FWI ne sont pas dans nos sources | **approximer** par le FWI observé | biais écrit : il surestime ce qu'une règle réelle ferait |
+| tous les départs de feu | les feux éteints vite ne sont pas toujours saisis dans la BDIFF | **approximer** par les feux de la BDIFF | une année vide est « non renseignée », jamais 0 (règle P1) |
+| les causes des feux du 67 | 13 causes connues seulement | **approximer** par le Grand Est (97 causes connues) | le 67 est donné pour information ([fiche de Denis](02_fiches_indicateurs.md)) |
+| les départs évités ou la surface épargnée grâce au renfort | aucun des jours de renfort simulés n'a eu lieu | **renoncer** pour le jeu v0 : un départ couvert n'est pas un départ éteint plus tôt | la mesure est conçue dans le plan d'attribution, une fois la règle appliquée |
+| les feux de la saison 2026 | la BDIFF 2026 sortira en 2027 | **collecter** plus tard | la saison 2026 est décrite avec la Météo des forêts et le FWI, qui la couvrent déjà |
+
+- **Raison :** la consigne demande de dire, pour un indicateur impossible à calculer, si on collecte, si on approxime ou si on renonce. Les choix étaient déjà faits, fiche par fiche ; ils sont réunis ici.
+- **Décidé par :** le groupe, dans les fiches de la séance 2. Réunis par Lawson le 08/12.
+- **Liens :** #41, #121, [fiches indicateurs](02_fiches_indicateurs.md)
+
+## 2026-12-08 - Un journal et un glossaire propres au dossier KPI
+
+- **Décision :** le dossier KPI a son journal (ce fichier) et son [glossaire](glossaire.md). Les cinq décisions du cours de KPI prises du 18/11 au 25/11 sont déplacées ici depuis le journal de l'UE01.A, qui garde leur titre et renvoie vers ce fichier. Le glossaire du dossier KPI définit les termes du cours, ceux de nos indicateurs et ceux de nos données, et tranche les définitions qui se contredisent.
+- **Raison :** la consigne du dossier KPI ne lit que `kpi/` et demande les décisions et le glossaire du cours « dans `kpi/`, et pas seulement dans les fichiers d'UE01.A ». Une décision ne s'écrit qu'une fois : on la déplace au lieu de la copier.
+- **Alternatives écartées :** copier les deux fichiers de `docs/` (chaque décision écrite deux fois) ; tout déplacer dans `kpi/` (le journal de l'UE01.A perdrait ses décisions de pipeline et d'organisation).
+- **Décidé par :** Lawson. Glossaire relu par Denis (qualité).
+- **Liens :** #121
+
 ## 2026-12-07 - Objectif 1 clos sans atteindre sa cible, objectif v1 sur la saison 2026
 
 - **Décision :** l'objectif 1 (au moins 28 départs couverts sur 123 en 2023-2025) est clos, non atteint. On ne cherche pas une autre règle sur les mêmes années de test. Un objectif v1 le remplace : sur la saison 2026 du Grand Est, quand la BDIFF la publiera, la règle de Q4 couvre au moins 11 % des départs de l'année.
