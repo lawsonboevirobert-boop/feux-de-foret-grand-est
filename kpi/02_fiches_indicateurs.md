@@ -240,16 +240,8 @@ Explication complète pour l'équipe : [le seuil et le KPI](../docs/analyse/seui
 
 - **Questions :** Q4 : pour chaque seuil, combien de jours de renfort, de départs couverts, de fausses alertes ? Q3 : une règle qui ajoute à l'indice le type de jour, l'historique du secteur et la part de résineux fait-elle mieux que l'indice seul ? Hypothèse H3 : la règle combinée couvre au moins 20 % de départs en plus que l'indice seul, à jours de renfort égaux
 - **Décision du SDIS :** à partir de quand lancer le dispositif renforcé (patrouilles, guet), avec un budget qui limite le nombre de jours
-- **Action :** choisir les jours de renfort avec une règle calée sur les données, au lieu d'un niveau fixe de la Météo des forêts
 - **Objectif :** avec le même nombre de jours de renfort, couvrir plus de départs de feu
-- **Objectif SMART :** d'ici le rendu du 11 décembre 2026, montrer sur les années de test 2023-2025, dans le Grand Est, qu'une règle de déclenchement calée sur 2017-2022 couvre au moins 23 % des départs de feu (28 sur 123), sans utiliser plus de jours de renfort que le FWI seul (19 jours sur les 3 saisons)
-  - valeur de départ : **19 %** (23 départs sur 123), avec le FWI seul du pipeline (pondéré par la forêt, #91) calé sur 2017-2022 : 19 jours de renfort sur les 3 saisons de test, soit 6 par saison. Recalée le 25/11 (relecture de Firas sur #94) : l'ancien calcul, sur toutes les mailles du rectangle, donnait 21 % (26 sur 123) avec 25 jours
-  - pourquoi 23 % : 23 départs + 20 %, le gain que teste H3, soit au moins 28 départs couverts sur 123 avec 19 jours au plus
-  - **marge d'erreur de la valeur de départ : de 9,5 % à 28,8 %** (à 95 %, en tirant 10 000 fois des jours entiers, car les départs d'un même jour ne sont pas indépendants ; 12,8 % à 26,5 % avec l'intervalle de Wilson). L'objectif de 23 % est dans la marge : sur 3 saisons et 123 départs, un gain de 5 départs ne se distingue pas du hasard. Il faut plus de saisons pour prouver un gain de cette taille ([marges des KPI](../docs/analyse/marges-kpi.md), #114)
-  - **résultat du test (25/11, #99) : objectif non atteint.** La règle combinée couvre 66 départs, mais avec 105 jours de renfort ; à jours égaux, 24 départs contre 23. H3 n'est pas validée : on recommande le FWI seul ([test de H3](../docs/analyse/test-h3.md))
-  - si H3 est réfutée, on recommande le FWI seul avec un plafond de jours, qui fait déjà mieux qu'un seuil fixe de la Météo des forêts
-  - pourquoi le Grand Est et pas le 67 seul : le 67 n'a que 13 départs saisis sur 2023-2025. Le résultat se jouerait à un ou deux feux. Le 67 est donné pour information
-  - pourquoi pas un objectif sur la saison 2027 : la BDIFF 2027 ne sera publiée qu'en 2028. La saison 2027 sert au suivi, pas à la preuve
+- **Les trois formulations, l'objectif SMART, la valeur de départ et sa marge, le résultat du test :** dans [diagnostic et objectifs](01_diagnostic_objectifs.md), partie 2, Lawson. En bref : objectif non atteint, H3 non validée (#99), objectif clos le 07/12. On recommande la règle de Q4 (FWI seul, plafond de 20 jours), avec un objectif v1 sur la saison 2026 (point 6)
 
 Ce que disent les données (diagnostic) :
 - établi : dans le 67, de juin 2024 à août 2026 (les 335 jours où le FWI existe aussi), la Météo des forêts a donné 285 jours « faible », 44 « modéré », 6 « élevé », jamais « très élevé ». Un seuil à « élevé » ne déclenche presque jamais
@@ -370,9 +362,7 @@ On est fin 2027, le SDIS a mal réglé son dispositif renforcé à cause de cet 
 | Précision (jours de renfort avec au moins un départ) | garde-fou | baisse si on ajoute des jours peu risqués. Dit aussi le nombre de fausses alertes |
 | Surface brûlée des départs couverts (part et surface moyenne) | garde-fou | un départ couvert n'est pas un départ éteint plus tôt : dit si le renfort limite vraiment les dégâts |
 | Nombre de départs de la période, années non renseignées, part des départs hors juin-septembre (43 %) | contexte | dit si le taux est lisible, ne guide pas l'action |
-| Les 20 jours de FWI le plus haut de chaque saison, choisis après coup (32 % sur le test, 39 sur 123, mais 60 jours) | écarté | il faut connaître toute la saison pour les choisir. C'est un plafond théorique, pas une règle applicable |
-| Nombre de jours en niveau « modéré » ou plus de la Météo des forêts | écarté | dépend surtout de la météo de l'année. S'il double, personne ne fait rien de différent : métrique de vanité |
-| Taux de départs couverts dans le 67 seul | écarté comme KPI | 13 départs sur 3 saisons : il se joue à un feu. Donné pour information |
+| Les 20 jours de FWI le plus haut choisis après coup ; les jours « modéré » ou plus de la Météo des forêts ; le taux du 67 seul | écartés | raisons dans les [écartés du jeu](#écartés) |
 
 ### Référence, bruit et seuil d'alerte (séance 3, 08/12)
 
@@ -391,7 +381,7 @@ La méthode, commune à tout le jeu, est dans le [journal](decisions.md) (08/12)
 | 2025 | 11 sur 58 | 11 | 19,0 % | oui |
 | 2017-2025 cumulé | 97 sur 614 | 131 | **15,8 %** (marge 11,1 % à 20,8 %) | |
 
-- **Historique retenu :** 2020-2025. Avant 2020, la BDIFF n'a des feux saisis que dans 1 à 5 départements par an : une variation y mesure la saisie, pas la règle
+- **Historique retenu :** 2020-2025, à cause de la saisie de la BDIFF avant 2020 (raison dans le [journal](decisions.md), 08/12)
 - **Tendance :** aucune qui se mesure (corrélation de rang de 0,60 avec l'année sur les 5 saisons lisibles, valeur p de 0,28)
 - **Bruit :** la plus forte variation d'une saison lisible à la suivante est de **24,7 points** (0 % en 2021, 24,7 % en 2022). La variation médiane est de 12,6 points. Ce qui fait le bruit, c'est d'abord l'été : en 2021 et en 2024, le FWI n'a jamais dépassé le seuil recalé, donc 0 jour de renfort et 0 % quelle que soit la qualité de la règle
 - **Seuil d'alerte :** une saison qui s'écarte de **plus de 25 points** de la dernière saison lisible. La dernière lecture est dans le bruit : 19,0 % en 2025 contre 30,9 % en 2023, soit 11,9 points de moins
