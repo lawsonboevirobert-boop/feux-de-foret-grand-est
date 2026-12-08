@@ -17,6 +17,25 @@ Modèle d'entrée :
 
 ---
 
+## 2026-12-07 - Objectif 1 clos sans atteindre sa cible, objectif v1 sur la saison 2026
+
+- **Décision :** l'objectif 1 (au moins 28 départs couverts sur 123 en 2023-2025) est clos, non atteint. On ne cherche pas une autre règle sur les mêmes années de test. Un objectif v1 le remplace : sur la saison 2026 du Grand Est, quand la BDIFF la publiera, la règle de Q4 couvre au moins 11 % des départs de l'année.
+- **Raison :** le test de H3, figé avant le calcul, a tranché (24 départs contre 23 à jours égaux). Chercher une autre règle sur 2023-2025 reviendrait à choisir la règle en regardant la réponse. 11 % est la borne basse de la marge de la règle de Q4 sur 9 saisons. Le détail est dans le [point 6 de l'objectif](01_diagnostic_objectifs.md).
+- **Alternatives écartées :** essayer d'autres variables sur les mêmes années de test ; garder l'objectif ouvert sans conclusion.
+- **Décidé par :** Lawson, relu par Denis et Franck (#115).
+- **Liens :** #99, #103, #114, #115
+
+## 2026-12-07 - Marge d'erreur des KPI : bootstrap par jour, et le KPI principal jugé sur 9 saisons
+
+- **Décision :**
+  - chaque KPI est donné avec sa marge à 95 %. On retient le bootstrap par jour ; l'intervalle de Wilson est donné à côté
+  - le critère « Robust » du KPI principal se juge avec la règle de Q4 en validation glissante (2017-2025, 614 départs) et dans 8 variantes de calcul : la conclusion tient si la règle bat le hasard, borne basse de la marge comprise
+  - le critère « Accepted » se juge sur la construction de l'indicateur (unités et niveaux du SDIS, sources publiques, hypothèse du budget écrite avec les résultats pour 10, 20 et 30 jours), sans attendre une validation du SDIS
+- **Raison :** les départs d'un même jour partagent la même météo et le même jour de renfort : ils ne sont pas indépendants, ce que suppose Wilson. Sur 3 saisons, la marge du KPI principal (9,5 % à 28,8 %) contient l'objectif : 3 saisons ne suffisent pas à juger une règle. La validation glissante juge chaque saison avec un seuil qui ne l'a pas vue.
+- **Alternatives écartées :** Wilson seul (marge trop étroite, puisqu'il suppose des départs indépendants) ; rester sur les 3 saisons de test ; attendre la réponse du SDIS pour le critère « Accepted ».
+- **Décidé par :** Lawson, relu par Denis et Franck (#115).
+- **Liens :** #114, #115, [fiches indicateurs](02_fiches_indicateurs.md) (RACER de chaque fiche)
+
 ## 2026-11-25 - Q4 : tenir le budget de jours, protocole figé avant le calcul (proposition)
 
 - **Décision :** pour transformer le FWI seul en jours de renfort, on compare quatre règles sur les années du FWI seul (calage 2006-2016, test 2017-2025, Grand Est) : seuil fixe, seuil fixe avec plafond de 20 jours par saison, seuil recalé avant chaque saison sur les 11 saisons précédentes, et les deux ensemble. On recommande celle qui couvre le plus de départs sans dépasser le budget dans aucune saison ; à moins de 5 % d'écart, la plus simple.
