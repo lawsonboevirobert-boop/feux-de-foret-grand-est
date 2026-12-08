@@ -36,34 +36,45 @@ def main():
     table = comparaison.table_annees(feux, jd, sis, fwi, ANNEES)
     corr = comparaison.correlations(table)
 
-    for compte in ["feux_bdiff", "feux_vegetation_sis", "feux_vegetation_sis_67"]:
+    # 5 et pas 5.0, même quand une ligne est vide (2026 sans FWI sur une machine) : le fichier ne change pas d'un poste à l'autre
+    for compte in ["feux_bdiff", "feux_vegetation_sis", "feux_vegetation_sis_67",
+                   "jours_fwi_au_dessus_du_seuil", "jours_au_dessus_mars_aout"]:
         table[compte] = table[compte].astype("Int64")   # 5 et pas 5.0 ; une case vide reste vide
     SORTIE.mkdir(parents=True, exist_ok=True)
     table.round({"fwi_moyen": 2, "fwi_moyen_mars_aout": 2}).to_csv(SORTIE / "comparaison.csv", index=False)
-    (SORTIE / "correlations.json").write_text(json.dumps({k: round(v, 3) if isinstance(v, float) else v
+    (SORTIE / "correlations.json").write_text(json.dumps({k: (float(f"{v:.2g}") if k.startswith("p_") else round(v, 3)) if isinstance(v, float) else v
                                                           for k, v in corr.items()}, indent=2) + "\n", encoding="utf-8")
     print(table.round(1).to_string(index=False))
     print(f"\ncorrélation de rang, FWI moyen et feux de végétation des SIS ({corr['annees']} années) : {corr['fwi_moyen']:.2f}")
     print(f"jours au-dessus du seuil et feux de végétation des SIS : {corr['jours_fwi_au_dessus_du_seuil']:.2f}")
     print(f"FWI moyen du Grand Est et feux de végétation du Bas-Rhin : {corr['fwi_moyen_67']:.2f}")
+    print(f"valeurs p : {corr['p_fwi_moyen']:.5f}, {corr['p_jours_fwi_au_dessus_du_seuil']:.5f}, {corr['p_fwi_moyen_67']:.3f}")
 
     meteo(jd)
 
 
 def bulletins_bruts():
     """Les bulletins tels que publiés, avec la prévision à deux jours (niveau_j2) que le nettoyage ne garde pas.
-    Le séparateur change selon l'année (règle M1), d'où sep=None."""
+    Le séparateur change selon l'année (règle M1), d'où sep=None. Les règles M2 à M4 de `regles.md` sont appliquées
+    ici aussi : département sur deux chiffres (M2), niveaux de 1 à 4 (M3), un bulletin par jour et par département,
+    le dernier publié (M4)."""
     morceaux = []
     for fichier in sorted((RACINE / "data" / "raw" / "meteo_des_forets").glob("mdf_*.csv.gz")):
         b = pd.read_csv(fichier, sep=None, engine="python", dtype=str)
         morceaux.append(pd.DataFrame({
+            "publie": b["date"],
             "emis": pd.to_datetime(b["date"].str[:10]),
             "departement": b["num_dep"].str.zfill(2),           # « 8 » en 2024-2025, « 08 » en 2026 (règle M2)
             "niveau_j1": b["niveau_j1"], "niveau_j2": b["niveau_j2"],
         }))
     if not morceaux:
-        sys.exit("pas de bulletin dans data/raw/meteo_des_forets : lancer `python -m src.recuperation meteo_des_forets`")
-    return pd.concat(morceaux, ignore_index=True)
+        sys.exit("pas de bulletin dans data/raw/meteo_des_forets : lancer `python -m src.recuperation mdf`")
+    b = pd.concat(morceaux, ignore_index=True)
+    avant = len(b)
+    b = b[b["niveau_j1"].isin(list("1234")) & b["niveau_j2"].isin(list("1234"))]                      # M3
+    b = b.sort_values("publie").drop_duplicates(["emis", "departement"], keep="last").drop(columns="publie")  # M4
+    print(f"bulletins bruts : {avant} lignes, {avant - len(b)} écartées par M3 et M4")
+    return b.reset_index(drop=True)
 
 
 def meteo(jd):
