@@ -20,8 +20,9 @@ Nos réponses s'appuient sur les données publiques de 2006 à 2026 : la base de
 
 **Quand lancer le dispositif renforcé**
 
-- Si vous gardez la Météo des forêts, déclenchez à « modéré », avec un plafond de jours. Dans le Bas-Rhin, « élevé » n'a été atteint que 6 jours de 2024 à 2026, et « modéré » sans plafond aurait demandé 54 jours de juin à septembre 2026, pour un budget supposé de 20.
-- Mieux : déclenchez sur l'indice FWI, avec un seuil recalé chaque hiver et un plafond de jours par saison. Parmi les règles testées qui tiennent le budget chaque saison, c'est celle qui couvre le plus de départs : 97 sur 614 en 131 jours, de 2017 à 2025, dans le Grand Est.
+- Déclenchez sur l'indice FWI, avec un seuil recalé chaque hiver et un plafond de jours par saison. Parmi les règles testées qui tiennent le budget chaque saison, c'est celle qui couvre le plus de départs : 97 sur 614 en 131 jours, de 2017 à 2025, dans le Grand Est.
+- Ce que vous y gagnez : un budget tenu et des jours mieux choisis (97 départs couverts, contre environ 36 avec autant de jours pris au hasard). N'en attendez pas beaucoup de jours économisés un été ordinaire (partie 3).
+- En repli, si vous gardez la Météo des forêts : « modéré » avec un plafond de jours, une règle **non testée**. Dans le Bas-Rhin, « élevé » n'a été atteint que 6 jours de 2024 à 2026, et « modéré » sans plafond aurait demandé 54 jours de juin à septembre 2026, pour un budget supposé de 20.
 - Le FWI suit les feux réels : d'une année à l'autre, il monte et descend avec les interventions des SIS sur des feux de végétation dans tout le Grand Est.
 - Gardez le seuil régional : un seuil propre au Bas-Rhin n'apporte rien. Ajouter le calendrier, l'historique des secteurs ou la part de résineux ne choisit pas mieux les jours.
 
@@ -55,7 +56,7 @@ Quand la cause d'un feu est connue, elle est involontaire (travaux, particuliers
 
 ## 3. Quand lancer le dispositif renforcé
 
-**Notre réponse :** aucun niveau de la Météo des forêts ne suffit seul. Si vous gardez le bulletin, prenez « modéré », avec un plafond de jours. Nous recommandons plutôt l'indice FWI, avec un seuil recalé chaque hiver et un plafond de jours.
+**Notre réponse :** aucun niveau de la Météo des forêts ne suffit seul. Nous recommandons l'indice FWI, avec un seuil recalé chaque hiver et un plafond de jours. En repli, si vous gardez le bulletin, prenez « modéré » avec un plafond de jours, mais cette règle n'est pas testée.
 
 ### Le seuil actuel se trompe dans les deux sens
 
@@ -91,6 +92,15 @@ Testée sur les saisons 2017 à 2025 avec 20 jours par saison :
 - avec 20 jours, un été chaud épuise le budget dès juillet : le 09/07 en 2020, le 11/07 en 2023. Il ne reste alors plus de renfort pour le pic d'août et de septembre. Sur 2017-2025, 157 départs tombent un jour au-dessus du seuil mais après l'épuisement du budget, plus que les 97 couverts. Votre budget réel (partie 6) est donc le chiffre qui change le plus le résultat
 
 Pour 2027, le seuil se recale sur les saisons 2016 à 2026. Le dernier seuil calculé, celui de 2025, est un FWI de 20,4.
+
+### Ce que la règle vous apporte
+
+Elle garantit que le budget est tenu, et elle choisit mieux les jours : 97 départs couverts, contre environ 36 avec autant de jours pris au hasard. Côté jours économisés, tout dépend de votre seuil actuel, que nous ne connaissons pas :
+
+- si vous déclenchez à « modéré », l'économie est d'environ 1 jour par saison sur 2017-2025. Elle se fait les étés comme 2026 : 35 jours de moins (20 au lieu de 55, en comptant le 29 mai), avec le risque de ne pas couvrir les départs de ces jours-là
+- si vous déclenchez à « élevé », la règle demande environ 14 jours de plus par saison
+
+Le calcul complet est dans le [dossier de ROI](../kpi/05_roi.md).
 
 ### Le FWI suit les saisons à feux
 

@@ -21,7 +21,7 @@ Chaque page porte une question en titre et sa réponse juste en dessous. Chaque 
 | Accueil | Où concentrer les moyens, et quand lancer le renfort ? | les deux problématiques, avec la réponse de chacune |
 | 1. Contexte | Où en est le Bas-Rhin par rapport au Grand Est ? | 83 feux saisis sur 735, et 12 années sur 20 sans aucune saisie |
 | 2. Où | Où concentrer les moyens contre les départs de feu ? | tester 10 communes en 2027 ; prévention d'abord sur les travaux, puis sur les particuliers |
-| 3. Quand | À partir de quel niveau de danger lancer le renfort ? | « modéré » avec un plafond si on garde le bulletin ; mieux, le FWI avec un seuil recalé et un plafond |
+| 3. Quand | À partir de quel niveau de danger lancer le renfort ? | le FWI, avec un seuil recalé chaque hiver et un plafond de jours ; en repli, « modéré » avec un plafond (non testé) |
 | 4. Détail | Combien de feux dans cette commune, cette année-là ? | annexe, pour vérifier un cas |
 
 Les visuels des pages 2 et 3 :

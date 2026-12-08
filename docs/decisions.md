@@ -17,6 +17,18 @@ Modèle d'entrée :
 
 ---
 
+## 2026-12-08 - Deux problématiques : où, puis quand
+
+- **Décision :** le projet répond à deux problématiques, une par demande du SDIS 67 :
+  1. Où le SDIS 67 doit-il concentrer ses moyens, humains et financiers, contre les départs de feu ?
+  2. À partir de quel niveau de danger le SDIS 67 doit-il lancer le dispositif renforcé, sans dépasser son budget ?
+
+  La réponse au SDIS et le tableau de bord suivent cet ordre. Les questions Q1 à Q5 ne changent pas, elles sont rattachées à l'une ou à l'autre.
+- **Raison :** au cours du 08/12, le professeur a demandé une problématique par demande du client, et une question derrière chaque visuel. Le SDIS pose deux questions, et elles n'appellent pas les mêmes décisions : où mettre les moyens, et quels jours renforcer.
+- **Alternatives écartées :** une seule problématique « où et quand » (elle mélange deux décisions) ; garder le plan par question Q1 à Q5 (le SDIS n'y retrouve pas ses deux demandes).
+- **Décidé par :** Denis et Lawson, à valider par Franck et Firas.
+- **Liens :** #142, [réponse au SDIS](reponse-sdis.md), [analyse globale](analyse/analyse-globale.md), [fiche de cadrage](../powerbi/fiche-cadrage.md)
+
 ## 2026-11-25 - Q4 : tenir le budget de jours, protocole figé avant le calcul (proposition)
 
 Déplacée dans le journal du dossier KPI : [kpi/decisions.md](../kpi/decisions.md).
