@@ -28,6 +28,7 @@ Une partie par membre, sur son objectif. Le jeu d'indicateurs v0 du groupe est �
 | Saison | seulement les départs du 1er mars au 31 octobre, pour classer comme pour mesurer. 5 des 83 feux du 67 sont hors saison (février 2008, janvier et février 2022, février 2023) : ils ne comptent pas |
 | Règle de classement | écrite avant le calcul : 1) nb de départs sur la période de classement, du plus grand au plus petit ; 2) à égalité, la plus grande surface brûlée ; 3) s'il reste une égalité, le code commune (ordre croissant, choix arbitraire mais fixe) |
 | Point important | la liste est fixée **avant** la saison mesurée. Si on classe et on mesure sur les mêmes années, le chiffre est toujours flatteur (voir les écartés) |
+| Propriétaire | au SDIS 67, le service qui place les moyens fixes (guet, patrouilles) avant la saison (supposé, à confirmer, #41). Il refait la liste des 10 communes avant chaque saison et mesure la part à la fin de la saison |
 | Périmètre | Bas-Rhin (514 communes au COG 2026) |
 | Période | saison (1er mars au 31 octobre), comme le KPI du seuil |
 | Granularité | une commune |
