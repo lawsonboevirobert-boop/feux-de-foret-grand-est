@@ -91,5 +91,27 @@ class TestBaseline(unittest.TestCase):
         self.assertEqual(e["couverts_gagnes"], -1.0)      # 2020 seule
 
 
+class TestEtes(unittest.TestCase):
+    P = {"jours_economises": 1.0, "couverts_gagnes": 0.0, "valeur_depart": 2.0, "cout_initial": 3.0,
+         "cout_recurrent": 1.0, "montee": 0.5, "horizon": 5}
+
+    def test_sans_ete_chaud_on_retrouve_le_scenario(self):
+        t = modele.frequence_etes(self.P, 1.0, 35.0, frequences=(0,))
+        self.assertAlmostEqual(t["roi"].iloc[0], modele.roi(self.P))
+
+    def test_frequence_de_bascule(self):
+        # coûts 8 ; bénéfices 4,5 × jours par saison : il faut 8 / 4,5 = 1,78 jour, soit f = 0,78 / 34 = 0,023
+        f = modele.frequence_de_bascule(self.P, 1.0, 35.0)
+        self.assertAlmostEqual(f, 0.023, places=3)
+
+    def test_jamais_si_lete_chaud_najoute_rien(self):
+        self.assertIsNone(modele.frequence_de_bascule(dict(self.P, cout_recurrent=20.0), -14.0, -14.0))
+
+    def test_jours_mdf(self):
+        jd = pd.DataFrame({"date": pd.to_datetime(["2026-07-01", "2026-07-02", "2026-07-03", "2025-07-01"]),
+                           "departement": "67", "niveau": [1, 2, 3, 3]})
+        self.assertEqual(baseline.jours_mdf(jd, 2, 2026), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

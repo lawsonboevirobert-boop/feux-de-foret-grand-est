@@ -87,6 +87,27 @@ def sensibilite(p, noms=ESTIMES + HYPOTHESES, variations=(-0.5, -0.2, 0.2, 0.5))
     return t.sort_values("ordre", na_position="last").drop(columns="ordre").reset_index(drop=True)
 
 
+def frequence_etes(p, ordinaire, chaud, frequences=(0, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0)):
+    """Le ROI selon la part des saisons qui sont des étés comme 2026. Une saison ordinaire économise `ordinaire`
+    jours (moyenne de 2017-2025), un été comme 2026 en économise `chaud`. Les jours économisés d'une saison
+    sont la moyenne des deux, pondérée par la fréquence ; tout le reste est celui du scénario `p`."""
+    lignes = []
+    for f in frequences:
+        s = (1 - f) * ordinaire + f * chaud
+        q = dict(p, jours_economises=s)
+        lignes.append({"frequence": f, "jours_economises_par_saison": s, "roi": roi(q)})
+    return pd.DataFrame(lignes)
+
+
+def frequence_de_bascule(p, ordinaire, chaud, pas=0.001):
+    """La plus petite part d'étés comme 2026 qui rend le ROI positif (ou None s'il ne le devient jamais, ou
+    0 s'il l'est déjà sans aucun été chaud)."""
+    for f in np.arange(0, 1 + pas / 2, pas):
+        if roi(dict(p, jours_economises=(1 - f) * ordinaire + f * chaud)) > 0:
+            return round(float(f), 3)
+    return None
+
+
 def scenarios(estimes, horizon=5):
     """Prudent, central, optimiste : seules les hypothèses changent, les deux écarts estimés restent ceux des
     données (ils sont testés dans la sensibilité). La valeur d'un départ couvert va dans le sens défavorable au ROI

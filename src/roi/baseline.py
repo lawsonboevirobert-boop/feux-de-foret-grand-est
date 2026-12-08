@@ -41,6 +41,14 @@ def annees_manquantes(jour_departement, departement="67"):
     return [a for a in ANNEES_MDF if a not in set(d.index.year)]
 
 
+def jours_mdf(jour_departement, niveau, annee, departement="67"):
+    """Les jours où la vraie Météo des forêts a annoncé au moins `niveau` dans le département, une saison donnée
+    (sourcé, archives de la Météo des forêts)."""
+    d = jour_departement[jour_departement["departement"] == departement]
+    d = d[(d["date"].dt.year == annee) & d["niveau"].notna()]
+    return int((d["niveau"].astype(int) >= niveau).sum())
+
+
 def jours_baseline(jour_departement, seuil, annees, departement="67"):
     """Les jours de la pratique actuelle reconstituée : juin à septembre, FWI du département au moins au seuil."""
     d = jour_departement[jour_departement["departement"] == departement].set_index("date")["fwi_moyen"]

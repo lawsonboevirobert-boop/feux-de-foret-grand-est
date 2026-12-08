@@ -49,7 +49,8 @@ def main():
               "Météo des forêts : les chiffres ne seront pas ceux du dossier (kpi/05_roi.md).")
     SORTIE.mkdir(parents=True, exist_ok=True)
 
-    toutes_saisons, tous_ecarts, tous_scen, tous_ech, toutes_sens = [], [], [], [], []
+    toutes_saisons, tous_ecarts, tous_scen, tous_ech, toutes_sens, tous_etes = [], [], [], [], [], []
+    q4_2026 = int((pd.DatetimeIndex(q4).year == 2026).sum()) if 2026 in set(pd.DatetimeIndex(q4).year) else None
     for niveau, nom in NIVEAUX.items():
         seuil, n_mdf = baseline.seuil_equivalent(jd, niveau)
         jb = baseline.jours_baseline(jd, seuil, ANNEES)
@@ -58,6 +59,14 @@ def main():
         e = baseline.ecarts(s)
         tous_ecarts.append({"baseline": nom, "jours_mdf_2024_2026": n_mdf, "seuil_fwi_67": seuil, **e})
         estimes = {k: e[k] for k in modele.ESTIMES}
+        # un été comme 2026 : vrais jours de la Météo des forêts (sourcé) − jours de la règle cette saison-là
+        if q4_2026 is not None:
+            chaud = baseline.jours_mdf(jd, niveau, 2026) - q4_2026
+            centre = modele.scenarios(estimes, HORIZON)["central"]
+            tous_etes.append(modele.frequence_etes(centre, e["jours_economises"], chaud).assign(baseline=nom))
+            tous_ecarts[-1].update({"jours_mdf_2026": baseline.jours_mdf(jd, niveau, 2026), "jours_q4_2026": q4_2026,
+                                    "jours_economises_ete_2026": chaud,
+                                    "frequence_etes_bascule": modele.frequence_de_bascule(centre, e["jours_economises"], chaud)})
         for scen, p in modele.scenarios(estimes, HORIZON).items():
             ech = modele.echeancier(p)
             tous_ech.append(ech.assign(baseline=nom, scenario=scen))
@@ -76,6 +85,8 @@ def main():
     pd.concat(tous_ech).round(3).to_csv(SORTIE / "echeancier.csv", index=False)
     sens = pd.concat(toutes_sens)
     sens.round(3).to_csv(SORTIE / "sensibilite.csv", index=False)
+    if tous_etes:
+        pd.concat(tous_etes).round(3).to_csv(SORTIE / "etes.csv", index=False)
 
     with pd.option_context("display.width", 200, "display.max_columns", 30):
         print(pd.concat(toutes_saisons).to_string(index=False))
