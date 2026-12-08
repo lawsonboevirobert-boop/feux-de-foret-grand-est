@@ -233,6 +233,34 @@ Lien avec les autres fiches : Firas dit **où** renforcer, Lawson **quand**, cel
 
 Chiffres recalculés le 21/11/2026 sur `feux.csv` (735 feux, sans le doublon de Haguenau, qui n'a pas de cause).
 
+### Référence, bruit et seuil d'alerte de la part involontaire (séance 3)
+
+La méthode, commune à tout le jeu, est dans le [journal](decisions.md) (08/12). Une saison est lisible pour ce KPI si elle a au moins 20 causes connues (plancher du jeu), ce qui est plus dur à atteindre que 20 départs.
+
+Saison par saison, Grand Est, sur `feux.csv` (`python -m src.bruit`, détail dans [`series.csv`](../docs/analyse/bruit/series.csv)) :
+
+| Saison | Départs | Causes connues (taux de cause renseignée) | Involontaire | Lisible |
+|---|---|---|---|---|
+| 2020 | 175 | 10 (5,7 %) | 5 sur 10 | non (10 causes) |
+| 2021 | 70 | 7 (10,0 %) | 7 sur 7 | non (7 causes) |
+| 2022 | 174 | 22 (12,6 %) | 15 sur 22 (68,2 %) | oui |
+| 2023 | 55 | 8 (14,5 %) | 4 sur 8 | non (8 causes) |
+| 2024 | 10 | 2 (20,0 %) | 1 sur 2 | non (10 départs, 2 causes) |
+| 2025 | 58 | 24 (41,4 %) | 13 sur 24 (54,2 %) | oui |
+| 2006-2025 cumulé | 735 | 97 (13,2 %) | **58 sur 97 (59,8 %)**, marge 49,5 % à 69,4 % | |
+
+- **Référence :** le cumul 2006-2025, 60 % (58 sur 97). Une saison seule ne sert pas de référence : seules 2022 et 2025 sont lisibles, et elles ne se suivent pas
+- **Historique retenu :** tout 2006-2025, cumulé. Couper à 2020-2025 comme les autres indicateurs ne laisserait que 73 causes, et toujours aucune paire de saisons lisibles qui se suivent
+- **Bruit : non estimable.** La méthode du jeu demande au moins 3 variations entre saisons lisibles qui se suivent ; on n'en a aucune. La seule mesure du hasard est la marge d'erreur (49,5 % à 69,4 %)
+- **Seuil d'alerte du KPI :** pas de seuil sur la part elle-même. On la lit sur le cumul, et elle ne se relit qu'à la publication d'une nouvelle saison de la BDIFF
+
+**Le garde-fou, le taux de cause renseignée, a une tendance.** Il monte à chaque saison lisible en départs : 5,7 %, 10,0 %, 12,6 %, 14,5 %, puis 41,4 % en 2025. Il n'y a donc pas de période stable, ni de bruit au sens du cours.
+
+- **Règle fixée ici :** deux années dont le taux de cause renseignée diffère de plus de 4,3 points (la plus forte variation de 2020 à 2023) ne se comparent pas sur la part involontaire : la différence peut venir de la saisie et pas des causes
+- **Dernière lecture : alerte en 2025.** Le taux passe de 14,5 % (2023) à 41,4 % : 2025 apporte à elle seule 24 des 97 causes connues
+- **Ce que l'alerte change :** on refait le KPI sans 2025. On trouve 61,6 % (45 sur 73) contre 59,8 % avec. La cause involontaire reste la première et au-dessus de 50 % : **la décision de Q2 ne change pas**
+- **Ce qu'on surveille ensuite :** si la saisie des causes reste à ce niveau, les saisons à venir deviendront lisibles une par une, et le bruit deviendra estimable. Il faudra alors relire la référence sur les seules saisons à taux de cause comparable
+
 ## Lawson : à partir de quand renforcer (Q3, Q4)
 
 Explication complète pour l'équipe : [le seuil et le KPI](../docs/analyse/seuil-et-kpi.md) (#56).
@@ -625,12 +653,12 @@ Calculé le 08/12 sur la couche nettoyée (`python -m src.bruit`, #122). Résult
 | Feux de 1 ha ou plus couverts | KPI secondaire | 2020-2025 | - | **non estimable** : au moins 20 feux de 1 ha ou plus seulement en 2020 (44) et 2022 (34), deux saisons qui ne se suivent pas | pas de seuil. On lit plusieurs saisons cumulées | - |
 | Part des départs dans les 10 communes prioritaires | KPI secondaire | 2020-2025 | - | **non estimable** : le 67 n'a au moins 20 départs de mars à octobre qu'en 2020 (22) et 2022 (26). Ces années servent en plus à classer les communes : un bruit mesuré dessus serait flatteur | pas de seuil. L'objectif cumule déjà deux saisons (2026 et 2027) ; la marge (0 % à 50 %) reste la seule mesure du hasard | - |
 | Écart de départs couverts, seuil propre contre seuil régional (67) | KPI secondaire | 2020-2025 | - | **non estimable** : le seuil régional ne couvre au moins 20 départs du 67 qu'en 2022 (20) | pas de seuil. La marge (−21 % à −2 %) dit déjà que l'écart n'atteint jamais +20 % | - |
-| Part involontaire parmi les causes connues | KPI secondaire | 2020-2025 | - | **non estimable** : au moins 20 causes connues seulement en 2022 (22) et 2025 (24) | pas de seuil. On lit 2006-2025 cumulé, toujours avec le taux de cause renseignée (ligne plus bas) | - |
+| Part involontaire parmi les causes connues | KPI secondaire | dans la fiche de Denis, [ma fiche](#référence-bruit-et-seuil-dalerte-de-la-part-involontaire-séance-3) | | | | |
 | Jours de renfort par saison (règle de Q4) | garde-fou | 2017-2025 (le FWI n'a pas de trou de saisie) | non (−0,58 ; p 0,10) | 20 jours (2020 → 2021) ; 5,5 | le plafond fixe le haut à 20 : il ne peut pas déraper vers le haut. L'alerte utile est sur la ligne suivante | 2026 : 20 contre 11 en 2025 : dans le bruit |
 | Jours au-dessus du seuil recalé, avant le plafond | garde-fou | 2017-2025 | non (−0,54 ; p 0,13) | 67 jours (2020 → 2021) ; 23,5 | plus de 67 jours d'écart avec la saison précédente : le budget de 20 jours ne correspond plus à la saison, on en reparle avec le SDIS avant la suivante | 2026 (mars à août) : 60 contre 11 : dans le bruit, mais le plafond a coupé 40 jours |
 | Jours de renfort dans le 67 : seuil propre moins seuil régional | garde-fou | 2017-2025 | non pour les jours de chaque seuil (−0,39 et −0,25) | l'écart va de −20 à +5 jours par saison (+5 en 2024, +4 en 2018) ; −41 jours cumulés. Les jours de chaque seuil varient bien plus (86 et 68 jours de 2020 à 2021 ; médianes 39 et 38), mais c'est l'été, qui touche les deux seuils pareil : ça ne dit rien du choix entre eux | une saison où le seuil propre déclenche plus de 5 jours de plus que le seuil régional, ou un cumul 2017-2025 où il en déclenche plus : on refait la comparaison des deux seuils à jours égaux avant la saison suivante. Lié au garde-fou 1 de la fiche de Franck (le seuil propre ne doit pas utiliser plus de jours) | 2025 : −1 jour (31 contre 32), cumul −41 : pas d'alerte |
 | Précision (jours de renfort avec au moins un départ) | garde-fou | 2020-2025 | - | **non estimable** : 20 jours de renfort seulement en 2020, 2022 et 2023, une seule paire de saisons qui se suivent. Sur 2017-2025, la précision monte avec la saisie (voir plus haut) | pas de seuil. Lue sur plusieurs saisons cumulées : 74 % (14 jours sur 19) sur 2023-2025 avec le FWI seul | - |
-| Taux de cause renseignée | garde-fou | 2020-2025 | **oui** : chaque saison lisible au-dessus de la précédente (5,7 %, 10,0 %, 12,6 %, 14,5 %, 41,4 %) | pas de période stable, donc pas de bruit au sens du cours. Pour information, 4,3 points au plus de 2020 à 2023 | règle fixée ici : deux années dont le taux de cause renseignée diffère de plus de 4,3 points ne se comparent pas sur la part involontaire | **2025 : 41,4 % contre 14,5 % en 2023 : alerte.** 2025 pèse 24 des 97 causes connues. Sans 2025, la part involontaire vaut 61,6 % (45 sur 73), contre 59,8 % avec : la décision de Q2 ne change pas (à reprendre par Denis dans sa fiche) |
+| Taux de cause renseignée | garde-fou | dans la fiche de Denis, [ma fiche](#référence-bruit-et-seuil-dalerte-de-la-part-involontaire-séance-3) | | | | |
 | Nombre de départs (Grand Est) | garde-fou commun | 2020-2025 | non (−0,80 ; p 0,10) | 119 départs (2022 → 2023) ; 105 | plus de 119 départs d'écart : on vérifie la saisie (départements renseignés) avant de lire un taux de la saison | 2025 : 58 contre 55 en 2023 : dans le bruit |
 | Marge d'erreur, sensibilité, plancher de 20 | garde-fous communs | sans objet | - | ce sont des règles de lecture, pas des séries qui varient d'une saison à l'autre | - | - |
 | Part du 67 couverte par les communes prioritaires | garde-fou | sans objet | - | ne bouge que si la liste change (8,3 % aujourd'hui) | la limite de 10 % de l'objectif, fixée à l'avance : au-delà, on raccourcit la liste | - |
