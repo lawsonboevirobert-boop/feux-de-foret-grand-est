@@ -23,11 +23,7 @@ Modèle d'entrée :
   - **unité** : le jour de renfort. Aucun prix public d'une journée de renfort (#41) : tout est compté en jours, et on passe en euros en multipliant par ce prix. Le ROI est un rapport, il ne dépend pas du prix
   - **baseline** : la pratique actuelle, sans plafond. Le seuil du SDIS n'est pas publié : on fait le calcul deux fois, déclenchement au niveau « modéré ou plus », puis « élevé ou plus ». Avant 2024, la Météo des forêts n'existe pas : on la reconstitue avec le FWI du 67, au seuil qui donne autant de jours de juin à septembre 2024-2026 que le niveau visé (statut « estimé »)
   - **horizon** : 5 saisons, de 2027 à 2031. C'est assez pour lire le KPI sur des saisons cumulées (une saison seule est dans le bruit), et la règle est recalée chaque hiver de toute façon
-  - **hypothèses** (en jours de renfort), fixées avant de lancer le calcul :
-    - valeur d'un départ couvert : 2 (scénario prudent 5 ou 0,5, optimiste l'inverse, selon le sens défavorable au ROI) ;
-    - mise en place : 3 (prudent 5, optimiste 1) ;
-    - suivi chaque saison, mesure du KPI comprise : 1 (prudent 2, optimiste 0,5) ;
-    - part du bénéfice la première saison : 50 % (prudent 25 %, optimiste 100 %).
+  - **hypothèses** (valeur d'un départ couvert, mise en place, suivi, part du bénéfice la première saison) : fixées avant de lancer le calcul, avec leurs valeurs prudente, centrale et optimiste. Elles sont dans le [dossier de ROI](05_roi.md), partie 5. Le scénario prudent prend toujours la valeur défavorable au ROI
 - **Raison :** la consigne demande de dire quand on n'a pas l'information, de ne compter que ce que la recommandation ajoute à la baseline, et de donner un statut à chaque chiffre. Faire le calcul pour les deux seuils possibles évite de choisir celui qui arrange.
 - **Alternatives écartées :**
   - inventer un prix de la journée en euros (aucune source) ;
@@ -40,9 +36,10 @@ Modèle d'entrée :
 
 - **Décision :**
   - en tête : l'objectif 1, la règle de déclenchement de Q4 (Q3, Q4). C'est lui qui fait l'objet du dossier de ROI
-  - reporté : l'objectif 4, la prévention ciblée sur la cause involontaire (Q2). Il repose sur 13,2 % de causes connues, une saisie des causes qui change et un bénéfice qui n'est qu'une hypothèse. Coût du report : une saison de plus sans prévention ciblée, avec un effet qu'on ne sait pas chiffrer
-  - reporté : l'objectif 3, les moyens fixes dans les 10 communes prioritaires (Q1). La donnée manque (11 départs, saisons mesurées publiées en 2027 et 2028). Coût du report : le placement actuel est gardé, et la réponse n'arrive pas avant 2028
-  - abandonné : l'action de l'objectif 2, un seuil propre au 67 (Q5). Elle fait moins bien que le seuil régional (−10 %, aucun tirage à +20 %). Coût : presque nul
+  - reporté : l'objectif 4, la prévention ciblée sur la cause involontaire (Q2), parce que son bénéfice n'est qu'une hypothèse et que la saisie des causes change
+  - reporté : l'objectif 3, les moyens fixes dans les 10 communes prioritaires (Q1), parce que la donnée manque
+  - abandonné : l'action de l'objectif 2, un seuil propre au 67 (Q5), parce qu'elle fait moins bien que le seuil régional
+  - les chiffres, et ce que coûte chaque report ou abandon : [classement](04_classement.md), parties 2 et 5
 - **Raison :** la méthode de la consigne. On reporte d'abord ce dont la donnée manque, puis on classe le reste en lisant l'impact et le coût ensemble, sans diviser l'un par l'autre. Le détail est dans le [classement](04_classement.md).
 - **Alternatives écartées :**
   - mettre l'objectif 4 en tête, parce qu'il est le plus simple à expliquer (son bénéfice n'est pas mesuré) ;
@@ -55,9 +52,9 @@ Modèle d'entrée :
 - **Décision :**
   - **choix des jours** (la règle choisit-elle mieux les jours que la pratique actuelle ?) : on compare les deux règles sur les mêmes départs et la même saison, à jours égaux. La pratique actuelle, ce sont les jours où le SDIS 67 a réellement déclenché (journal des activations, à collecter, #41). À défaut, la règle « niveau modéré ou plus » de la Météo des forêts
   - **effet du renfort sur les feux** : point de comparaison principal, les **jours au-dessus du seuil mais après le plafond**, dans le 67 et les mêmes saisons. Ces jours ont le même danger que les jours de renfort, mais pas de renfort, parce que le budget est épuisé. Deux contrôles : les jours juste sous le seuil, et le **Haut-Rhin (68)** les mêmes jours
-  - **critère pour un autre département**, fixé avant le calcul : ses feux de végétation des SIS suivent ceux du 67 (corrélation de rang d'au moins 0,7 sur les 13 années disponibles) et son FWI quotidien suit celui du 67 (corrélation d'au moins 0,9). Seul le 68 le passe (0,83 et 0,93). Les Vosges (0,66) et la Moselle (0,49) non
+  - **critère pour un autre département**, fixé avant le calcul : ses feux de végétation des SIS suivent ceux du 67 (corrélation de rang d'au moins 0,7 sur les 13 années disponibles) et son FWI quotidien suit celui du 67 (corrélation d'au moins 0,9). Seul le 68 le passe (chiffres dans le [plan d'attribution](03_attribution.md), partie 3)
   - **période** : avant = 2017-2025 pour la règle (les saisons de la validation glissante), 2020-2025 pour tout ce qui compte des feux (historique du bruit, 08/12) ; après = les saisons 2027 à 2029, lues ensemble (une saison seule est dans le bruit)
-- **Raison :** le cours demande un point de comparaison du même niveau de risque météo, de la même région, choisi avant les résultats, et dont la comparabilité est testée sur l'historique. Comparer deux règles sur les mêmes départs retire l'été et la saisie de la BDIFF. Pour les feux, les jours après le plafond sont les plus proches des jours de renfort (FWI moyen de 24,9 contre 23,2 sur 2017-2025), plus que les jours juste sous le seuil (14,5).
+- **Raison :** le cours demande un point de comparaison du même niveau de risque météo, de la même région, choisi avant les résultats, et dont la comparabilité est testée sur l'historique. Comparer deux règles sur les mêmes départs retire l'été et la saisie de la BDIFF. Pour les feux, les jours après le plafond sont les plus proches des jours de renfort par leur FWI moyen, plus que les jours juste sous le seuil.
 - **Ce qu'on avait déjà vu :** le critère du département a été écrit avant le calcul. Pour les jours, le test des jours juste sous le seuil a été fait en premier, en exploration, puis celui des jours après le plafond. On retient comme principal celui dont le FWI est le plus proche des jours de renfort, pas celui qui donne le résultat le plus commode : sur l'historique, aucun des deux ne se distingue des jours de renfort.
 - **Alternatives écartées :**
   - la moyenne du Grand Est sans le 67 comme groupe de comparaison (des départements qui ne suivent pas le 67 : Ardennes à 0,15)
@@ -79,10 +76,10 @@ Modèle d'entrée :
     - pour la tendance de la météo seule : 2006-2025
   - **bruit** : la plus forte variation, en valeur absolue, entre deux saisons lisibles qui se suivent. La variation médiane est donnée à côté. En dessous de 3 variations, le bruit est « non estimable »
   - **seuil d'alerte** : au-delà de la plus forte variation observée. Une variation égale à la plus forte déjà vue reste dans le bruit
-- **Raison :** la consigne et la séance 3 : comparer des périodes équivalentes, vérifier d'abord la tendance, estimer le bruit sur une période où le niveau est stable, et dire « non estimable » plutôt qu'inventer un bruit. La saisie de la BDIFF est la plus grosse cause de variation qui n'a rien à voir avec les feux : le nombre de départements renseignés monte nettement (corrélation de rang de 0,72 avec l'année, valeur p de 0,0003 ; moyenne par bloc de 5 ans : 2,0, 3,6, 3,8, puis 7,8 départements).
+- **Raison :** la consigne et la séance 3 : comparer des périodes équivalentes, vérifier d'abord la tendance, estimer le bruit sur une période où le niveau est stable, et dire « non estimable » plutôt qu'inventer un bruit. La saisie de la BDIFF est la plus grosse cause de variation qui n'a rien à voir avec les feux : le nombre de départements renseignés monte nettement (tendance mesurée dans le [tableau du jeu](02_fiches_indicateurs.md#référence-bruit-et-seuil-dalerte-de-chaque-indicateur-séance-3)).
 - **Ce qu'on avait déjà vu :** les valeurs saison par saison du KPI principal étaient publiées depuis le 07/12 (#115), et les nombres de feux par an sont dans l'analyse des années (#112). La méthode a été écrite avant de calculer les variations et les seuils, et n'a pas été changée après.
 - **Alternatives écartées :**
-  - tout l'historique 2006-2025 pour les indicateurs de la BDIFF (la précision y monte avec la saisie : corrélation de 0,93 sur 2017-2025, alors qu'elle n'a pas de tendance mesurable depuis 2020)
+  - tout l'historique 2006-2025 pour les indicateurs de la BDIFF (la précision du KPI principal y monte avec la saisie)
   - une moyenne des trois saisons précédentes comme référence (avec 5 saisons lisibles, il n'y aurait presque aucune saison à lire)
   - comparer des mois entre eux (aucun indicateur du jeu ne se lit au mois)
   - un bruit estimé sur 1 ou 2 variations (une « plus forte variation » sur 2 valeurs ne veut rien dire)
