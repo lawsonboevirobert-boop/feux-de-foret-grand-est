@@ -17,6 +17,22 @@ Modèle d'entrée :
 
 ---
 
+## 2026-12-08 - Plan d'attribution : points de comparaison et période
+
+- **Décision :**
+  - **choix des jours** (la règle choisit-elle mieux les jours que la pratique actuelle ?) : on compare les deux règles sur les mêmes départs et la même saison, à jours égaux. La pratique actuelle, ce sont les jours où le SDIS 67 a réellement déclenché (journal des activations, à collecter, #41). À défaut, la règle « niveau modéré ou plus » de la Météo des forêts
+  - **effet du renfort sur les feux** : point de comparaison principal, les **jours au-dessus du seuil mais après le plafond**, dans le 67 et les mêmes saisons. Ces jours ont le même danger que les jours de renfort, mais pas de renfort, parce que le budget est épuisé. Deux contrôles : les jours juste sous le seuil, et le **Haut-Rhin (68)** les mêmes jours
+  - **critère pour un autre département**, fixé avant le calcul : ses feux de végétation des SIS suivent ceux du 67 (corrélation de rang d'au moins 0,7 sur les 13 années disponibles) et son FWI quotidien suit celui du 67 (corrélation d'au moins 0,9). Seul le 68 le passe (0,83 et 0,93). Les Vosges (0,66) et la Moselle (0,49) non
+  - **période** : avant = 2017-2025 pour la règle (les saisons de la validation glissante), 2020-2025 pour tout ce qui compte des feux (historique du bruit, 08/12) ; après = les saisons 2027 à 2029, lues ensemble (une saison seule est dans le bruit)
+- **Raison :** le cours demande un point de comparaison du même niveau de risque météo, de la même région, choisi avant les résultats, et dont la comparabilité est testée sur l'historique. Comparer deux règles sur les mêmes départs retire l'été et la saisie de la BDIFF. Pour les feux, les jours après le plafond sont les plus proches des jours de renfort (FWI moyen de 24,9 contre 23,2 sur 2017-2025), plus que les jours juste sous le seuil (14,5).
+- **Ce qu'on avait déjà vu :** le critère du département a été écrit avant le calcul. Pour les jours, le test des jours juste sous le seuil a été fait en premier, en exploration, puis celui des jours après le plafond. On retient comme principal celui dont le FWI est le plus proche des jours de renfort, pas celui qui donne le résultat le plus commode : sur l'historique, aucun des deux ne se distingue des jours de renfort.
+- **Alternatives écartées :**
+  - la moyenne du Grand Est sans le 67 comme groupe de comparaison (des départements qui ne suivent pas le 67 : Ardennes à 0,15)
+  - avant et après dans le 67 seul (l'été et la saisie changent d'une saison à l'autre)
+  - lire une saison seule
+- **Décidé par :** Lawson, à valider en relecture de la PR.
+- **Liens :** #125, `python -m src.attribution`, [plan d'attribution](03_attribution.md)
+
 ## 2026-12-08 - Référence, historique retenu et bruit des indicateurs du jeu
 
 - **Décision :**
