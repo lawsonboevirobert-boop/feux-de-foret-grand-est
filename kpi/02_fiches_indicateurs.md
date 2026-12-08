@@ -415,6 +415,7 @@ Chiffres recalculés le 25/11/2026 avec le FWI du pipeline, pondéré par la for
 | Périmètre | Bas-Rhin, comparé au Grand Est |
 | Granularité | un jour × une zone |
 | Fréquence | une fois, avant la saison 2027. À refaire si le SDIS donne son budget (#41) ou si la zone change (#62) |
+| Propriétaire | au SDIS 67, le service qui déclenche le dispositif renforcé, comme pour le KPI de Lawson (supposé, à confirmer, #41). Il refait la comparaison avant la saison 2027, puis si le budget de jours ou la zone change |
 
 Pourquoi un écart et pas deux taux séparés : la décision ne porte pas sur le niveau du taux (c'est le KPI de Lawson) mais sur la différence entre deux règles. Un écart de 0 veut dire « le seuil régional suffit ».
 
