@@ -1,6 +1,6 @@
 # Classement des objectifs (UE01.B, séance 4)
 
-Les 4 objectifs retenus en séance 1 ([diagnostic et objectifs](01_diagnostic_objectifs.md), partie 3), classés pour dire au SDIS 67 lequel mener en premier. Proposition de Lawson, à valider par le groupe en relecture.
+Les 4 objectifs retenus en séance 1 ([diagnostic et objectifs](01_diagnostic_objectifs.md), partie 3), classés pour dire au SDIS 67 lequel mener en premier. Proposé par Lawson, relu et approuvé par Denis, Franck et Firas avec le dossier des séances 3 et 4 (#130).
 
 La méthode suit la consigne :
 
