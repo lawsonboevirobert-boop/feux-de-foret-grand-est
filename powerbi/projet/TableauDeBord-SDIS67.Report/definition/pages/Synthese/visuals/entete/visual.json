@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "735 feux saisis dans le Grand Est depuis 2006, dont la moitié dans les Vosges",
+                    "value": "Où en est le Bas-Rhin par rapport au Grand Est ?",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "17pt",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Les feux de végétation des SIS (2008-2024) se comparent d'une année à l'autre ; les feux saisis dans la BDIFF (2006-2025) dépendent du nombre de départements qui saisissent. L'évolution ne compare que les départements renseignés.",
+                    "value": "83 feux saisis sur 735 depuis 2006, et 12 années sur 20 sans aucune saisie dans le Bas-Rhin : une année vide est « non renseignée », pas « 0 feu ». Les feux de végétation des SIS (2008-2024) se comparent d'une année à l'autre, pas les feux saisis dans la BDIFF.",
                     "textStyle": {
                       "fontWeight": "normal",
                       "fontSize": "9pt",

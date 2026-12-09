@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "Ou",
+  "displayName": "2. Où",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F2F4F3'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F2F4F3'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "feuxCause",
+      "target": "tabCommunes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "feuxCause",
+      "target": "kpiSecteurs",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tabCommunes",
+      "target": "feuxCause",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tabCommunes",
+      "target": "kpiCause",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tabCommunes",
+      "target": "kpiInvol",
+      "type": "NoFilter"
+    },
+    {
+      "source": "segAnnee",
+      "target": "tabCommunes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "segDep",
+      "target": "tabCommunes",
+      "type": "NoFilter"
+    }
+  ]
+}

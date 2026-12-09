@@ -1,6 +1,6 @@
 # Tableau de bord Power BI (UE01.C)
 
-Le tableau de bord du SDIS 67, en projet Power BI (`.pbip`) : le modèle, les requêtes, les mesures et les 6 pages sont en fichiers texte, lisibles et relus dans git comme le reste du dépôt.
+Le tableau de bord du SDIS 67, en projet Power BI (`.pbip`) : le modèle, les requêtes, les mesures et les 5 pages sont en fichiers texte, lisibles et relus dans git comme le reste du dépôt.
 
 Power BI lit le modèle en étoile du pipeline (`data/processed/etoile/`, #76) : les règles de nettoyage ne sont écrites qu'à un seul endroit, dans `src/`. Seul le nom des communes vient encore du COG brut, pour l'affichage.
 
@@ -8,7 +8,7 @@ Power BI lit le modèle en étoile du pipeline (`data/processed/etoile/`, #76) :
 |---|---|
 | `projet/TableauDeBord-SDIS67.pbip` | **le projet à ouvrir dans Power BI Desktop** |
 | `projet/TableauDeBord-SDIS67.SemanticModel/` | le modèle : tables, colonnes, mesures, relations, requêtes Power Query (format TMDL) |
-| `projet/TableauDeBord-SDIS67.Report/` | le rapport : l'accueil, les 5 pages numérotées et leurs visuels (format PBIR) |
+| `projet/TableauDeBord-SDIS67.Report/` | le rapport : l'accueil, les 4 pages numérotées et leurs visuels (format PBIR) |
 | `fiche-cadrage.md` | la fiche de cadrage du guide, remplie : décideur, décision, 3 questions, KPI, sources |
 | `requetes/`, `mesures.dax` | les mêmes requêtes et mesures en copie lisible, pour les relire ou les refaire à la main (parties 1 à 3) |
 | `theme_hetic.json` | le thème aux couleurs HETIC |
@@ -41,8 +41,10 @@ Le modèle : deux tables de faits et quatre dimensions, plus deux tables de para
 | Communes | `dim_commune`, plus le nom du COG | une des 5 115 communes |
 | Causes | `dim_cause` | une cause (« Non renseignée » quand elle est vide) |
 | InterventionsSIS (faits) | `data/processed/interventions_sis.csv` (pas dans l'étoile), Grand Est | un département et une année, 2008-2024 |
-| Seuil | (paramètre) | un niveau de la Météo des forêts, pour la page Décision |
-| SeuilFWI | (paramètre) | un seuil de FWI, pour la page FWI |
+| Seuil | (paramètre) | un niveau de la Météo des forêts, pour la page Quand |
+| SeuilFWI | (paramètre) | un seuil de FWI (mesures « (FWI) », sans page depuis #143) |
+| RegleSaisons (faits) | `docs/analyse/q4/jours-par-saison.csv`, budget de 20 jours | une règle de renfort et une saison, 2017-2025 |
+| RegleResultats (faits) | `docs/analyse/q4/resultats.csv`, budget de 20 jours, Grand Est | une des 4 règles de renfort |
 
 ```
               Communes      Causes
@@ -58,7 +60,7 @@ Le modèle : deux tables de faits et quatre dimensions, plus deux tables de para
 2. Pour chaque fichier de `requetes/`, dans l'ordre :
    - Accueil > Nouvelle source > Requête vide
    - Accueil > Éditeur avancé, tout effacer, coller le contenu du fichier
-   - renommer la requête (volet de gauche) avec le nom du fichier sans le numéro : `DossierProjet`, `LireEtoile`, `JoursDepartement`, `Incendies`, `MeteoForets`, `Communes`, `Departements`, `Causes`, `Seuil`, `Calendrier`, `SeuilFWI`, `InterventionsSIS`
+   - renommer la requête (volet de gauche) avec le nom du fichier sans le numéro : `DossierProjet`, `LireEtoile`, `JoursDepartement`, `Incendies`, `MeteoForets`, `Communes`, `Departements`, `Causes`, `Seuil`, `Calendrier`, `SeuilFWI`, `InterventionsSIS`, `RegleSaisons`, `RegleResultats`
 3. Dans `DossierProjet`, vérifier le chemin du dépôt (avec le `\` à la fin).
 4. Clic droit sur `LireEtoile` (une fonction) puis sur `JoursDepartement` > décocher « Activer le chargement » (ce sont des étapes intermédiaires).
 5. Si Power BI demande un niveau de confidentialité : « Organisationnel » pour tous les fichiers.
@@ -80,7 +82,7 @@ Le modèle : deux tables de faits et quatre dimensions, plus deux tables de para
 | `Causes[Cause]` | `Incendies[Cause]` |
 | `Departements[Code département]` | `InterventionsSIS[Code département]` |
 
-Ne pas relier `Communes` à `Departements`, ni `Seuil` ou `SeuilFWI` à quoi que ce soit. Power BI crée parfois des relations tout seul : supprimer celles qui ne sont pas dans le tableau.
+Ne pas relier `Communes` à `Departements`, ni `Seuil`, `SeuilFWI`, `RegleSaisons` ou `RegleResultats` à quoi que ce soit. Power BI crée parfois des relations tout seul : supprimer celles qui ne sont pas dans le tableau.
 
 4. `Departements[Lieu]` : Outils de colonne > Catégorie de données > Département (ou Lieu). `Seuil[Niveau de déclenchement]` : Trier par colonne > `Niveau`.
 
@@ -107,60 +109,56 @@ Sur chaque page, la même grille (1 280 x 720, marges de 16 px, lecture en Z) :
 
 Titre : **Saison des feux 2027 : où concentrer les moyens, et quand lancer le dispositif renforcé**
 
-- deux encadrés, « Quand lancer le renfort » et « Où placer les moyens fixes » : les recommandations de la réponse au SDIS (#105)
-- 4 chiffres : 62 jours de renfort sur 69 sans aucun feu au niveau « modéré » ; 23 départs sur 123 couverts en 19 jours avec le seuil de FWI de 23,0 (2023-2025) ; 27,3 % des départs 2024-2025 du Bas-Rhin dans les 10 secteurs prioritaires ; 8,3 % de la surface du département. Ces mesures sont fixées sur leur périmètre (mesures « Accueil : … »)
+- deux encadrés, « Où concentrer les moyens » à gauche et « Quand lancer le renfort » à droite : les recommandations de la réponse au SDIS (#105), dans l'ordre des deux problématiques
+- 4 chiffres, ceux de l'Où à gauche : 27,3 % des départs 2024-2025 du Bas-Rhin dans les 10 secteurs prioritaires (3 sur 11, à tester en 2027) ; 8,3 % de la surface du département ; puis ceux du Quand : 62 jours de renfort sur 69 sans aucun feu au niveau « modéré » ; 97 départs sur 614 couverts en 131 jours par la règle FWI recommandée (2017-2025). Ces mesures sont fixées sur leur périmètre (mesures « Accueil : … »)
 - deux encadrés, « Contre quoi faire de la prévention » et « Ce qu'il faut pour chiffrer en euros »
-- 5 boutons vers les pages numérotées
+- 4 boutons vers les pages numérotées
 
-### Page 1 · Synthèse (Où en est-on ?)
+Chaque page porte une question en titre et sa réponse juste en dessous ; chaque visuel a aussi une question en titre (`fiche-cadrage.md`).
 
-Titre : **735 feux saisis dans le Grand Est depuis 2006, dont la moitié dans les Vosges**
+### Page 1 · Contexte
 
-- segments : `Calendrier[Année]`, `Departements[Département]`, `Causes[Cause]`
+Titre : **Où en est le Bas-Rhin par rapport au Grand Est ?**
+
+- segments : `Calendrier[Année]`, `Departements[Département]`, `Causes[Cause]` (aucun visuel par commune sur cette page)
 - 4 cartes : `Nb feux`, `Évolution vs N-1` (titre tiré de la mesure `Titre évolution` : « Évolution 2025 / 2024 » sans année choisie), `Surface brûlée (ha)`, `Part hors juin-septembre`
 - histogramme du haut : `Feux de végétation (SIS)` par `InterventionsSIS[Année]`, la série qui se compare d'une année à l'autre (2008-2009 et 2014-2024)
 - histogramme du bas : `Nb feux` (BDIFF) par `Calendrier[Année]`, avec `Départements renseignés` en infobulle : la hauteur des barres dépend aussi de la saisie (2 départements en 2018, 10 en 2025). Pas de second axe : deux échelles sur un même graphique trompent la lecture
 - barres horizontales triées : `Nb feux` par `Departements[Département]`
 
-### Page 2 · Analyse (Pourquoi ?)
+### Page 2 · Où
 
-Titre : **43 % des feux partent hors de juin à septembre, quand la Météo des forêts n'est pas publiée**
+Titre : **Où concentrer les moyens contre les départs de feu ?**
 
-- segments : année, département
-- histogramme : `Nb feux` par `Calendrier[Mois]` (mars et avril : beaucoup de feux, pas encore de bulletin)
-- barres : `Feux un jour de bulletin` par `Incendies[Niveau du jour]` : seulement les feux partis un jour de bulletin (37 faible, 8 modéré, 1 élevé), sinon les 689 feux sans bulletin écrasent le graphique
-- barres triées : `Nb feux` par `Causes[Cause]`, avec la carte `Part cause connue` à côté (13 %)
-- ne jamais mettre la cause dans un visuel par commune
+- segments : année, département. Pas de segment de cause
+- carte : `Secteurs prioritaires 67, 2024-2025` (27,3 %, toujours sur le Bas-Rhin et 2024-2025, quels que soient les segments), « Les 10 communes reçoivent quelle part des départs ? »
+- 2 cartes : `Part involontaire (causes connues)` (60 %, 58 sur 97) et `Part cause connue` (97 sur 735, 13 %)
+- tableau des communes du Bas-Rhin, « Quelles communes surveiller en premier en 2027 ? » : `Communes[Commune]`, `Secteur 2020-2023` (classés sur 2020-2023, mesurés en 2024-2025), `Dans la liste 2027` (la liste de la réponse au SDIS), `Feux saisis dans le Bas-Rhin`
+- barres triées, « Sur quelle cause mettre l'argent de la prévention ? » : `Nb causes connues` par `Causes[Cause]`, pour que les 638 feux sans cause n'écrasent pas le graphique
+- interactions coupées (Format > Modifier les interactions, « Aucun ») entre le graphique des causes et le tableau des communes, dans les deux sens, et des communes vers les cartes des causes. Les segments Année et Département ne filtrent pas non plus le tableau des communes : sinon, une année avec peu de feux suffirait à relier une cause à une commune. La cause ne se lit jamais par commune (`docs/qualite/regles.md`). Dans le projet, c'est `visualInteractions` dans `pages/Ou/page.json`
 
-### Page 3 · Décision (Que fait-on ?)
+### Page 3 · Quand
 
-Titre : **Au niveau « modéré », 9 jours de renfort sur 10 n'ont eu aucun feu**
+Titre : **À partir de quel niveau de danger lancer le renfort ?**
 
 - segment : `Seuil[Niveau de déclenchement]` en sélection unique, plus le département
-- 4 cartes : `Jours de renfort`, `Taux couverts (Météo des forêts)`, `Précision`, `Jours de renfort sans feu`
-- tableau par `Departements[Département]` : `Jours de renfort`, `Feux pendant la publication`, `Feux couverts`, `Taux couverts (Météo des forêts)`, `Précision`, et `Jours au-dessus du seuil 2024-2026` (« Jours, avec 2026 », juin à septembre) : la seule colonne qui montre les bulletins de 2026
-- carte : `Secteurs prioritaires 67, 2024-2025` (27,3 %, toujours sur le Bas-Rhin et 2024-2025, quels que soient les segments) + tableau des communes du Bas-Rhin : `Communes[Commune]`, `Secteur 2020-2023` (classés sur 2020-2023, mesurés en 2024-2025), `Dans la liste 2027` (la liste de la réponse au SDIS), `Feux saisis dans le Bas-Rhin`
+- 3 cartes de la Météo des forêts : `Jours de renfort`, `Taux couverts (Météo des forêts)`, `Précision` ; une carte de la règle recommandée : `Taux couverts (règle recommandée)` (15,8 %)
+- histogramme, « Combien de feux partent quand le bulletin n'est pas publié ? » : `Nb feux` par `Calendrier[Mois]` (mars et avril : beaucoup de feux, pas encore de bulletin)
+- histogramme, « Les feux partent-ils les jours annoncés dangereux ? » : `Feux un jour de bulletin` par `Incendies[Niveau du jour]` : seulement les feux partis un jour de bulletin (37 faible, 8 modéré, 1 élevé), sinon les 689 feux sans bulletin écrasent le graphique
+- histogramme, « Quelle règle tient le budget de 20 jours ? » : `Jours, seuil fixe` et `Jours, règle recommandée` par `RegleSaisons[Saison]`
+- tableau, « Dans le budget, quelle règle couvre le plus de départs ? » : les 4 règles de `RegleResultats`, avec les départs couverts, la part couverte, les jours, les jours de la saison la plus chargée et les saisons au-dessus de 20 jours
+- les tables `RegleSaisons` et `RegleResultats` ne sont reliées à rien : les segments de la page ne les filtrent pas
 
-### Page 4 · Seuil FWI
+### Page 4 · Détail
 
-Titre : **Un seuil de FWI fixe donne trop de jours de renfort les étés chauds, et aucun les étés humides**
-
-- segments : `SeuilFWI[Seuil de FWI]` en sélection unique (sans choix : 23,0), année, département
-- 4 cartes : `Jours de renfort (FWI)`, `Départs couverts (FWI)`, `Taux couverts (FWI)`, `Précision (FWI)`
-- histogramme : `Jours de renfort (FWI)` par `Calendrier[Année]`, à comparer au budget supposé de 20 jours par saison
-- barres : `Nb feux` et `Départs couverts (FWI)` par département
-- les 3 seuils : 14,1 (seuil fixe calé sur 2006-2016, Q4), 20,4 (seuil de la saison 2025 recalé sur 2014-2024, Q4), 23,0 (valeur de départ du KPI, calé sur 2017-2022, H3)
-
-### Page 5 · Détail
-
-Titre : **Le détail par commune et par année, pour vérifier un cas**
+Titre : **Combien de feux dans cette commune, cette année-là ?** (annexe, pour vérifier un cas)
 
 - tableau : `Communes[Commune]`, `Departements[Département]`, `Calendrier[Année]`, `Nb feux`, `Surface brûlée (ha)`, `Nb feux de 1 ha ou plus`
 - segments : année, département. Pas de segment de cause sur cette page (règle sur les données personnelles)
 
 ### Disposition mobile
 
-Affichage > Disposition mobile, page Synthèse : les 4 cartes en haut, puis l'histogramme par année et les barres par département.
+Affichage > Disposition mobile, page Contexte : les 4 cartes en haut, puis l'histogramme par année et les barres par département.
 
 ## 5. Vérifier ses chiffres
 
@@ -178,7 +176,7 @@ Sans aucun filtre, le rapport doit afficher :
 | Nb causes connues | 97 | 13 |
 | Part involontaire (causes connues) | 59,8 % | vide (moins de 20 causes connues) |
 
-Page Décision, seuil « 2 - modéré » :
+Page Quand, seuil « 2 - modéré » :
 
 | Mesure | Grand Est | Bas-Rhin (67) |
 |---|---|---|
@@ -193,16 +191,16 @@ Seuil « 3 - élevé », Grand Est : 1 feu couvert sur 46, 2 jours de renfort. P
 
 Carte d'évolution, sans année choisie : « Évolution 2025 / 2024 », +260 % (5 départements renseignés les deux années, 10 feux puis 36).
 
-Page FWI, Grand Est (les mêmes chiffres que `python -m src.h3` et `python -m src.q4`) :
+Page Quand, règle recommandée (les mêmes chiffres que `python -m src.q4`, budget de 20 jours, Grand Est, 2017-2025) :
 
-| Seuil | Années | Jours de renfort | Départs couverts | Précision |
+| Règle | Départs couverts | Jours de renfort | Jours au plus en une saison | Saisons au-dessus de 20 jours |
 |---|---|---|---|---|
-| 23,0 | 2023 à 2025 | 19 (14, 0 et 5) | 23 sur 123 (18,7 %) ; 2 sur 13 dans le Bas-Rhin | 74 % (14 sur 19) |
-| 23,0 | 2017 à 2022 | 4, 24, 26, 40, 0 et 25 | | |
-| 14,1 | 2017 à 2025 | 396 | 312 sur 614 | |
-| 20,4 | 2025 | 11 | 11 sur 58 | |
+| seuil fixe | 312 sur 614 | 396 | 90 | 7 |
+| seuil recalé chaque saison | 254 | 286 | 75 | 6 |
+| seuil fixe avec plafond | 78 | 147 | 20 | 0 |
+| seuil recalé avec plafond (recommandée) | 97 (15,8 %) | 131 | 20 | 0 |
 
-Une année renseignée sans départ couvert affiche 0 (2007) ; une année sans aucun feu saisi reste vide (2009).
+La table `SeuilFWI` et les mesures « (FWI) » restent dans le modèle (elles donnent encore les chiffres de `python -m src.h3`), mais n'ont plus de page : la règle recommandée les remplace.
 
 Si un chiffre ne colle pas : vérifier d'abord les relations (page 17 du guide), puis le type des colonnes de date et de code.
 
@@ -211,10 +209,10 @@ Si un chiffre ne colle pas : vérifier d'abord les relations (page 17 du guide),
 - les jours de renfort sont comptés en jours x département
 - le 67 n'a que 8 feux pendant la publication de la Météo des forêts : ses taux se jouent à un feu près
 - les jours de renfort FWI sont comptés en jours (un seul seuil pour la région), et ceux de la Météo des forêts en jours x département : les deux ne s'additionnent pas
-- la page FWI applique un seuil fixe. La règle recommandée pour Q4 (seuil recalé chaque hiver, plafond de 20 jours) n'y est pas : ses résultats sont dans `docs/analyse/budget-jours-q4.md`
+- la règle recommandée (page Quand) est lue telle que `python -m src.q4` l'a calculée : Power BI ne la recalcule pas. Pour la mettre à jour, relancer `python -m src.q4`, puis actualiser
 - le FWI de Copernicus s'arrête au 31/08/2026 : Copernicus a cessé de mettre ce jeu de données à jour le 16/11/2026 (message du serveur au téléchargement du 06/12/2026). Les jours de septembre et d'octobre 2026 ne sont donc pas comptés
-- 2026 n'a pas encore de feux : le site de la BDIFF indique que « les années en cours de saisie ne sont pas diffusées » (vérifié le 06/12/2026). 2026 sortira en 2027. Ce qui couvre 2026 : la Météo des forêts (juin à septembre, colonne « Jours, avec 2026 » de la page Décision) et le FWI (jusqu'en août, page FWI). Les interventions 2026 du SDIS sont demandées dans #41
-- `Taux couverts (Météo des forêts)` n'est pas le taux de départs couverts de la fiche indicateur (`kpi/02`, #75) : ici c'est la Météo des forêts, juin à septembre 2024-2025 (20 %) ; dans la fiche, c'est le FWI, toute l'année, test 2023-2025 (19 %), sur la page FWI
+- 2026 n'a pas encore de feux : le site de la BDIFF indique que « les années en cours de saisie ne sont pas diffusées » (vérifié le 06/12/2026). 2026 sortira en 2027. Ce qui couvre 2026 : la Météo des forêts (juin à septembre, mesure `Jours au-dessus du seuil 2024-2026`) et le FWI (jusqu'en août, mesures « (FWI) »). Les interventions 2026 du SDIS sont demandées dans #41
+- `Taux couverts (Météo des forêts)` n'est pas le taux de départs couverts de la fiche indicateur (`kpi/02`, #75) : ici c'est la Météo des forêts, juin à septembre 2024-2025 (20 %) ; dans la fiche, c'est le FWI, toute l'année : la règle recommandée de la page Quand (15,8 % sur 2017-2025)
 - `Évolution vs N-1` ne compare que les départements renseignés les deux années (règle P1). Elle est vide si aucun ne l'est
 - Power Query ne nettoie plus rien : il lit l'étoile du pipeline, qui applique les règles (B3, B9, P1). Deux calculs restent dans Power Query : le FWI moyen du Grand Est (le même que `fwi_grand_est` dans `src/h3/regle.py` : les jours de renfort de la partie 5 retombent exactement) et le niveau de la Météo des forêts du jour de chaque feu
 - le fichier `.pbix` contient les données (commune, date, cause) : il ne va pas sur GitHub, comme `data/`

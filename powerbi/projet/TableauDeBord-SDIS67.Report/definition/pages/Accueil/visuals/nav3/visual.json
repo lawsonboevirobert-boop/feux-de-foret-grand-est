@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "nav3",
   "position": {
-    "x": 772,
+    "x": 964,
     "y": 582,
     "z": 13,
-    "width": 236,
+    "width": 300,
     "height": 56,
     "tabOrder": 13
   },
@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'4. Seuil FWI'"
+                  "Value": "'4. Détail'"
                 }
               }
             },
@@ -181,7 +181,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'FWI'"
+                  "Value": "'Detail'"
                 }
               }
             }

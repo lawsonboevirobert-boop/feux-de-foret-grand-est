@@ -5,7 +5,7 @@
     "x": 16,
     "y": 582,
     "z": 10,
-    "width": 236,
+    "width": 300,
     "height": 56,
     "tabOrder": 10
   },
@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'1. Synthèse'"
+                  "Value": "'1. Contexte'"
                 }
               }
             },

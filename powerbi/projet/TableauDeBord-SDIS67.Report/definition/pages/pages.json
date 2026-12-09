@@ -3,9 +3,8 @@
   "pageOrder": [
     "Accueil",
     "Synthese",
-    "Analyse",
-    "Decision",
-    "FWI",
+    "Ou",
+    "Quand",
     "Detail"
   ],
   "activePageName": "Accueil"
