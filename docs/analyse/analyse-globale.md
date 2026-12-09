@@ -19,14 +19,26 @@ Les chefs de centre reprochent deux choses au seuil actuel : des jours annoncés
 
 Le SDIS demande deux choses, on a donc deux problématiques. Tout le groupe les porte : chacun doit pouvoir présenter les deux.
 
-1. **Où le SDIS 67 doit-il concentrer ses moyens, humains et financiers, contre les départs de feu ?**
+1. **Pour la saison des feux 2027 (mars à octobre), sur quelles communes du Bas-Rhin et sur quelles causes de feu le SDIS 67 doit-il concentrer ses moyens humains et financiers, en décidant avant le 1er mars 2027 ?**
    - Q1 : quelles communes surveiller en premier ?
    - Q2 : sur quelle cause mettre l'argent de la prévention ?
-2. **À partir de quel niveau de danger le SDIS 67 doit-il lancer le dispositif renforcé, sans dépasser son budget ?**
+2. **Pour la saison des feux 2027 (mars à octobre), à partir de quel niveau de danger le SDIS 67 doit-il lancer le dispositif renforcé pour couvrir le plus de départs de feu sans dépasser son budget de jours par saison, en fixant la règle avant le 1er mars 2027 ?**
    - Q3 et Q4 : quelle règle de déclenchement couvre le plus de départs avec le budget ?
    - Q5 : faut-il un seuil propre au Bas-Rhin ?
 
 La comparaison avec le Grand Est et la France (l'autre partie de Q5) sert de contexte aux deux.
+
+Les deux suivent la grille SMART :
+
+| | 1. Où | 2. Quand |
+|---|---|---|
+| **Spécifique** | le SDIS 67, les communes du Bas-Rhin, les causes de feu | le SDIS 67, le niveau de déclenchement du dispositif renforcé |
+| **Mesurable** | part des départs dans les communes choisies, comparée à leur part de surface (3 départs sur 11 pour 8,3 % de la surface en 2024-2025) | départs couverts et jours de renfort par saison (97 départs sur 614 en 131 jours, 2017-2025) |
+| **Atteignable** | données publiques 2006-2025 : BDIFF, COG, BD Forêt | données publiques : FWI de Copernicus, Météo des forêts, BDIFF ; règle testée sur 9 saisons |
+| **Réaliste** | c'est la première demande du SDIS | c'est la deuxième demande du SDIS |
+| **Temporel** | décision avant le 1er mars 2027, appliquée de mars à octobre 2027 | règle fixée avant le 1er mars 2027, budget tenu chaque saison à partir de 2027 |
+
+Le résultat de 2027 se mesure à la fin de la saison, avec les interventions du SDIS si elles arrivent (#41), sinon avec la BDIFF 2027, publiée en 2028. Le budget de jours reste supposé (20 jours par saison) tant que le SDIS ne l'a pas donné.
 
 ## Nos questions
 

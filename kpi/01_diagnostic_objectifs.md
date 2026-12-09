@@ -14,8 +14,8 @@ Un niveau est **établi** s'il s'appuie sur une citation de la commande ou un r�
 
 | Problématique | Objectifs retenus (partie 3) | Indicateur suivi |
 |---|---|---|
-| **1. Où le SDIS 67 doit-il concentrer ses moyens, humains et financiers, contre les départs de feu ?** | 3 (les 10 communes) et 4 (les causes) | part des départs dans les 10 communes ; part involontaire parmi les causes connues |
-| **2. À partir de quel niveau de danger le SDIS 67 doit-il lancer le dispositif renforcé, sans dépasser son budget ?** | 1 (la règle de déclenchement) et 2 (le seuil du 67) | taux de départs couverts à budget fixé ; écart entre le seuil propre et le seuil régional |
+| **1. Pour la saison des feux 2027 (mars à octobre), sur quelles communes du Bas-Rhin et sur quelles causes de feu le SDIS 67 doit-il concentrer ses moyens humains et financiers, en décidant avant le 1er mars 2027 ?** | 3 (les 10 communes) et 4 (les causes) | part des départs dans les 10 communes ; part involontaire parmi les causes connues |
+| **2. Pour la saison des feux 2027 (mars à octobre), à partir de quel niveau de danger le SDIS 67 doit-il lancer le dispositif renforcé pour couvrir le plus de départs de feu sans dépasser son budget de jours par saison, en fixant la règle avant le 1er mars 2027 ?** | 1 (la règle de déclenchement) et 2 (le seuil du 67) | taux de départs couverts à budget fixé ; écart entre le seuil propre et le seuil régional |
 
 ### Les quatre niveaux
 
