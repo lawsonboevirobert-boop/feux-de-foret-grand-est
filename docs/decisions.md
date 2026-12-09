@@ -17,6 +17,29 @@ Modèle d'entrée :
 
 ---
 
+## 2026-12-09 - Recommandations revues avec le professeur
+
+- **Décision :**
+  - les recommandations sont classées par effort et impact (matrice), de la plus facile à la plus lourde : saisir la cause, prévention travaux puis particuliers, surveiller les communes régulières, règle FWI avec plafond
+  - les communes se classent d'abord sur le nombre de saisons avec un départ, puis sur la surface brûlée. Il faut des départs sur au moins 2 saisons. Liste 2027 : Haguenau, Plaine, Niederbronn-les-Bains, Mertzwiller, Kutzenhausen (5,3 % de la surface du département)
+  - la surface brûlée est donnée à côté du nombre de feux pour les causes (568 ha sur 629 pour les causes involontaires)
+  - la règle FWI se juge sur les départs couverts et ceux laissés passer (97, 157 après épuisement du budget, 360 sous le seuil), et plus sur la comparaison avec des jours pris au hasard
+  - le seuil régional n'est plus une recommandation, c'est un choix de méthode de la règle FWI
+  - 2026 est « la saison la plus dangereuse jamais enregistrée dans nos données », et plus « depuis 2006 »
+- **Raison :** retours du professeur le 09/12. Strasbourg avait 4 départs, tous en 2022 et de quelques m² : le nombre total de départs ne distingue pas un risque qui revient d'une année isolée (décomposition tendance, saisonnalité, résidus). Le professeur demande aussi une métrique de surface, une priorité entre les recommandations, et un indicateur pour chacune.
+- **À savoir :** la nouvelle règle de classement a été écrite après avoir vu les départs de 2024-2025. Son test (3 départs sur 11 pour 4,6 % de la surface, contre 8,3 % avant) n'est donc pas aveugle. Il faudra la juger sur 2026 et 2027.
+- **Alternatives écartées :** garder le top 10 par nombre de départs (il garde Strasbourg, Saulxures et Albé, qui n'ont eu des départs qu'une seule saison) ; une liste de 10 communes quoi qu'il arrive (après la 5e, toutes n'ont eu des départs qu'une saison).
+- **Décidé par :** Denis et Lawson, après les retours du professeur. À relire par Firas, dont c'est l'indicateur (Q1).
+- **Liens :** [réponse au SDIS](reponse-sdis.md), parties 1 et 2
+
+## 2026-12-09 - Le modèle : un flocon à deux tables de faits
+
+- **Décision :** on appelle notre modèle un flocon, et plus une étoile. `dim_commune` pointe vers `dim_departement` et `dim_maille`, et `dim_commune_historique` vers `dim_commune` : ce sont des sous-dimensions. Les deux tables de faits restent : `fait_feu` (un feu) et `fait_jour_departement` (un jour × un département). Elles partagent les dimensions date et département. Dans Power BI, le modèle est mis à plat en étoile (chaque dimension reliée directement aux faits). Le dossier `data/processed/etoile/` garde son nom, pour ne rien casser.
+- **Raison :** le professeur nous a dit le 09/12 qu'une étoile n'a qu'une couche de dimensions autour des faits, et que notre schéma mélangeait étoile et flocon. Pour les deux faits : une table de feux ne peut pas contenir les jours sans feu, et notre indicateur principal compte les jours de renfort sans feu.
+- **Alternatives écartées :** une seule table de faits au grain jour × département, avec le nombre de feux et la surface (on y perd la cause et la commune de chaque feu) ; aplatir le flocon dans le pipeline (Power BI le fait déjà).
+- **Décidé par :** Denis et Lawson. À relire par Franck, responsable du modèle.
+- **Liens :** [guide du projet](guide-du-projet.md), glossaire ; `src/etoile/`
+
 ## 2026-12-09 - Problématiques datées (SMART)
 
 - **Décision :** les deux problématiques disent maintenant sur quelle période elles portent et quand la décision se prend :

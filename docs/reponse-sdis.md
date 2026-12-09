@@ -13,44 +13,72 @@ Nos réponses s'appuient sur les données publiques de 2006 à 2026 : la base de
 
 ## 1. En bref
 
-**Où concentrer vos moyens**
+Nos recommandations, de la plus facile à lancer à la plus lourde. L'effort et l'impact sont notre propre estimation.
 
-- Testez en 2027 la surveillance des 10 communes où les départs se concentrent, avant d'y mettre des moyens lourds. La méthode a donné 27 % des départs pour 8,3 % de la surface, mais sur 11 départs seulement (3 sur 11).
-- Mettez la prévention sur les causes involontaires : les travaux d'abord, puis les particuliers. Et faites renseigner la cause des feux : elle manque pour 87 % d'entre eux.
+| | Recommandation | Effort | Impact | Quand | Indicateur pour la suivre |
+|---|---|---|---|---|---|
+| 1 | Faire saisir la cause dans la BDIFF après chaque intervention | petit : quelques minutes par dossier, sans formation | grand : sans cause, on ne peut ni cibler ni suivre la prévention | dès mars 2027 | part des feux avec une cause : 13,2 % aujourd'hui (97 sur 735). Les Ardennes en sont à 46 % (30 sur 65) |
+| 2 | Faire la prévention d'abord auprès des entreprises de travaux, puis des particuliers | moyen : une campagne avant chaque saison | grand : 90 % de la surface brûlée quand la cause est connue | avant le 1er mars 2027, puis chaque hiver | part involontaire des causes connues (58 sur 97) et surface brûlée par ces feux (568 ha sur 629) |
+| 3 | Surveiller en priorité Haguenau, puis Plaine, Niederbronn-les-Bains, Mertzwiller et Kutzenhausen, avec des moyens légers (patrouilles, guet mobile) | petit : 5 communes, 5,3 % de la surface du département | à confirmer : 3 départs sur 11 en 2024-2025, tous à Haguenau | saison 2027, liste refaite chaque hiver | part des départs du Bas-Rhin dans la liste, de mars à octobre |
+| 4 | Lancer le dispositif renforcé sur l'indice FWI, avec un seuil recalé chaque hiver et un plafond de jours par saison | grand : changer la procédure de déclenchement et refaire le calcul chaque hiver | moyen : 97 départs couverts sur 614 en 131 jours (2017-2025), sans jamais dépasser le budget | règle fixée avant le 1er mars 2027, suivie sur 5 saisons (2027-2031) | départs couverts à budget fixé, et jours de renfort par saison (20 au plus) |
 
-**Quand lancer le dispositif renforcé**
+**À dire avec ces recommandations**
 
-- Déclenchez sur l'indice FWI, avec un seuil recalé chaque hiver et un plafond de jours par saison. Parmi les règles testées qui tiennent le budget chaque saison, c'est celle qui couvre le plus de départs : 97 sur 614 en 131 jours, de 2017 à 2025, dans le Grand Est.
-- Ce que vous y gagnez : un budget tenu et des jours mieux choisis (97 départs couverts, contre environ 36 avec autant de jours pris au hasard). N'en attendez pas beaucoup de jours économisés un été ordinaire (partie 3).
-- En repli, si vous gardez la Météo des forêts : « modéré » avec un plafond de jours, une règle **non testée**. Dans le Bas-Rhin, « élevé » n'a été atteint que 6 jours de 2024 à 2026, et « modéré » sans plafond aurait demandé 54 jours de juin à septembre 2026, pour un budget supposé de 20.
-- Le FWI suit les feux réels : d'une année à l'autre, il monte et descend avec les interventions des SIS sur des feux de végétation dans tout le Grand Est.
-- Gardez le seuil régional : un seuil propre au Bas-Rhin n'apporte rien. Ajouter le calendrier, l'historique des secteurs ou la part de résineux ne choisit pas mieux les jours.
-
-**À savoir pour les deux**
-
-- 2026 a été la saison la plus dangereuse depuis 2006 d'après le FWI. Préparez 2027 en supposant qu'une saison de ce type peut revenir.
-- Même bien réglé, le renfort couvrira environ un départ sur six. Le reste se joue dans la prévention et l'intervention toute l'année.
+- Si vous gardez la Météo des forêts, le repli est « modéré » avec un plafond de jours. Cette règle n'est **pas testée** : le bulletin n'existe que depuis 2024. Dans le Bas-Rhin, « élevé » n'a été atteint que 6 jours de 2024 à 2026, et « modéré » sans plafond aurait demandé 54 jours de juin à septembre 2026.
+- Un départ « couvert » tombe un jour de renfort. Cela ne veut pas dire qu'il a été évité.
+- Même bien réglé, le renfort couvre environ un départ sur six. Le reste se joue dans la prévention et l'intervention toute l'année.
+- 2026 est la saison la plus dangereuse jamais enregistrée dans nos données (2006-2026) : de mars à août, un FWI moyen de 14,5, contre 11,7 pour la deuxième, 2020. Préparez 2027 en supposant qu'une saison de ce type peut revenir.
 
 ## 2. Où concentrer vos moyens
 
-**Notre réponse :** testez en 2027 la surveillance de 10 communes, et mettez la prévention d'abord sur les travaux, puis sur les particuliers.
+**Notre réponse :** surveillez en 2027 les communes où les départs reviennent d'une saison à l'autre, Haguenau d'abord, et mettez la prévention sur les travaux, puis sur les particuliers.
 
 ### Quelles communes surveiller en premier ?
 
-Dans le Bas-Rhin, les 10 communes qui avaient eu le plus de départs sur 2020-2023 ont reçu 3 des 11 départs de mars à octobre 2024-2025 (27 %), alors qu'elles font 8,3 % de la surface du département. C'est une piste pour placer un guet ou des patrouilles, pas encore une preuve : avec 11 départs, la marge d'erreur va de 0 % à 50 %.
+Une commune peut avoir beaucoup de départs la même année et aucun les autres. Strasbourg en a 4, tous en 2022, de 2 à 5 m² chacun. Ce n'est pas un risque qui revient. Nous classons donc les communes d'abord sur la régularité :
 
-Pour 2027, avec la même règle, classées sur les départs de mars à octobre 2020 à 2025 : Haguenau (8 départs), Strasbourg (4), Mertzwiller (3), puis Plaine, Niederbronn-les-Bains, Kutzenhausen, Saverne, Saulxures et Albé (2 chacune), et Wangenbourg-Engenthal (1). Elles font 8,6 % de la surface du département.
+1. le nombre de saisons (mars à octobre) avec au moins un départ, sur les saisons renseignées depuis 2020 ;
+2. à égalité, la surface brûlée ;
+3. puis le code commune.
 
-- la liste se refait avant chaque saison, avec une règle écrite à l'avance : le nombre de départs, puis la surface brûlée, puis le code commune en cas d'égalité
-- elle ne donne qu'un nombre de départs par commune sur six saisons, sans date ni cause
-- pour 2027, testez cette liste avec des moyens légers (patrouilles, guet mobile). Attendez les feux de 2026 et 2027 avant d'y mettre des moyens lourds
-- garder la liste sous 10 % de la surface du département (environ 48 000 ha), sinon le gain par hectare disparaît
+Seules les communes avec des départs sur **au moins 2 saisons** entrent dans la liste.
+
+Le test : classées sur 2020-2023, ces communes sont 4 (Haguenau, Plaine, Mertzwiller, Kutzenhausen). Elles ont reçu 3 des 11 départs de mars à octobre 2024-2025 (27 %), pour 4,6 % de la surface du département. L'ancienne liste, les 10 communes avec le plus de départs, avait reçu les mêmes 3 départs sur 8,3 % de la surface. Avec 11 départs, la marge d'erreur va de 0 % à 50 %, et les 3 départs sont tous à Haguenau. Ce n'est donc pas encore une preuve. Et cette règle a été écrite après avoir vu le test : il faudra la juger sur 2026 et 2027.
+
+Pour 2027, classées sur les saisons 2020 à 2025 :
+
+| Commune | Saisons avec un départ | Départs | Surface brûlée |
+|---|---|---|---|
+| Haguenau | 3 (2020, 2022, 2025) | 8 | 12,4 ha |
+| Plaine | 2 (2020, 2022) | 2 | 3,5 ha |
+| Niederbronn-les-Bains | 2 (2023, 2024) | 2 | 2,0 ha |
+| Mertzwiller | 2 (2020, 2022) | 3 | 0,1 ha |
+| Kutzenhausen | 2 (2020, 2022) | 2 | 0,05 ha |
+
+Elles font 5,3 % de la surface du département (25 200 ha), dont 3,8 % pour Haguenau seule.
+
+- Haguenau est la seule commune avec des départs sur 3 saisons, et de vrais feux : 7 ha en 2011, 6 ha en 2022, 2,5 ha en 2020. C'est là que commencer
+- la liste se refait chaque hiver avec la même règle. Une commune entre dès sa deuxième saison avec un départ
+- elle ne dit rien de la date ni de la cause des feux
+- pour 2027, des moyens légers (patrouilles, guet mobile). Attendez les feux de 2026 et 2027 avant d'y mettre des moyens lourds
 
 ### Sur quelle cause mettre l'argent de la prévention ?
 
 Quand la cause d'un feu est connue, elle est involontaire (travaux, particuliers) dans 60 % des cas (58 sur 97, Grand Est 2006-2025). La malveillance en fait 20 %, les causes accidentelles (lignes électriques, véhicules) 19 %. La part involontaire reste entre 57 % et 63 % quand on retire les Ardennes, qu'on ne garde que les feux de 1 ha ou plus, ou qu'on se limite à 2019-2025. Ces parts portent sur les 97 feux de cause connue et ne valent pas pour les 87 % restants : les gros feux ont plus souvent une cause saisie (17,6 % des feux de 1 ha ou plus, contre 11,5 % des plus petits).
 
-- premier levier : la prévention auprès des entreprises de travaux (33 causes connues sur 97, 34 %), puis des particuliers (25, 26 %)
+La surface brûlée va dans le même sens, et plus nettement que le nombre de feux :
+
+| Cause | Feux | Surface brûlée | Part de la surface (causes connues) | Surface moyenne d'un feu |
+|---|---|---|---|---|
+| involontaire, travaux | 33 | 369,6 ha | 59 % | 11,2 ha |
+| involontaire, particuliers | 25 | 198,6 ha | 32 % | 7,9 ha |
+| malveillance | 19 | 40,8 ha | 6 % | 2,1 ha |
+| accidentelle | 18 | 20,2 ha | 3 % | 1,1 ha |
+| naturelle | 2 | 0 ha | 0 % | 0 ha |
+
+Les causes involontaires font 58 feux sur 97, mais 568 ha sur 629, soit 90 % de la surface brûlée quand la cause est connue.
+
+- premier levier : la prévention auprès des entreprises de travaux (33 causes connues sur 97, 370 ha), puis des particuliers (25, 199 ha)
 - limite forte : la cause n'est saisie que pour 13 % des feux du Grand Est, et pour 13 feux du Bas-Rhin seulement. Faire renseigner la cause dans la BDIFF après chaque intervention est la condition pour suivre ce levier
 - nous ne publions jamais la cause par commune : avec la date, elle permettrait de reconnaître un feu de malveillance dans une petite commune
 
@@ -72,7 +100,7 @@ S'y ajoute un trou de calendrier : la Météo des forêts n'est publiée que de 
 
 L'indice FWI de Copernicus, sur lequel repose la Météo des forêts, est calculé tous les jours de l'année. Nous proposons de déclencher sur lui :
 
-1. chaque hiver, recalez un seuil de FWI sur les 11 saisons précédentes, pour qu'il donne en moyenne le nombre de jours que votre budget permet (nous avons pris 20 jours par saison, faute de votre chiffre) ;
+1. chaque hiver, regardez les 11 saisons précédentes et prenez le niveau de FWI qui y aurait donné en moyenne autant de jours de renfort que votre budget (nous avons pris 20 jours par saison, faute de votre chiffre). C'est ce que nous appelons « recaler le seuil » ;
 2. de mars à octobre, renforcez les jours où le FWI moyen du Grand Est dépasse ce seuil ;
 3. arrêtez quand les jours de la saison sont épuisés.
 
@@ -86,7 +114,18 @@ Testée sur les saisons 2017 à 2025 avec 20 jours par saison :
 | seuil recalé avec plafond (proposée) | 97 | 131 | 0 |
 
 - un seuil fixe couvre la moitié des départs, mais avec 44 jours de renfort par saison en moyenne, plus du double du budget : les saisons récentes sont plus chaudes que celles qui ont servi à le caler
-- avec le seuil recalé et le plafond, vous ne dépassez jamais le budget, et les jours retenus ont 2,7 fois plus de départs que des jours pris au hasard
+- avec le seuil recalé et le plafond, vous ne dépassez jamais le budget
+
+Ce que la règle proposée couvre, et ce qu'elle laisse passer, sur les 614 départs de 2017-2025 :
+
+| | Départs | Part |
+|---|---|---|
+| couverts : un jour de renfort | 97 | 16 % |
+| laissés passer, budget déjà épuisé alors que le FWI dépassait le seuil | 157 | 26 % |
+| laissés passer, FWI sous le seuil | 360 | 59 % |
+
+Les départs couverts représentent 140 ha sur 1 128 (12 %), et 21 des 135 feux de 1 ha ou plus.
+
 - les saisons fraîches (2021, 2024) n'ont aucun jour au-dessus du seuil : le budget n'est pas dépensé ces années-là
 - le résultat est le même avec 10 ou 30 jours par saison
 - avec 20 jours, un été chaud épuise le budget dès juillet : le 09/07 en 2020, le 11/07 en 2023. Il ne reste alors plus de renfort pour le pic d'août et de septembre. Sur 2017-2025, 157 départs tombent un jour au-dessus du seuil mais après l'épuisement du budget, plus que les 97 couverts. Votre budget réel (partie 6) est donc le chiffre qui change le plus le résultat
@@ -95,7 +134,7 @@ Pour 2027, le seuil se recale sur les saisons 2016 à 2026. Le dernier seuil cal
 
 ### Ce que la règle vous apporte
 
-Elle garantit que le budget est tenu, et elle choisit mieux les jours : 97 départs couverts, contre environ 36 avec autant de jours pris au hasard. Côté jours économisés, tout dépend de votre seuil actuel, que nous ne connaissons pas :
+Elle garantit que le budget est tenu, avec 97 départs couverts sur 614. Côté jours économisés, tout dépend de votre seuil actuel, que nous ne connaissons pas :
 
 - si vous déclenchez à « modéré », l'économie est d'environ 1 jour par saison sur 2017-2025. Elle se fait les étés comme 2026 : 35 jours de moins (20 au lieu de 55, en comptant le 31 mai), avec le risque de ne pas couvrir les départs de ces jours-là
 - si vous déclenchez à « élevé », la règle demande environ 14 jours de plus par saison
