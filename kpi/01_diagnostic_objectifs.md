@@ -75,23 +75,23 @@ Pour chacun, dans cet ordre :
 |---|---|
 | Action | Désigner avant chaque saison des « secteurs prioritaires » où le SDIS renforce la prévention et la surveillance |
 | Objectif | Que les secteurs prioritaires reçoivent une grosse part des départs de feu tout en restant une petite part du département |
-| Objectif SMART | Bas-Rhin, saisons 2026 et 2027 cumulées (1er mars au 31 octobre), et la suivante tant qu'on n'a pas 20 départs : les 10 communes prioritaires, classées sur les 5 saisons renseignées de 2020 à 2025 (avant les saisons mesurées), reçoivent au moins 27 % des départs de feu de la BDIFF, en couvrant au plus 10 % de la surface du département |
+| Objectif SMART | Bas-Rhin, saisons 2026 et 2027 cumulées (1er mars au 31 octobre), et la suivante tant qu'on n'a pas 20 départs : les communes régulières (des départs sur au moins 2 des saisons renseignées depuis 2020), classées avant les saisons mesurées, reçoivent au moins 27 % des départs de feu de la BDIFF, en couvrant au plus 10 % de la surface du département |
 
 **3. Le SMART critère par critère**
 
 | Critère | Pourquoi |
 |---|---|
-| Spécifique | un territoire (le 67), une liste fixée (10 communes), un type d'événement (les départs de feu de la BDIFF), des saisons (mars à octobre, 2026 et 2027 cumulées) |
+| Spécifique | un territoire (le 67), une liste fixée avant la saison (les communes régulières : 5 pour 2027), un type d'événement (les départs de feu de la BDIFF), des saisons (mars à octobre, 2026 et 2027 cumulées) |
 | Mesurable | un rapport de deux comptages : départs dans les communes prioritaires ÷ départs du 67. Les deux viennent de `feux.csv` (#66). La surface vient des contours des communes |
 | Atteignable | c'est la valeur déjà observée en 2024-2025 avec la même règle (27 %). On ne demande pas de progrès, on demande que la liste tienne sur de nouvelles saisons |
-| Réaliste | 10 % du 67, c'est environ 48 000 ha : un périmètre que des patrouilles et un guet peuvent couvrir. La liste actuelle en fait 8,3 % |
+| Réaliste | 10 % du 67, c'est environ 48 000 ha : un périmètre que des patrouilles et un guet peuvent couvrir. La liste classée sur 2020-2023 en fait 4,6 %, celle de 2027 5,3 % |
 | Temporel | les saisons 2026 et 2027, lues ensemble : environ 5 à 10 départs par saison dans le 67, donc une seule saison passe rarement le plancher de 20 du jeu v0 (#85). On ajoute une saison tant qu'on n'a pas 20 départs. On ne mesure pas 2024-2025, qui servent au classement. Limite : la BDIFF 2027 ne sera publiée qu'en 2028 ; pour suivre la saison en cours, il faudra les interventions du SDIS 67 (#41) |
 
 **4. Situation de référence**
 
-- **27 %** : 3 départs sur 11 en 2024-2025 tombent dans les 10 communes classées sur 2020-2023 (saison mars-octobre, doublon de Haguenau retiré, règle B3)
-- la liste couvre 8,3 % de la surface du Bas-Rhin
-- règle de classement, écrite avant le calcul : nombre de départs, puis surface brûlée, puis code commune
+- **27 %** : 3 départs sur 11 en 2024-2025 tombent dans les 4 communes régulières classées sur 2020-2023 (Haguenau, Plaine, Mertzwiller, Kutzenhausen ; saison mars-octobre, doublon de Haguenau retiré, règle B3). Les 3 sont à Haguenau
+- la liste couvre 4,6 % de la surface du Bas-Rhin (8,3 % avec l'ancien top 10, qui avait les mêmes 3 départs)
+- règle de classement depuis le 09/12 : nombre de saisons avec un départ (au moins 2), puis surface brûlée, puis code commune. Avant, c'était le nombre de départs : le prof a montré qu'il ne distingue pas un risque qui revient d'une année isolée (Strasbourg : 4 départs, tous en 2022). La nouvelle règle a été écrite après avoir vu 2024-2025 : elle se jugera sur 2026 et 2027
 - détail et historique de la valeur (42 %, puis 33 %, puis 27 %) dans [la fiche indicateur](02_fiches_indicateurs.md)
 
 **5. Test de cohérence : atteindre l'objectif sans faire avancer la stratégie**
@@ -234,7 +234,7 @@ Mise en commun des objectifs de la partie 2, doublons fusionnés : 3 à 5 object
 |---|---|---|---|---|
 | 1 | D'ici le 11/12/2026, montrer sur les années de test 2023-2025, dans le Grand Est, qu'une règle de déclenchement calée sur 2017-2022 couvre au moins 23 % des départs de feu (28 sur 123), sans plus de jours de renfort que le FWI seul (19 jours sur les 3 saisons). Départ : **19 %** (23 sur 123). Non atteint, H3 non validée (#99) ; clos le 07/12 et remplacé par un objectif v1 sur la règle de Q4 (partie 2, Lawson, point 6) | Q3, Q4 (H3) | Lawson | taux de départs couverts |
 | 2 | D'ici le 11/12/2026, dire au SDIS 67 si un seuil propre au Bas-Rhin couvre au moins 20 % de départs en plus que le seuil régional, sans plus de jours de renfort (test 2017-2025). Départ : **−10 %**, on garde pour l'instant le seuil régional | Q5 (H5) | Franck | écart entre le seuil propre et le seuil régional (#86) |
-| 3 | Bas-Rhin, saisons 2026 et 2027 cumulées : les 10 communes prioritaires, classées avant la saison, reçoivent au moins 27 % des départs de feu, en couvrant au plus 10 % du département. Départ : **27 %** (3 sur 11) | Q1 (H1) | Firas | part des départs dans les secteurs prioritaires |
+| 3 | Bas-Rhin, saisons 2026 et 2027 cumulées : les communes régulières (des départs sur au moins 2 saisons), classées avant la saison, reçoivent au moins 27 % des départs de feu, en couvrant au plus 10 % du département. Départ : **27 %** (3 sur 11, sur 4,6 % de la surface) | Q1 (H1) | Firas | part des départs dans les secteurs prioritaires |
 | 4 | D'ici le 11/12/2026, montrer que la cause involontaire reste au-dessus de 50 % des causes connues dans chaque sous-ensemble fixé à l'avance, toujours affichée avec le taux de cause renseignée. Départ : **60 %** (58 sur 97), avec 13,2 % de causes renseignées | Q2 | Denis | part des départs de cause involontaire |
 
 Les fiches sont dans [02_fiches_indicateurs.md](02_fiches_indicateurs.md).
