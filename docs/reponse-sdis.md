@@ -6,8 +6,8 @@ Version de travail du 08/12/2026, à finaliser pour le 11/12/2026.
 
 Vous nous avez posé deux questions. Elles donnent les deux problématiques de ce document :
 
-1. **Où le SDIS 67 doit-il concentrer ses moyens, humains et financiers, contre les départs de feu ?** (partie 2)
-2. **À partir de quel niveau de danger le SDIS 67 doit-il lancer le dispositif renforcé, sans dépasser son budget ?** (partie 3)
+1. **Pour la saison des feux 2027 (mars à octobre), sur quelles communes du Bas-Rhin et sur quelles causes de feu le SDIS 67 doit-il concentrer ses moyens humains et financiers, en décidant avant le 1er mars 2027 ?** (partie 2)
+2. **Pour la saison des feux 2027 (mars à octobre), à partir de quel niveau de danger le SDIS 67 doit-il lancer le dispositif renforcé pour couvrir le plus de départs de feu sans dépasser son budget de jours par saison, en fixant la règle avant le 1er mars 2027 ?** (partie 3)
 
 Nos réponses s'appuient sur les données publiques de 2006 à 2026 : la base des incendies de forêt (BDIFF), la Météo des forêts, l'indice FWI de Copernicus, la BD Forêt de l'IGN et les statistiques d'interventions des SIS. Les montants en euros attendent vos chiffres (partie 6).
 

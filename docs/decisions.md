@@ -17,6 +17,16 @@ Modèle d'entrée :
 
 ---
 
+## 2026-12-09 - Problématiques datées (SMART)
+
+- **Décision :** les deux problématiques disent maintenant sur quelle période elles portent et quand la décision se prend :
+  1. Pour la saison des feux 2027 (mars à octobre), sur quelles communes du Bas-Rhin et sur quelles causes de feu le SDIS 67 doit-il concentrer ses moyens humains et financiers, en décidant avant le 1er mars 2027 ?
+  2. Pour la saison des feux 2027 (mars à octobre), à partir de quel niveau de danger le SDIS 67 doit-il lancer le dispositif renforcé pour couvrir le plus de départs de feu sans dépasser son budget de jours par saison, en fixant la règle avant le 1er mars 2027 ?
+- **Raison :** le 09/12, le professeur a demandé des problématiques plus précises sur le temps, pour respecter la grille SMART. Le fond ne change pas, ni les réponses, ni les chiffres. La grille est dans l'[analyse globale](analyse/analyse-globale.md#nos-deux-problématiques).
+- **Alternatives écartées :** mettre le budget de 20 jours dans la phrase (c'est une hypothèse tant que le SDIS ne l'a pas donné, #41 ; il reste dans le « Mesurable ») ; une échéance de mesure fin 2027 (la BDIFF 2027 ne sort qu'en 2028).
+- **Décidé par :** Denis et Lawson, à la demande du professeur.
+- **Liens :** [réponse au SDIS](reponse-sdis.md), [kpi/01](../kpi/01_diagnostic_objectifs.md), [fiche de cadrage](../powerbi/fiche-cadrage.md)
+
 ## 2026-12-08 - Deux problématiques : où, puis quand
 
 - **Décision :** le projet répond à deux problématiques, une par demande du SDIS 67 :
