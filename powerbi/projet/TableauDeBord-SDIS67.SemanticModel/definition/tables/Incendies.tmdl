@@ -171,7 +171,7 @@ table Incendies
 			    "non calculable"
 			)
 
-	measure 'Surface des 10 secteurs prioritaires' =
+	measure 'Surface des communes régulières' =
 			-- part de la surface du Bas-Rhin couverte par les communes régulières classées sur 2020-2023 : 4,6 % (8,3 % avec l'ancienne liste de 10)
 			DIVIDE (
 			    CALCULATE ( SUM ( Communes[Surface (ha)] ), Communes[Secteur prioritaire 67] = TRUE (), ALL ( Communes ) ),
@@ -274,9 +274,9 @@ table Incendies
 			VAR v = [Secteurs prioritaires 67, 2024-2025]
 			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
-	measure 'Surface des 10 secteurs prioritaires (texte)' =
-			-- Surface des 10 secteurs prioritaires, ou le mot qui dit pourquoi il n'y a pas de valeur
-			VAR v = [Surface des 10 secteurs prioritaires]
+	measure 'Surface des communes régulières (texte)' =
+			-- Surface des communes régulières, ou le mot qui dit pourquoi il n'y a pas de valeur
+			VAR v = [Surface des communes régulières]
 			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
 	measure 'Jours de renfort (FWI) (texte)' =
@@ -323,6 +323,39 @@ table Incendies
 			-- le mois qui a le plus de feux saisis dans la sélection ; plusieurs mois en cas d'égalité
 			VAR haut = TOPN ( 1, VALUES ( Calendrier[Mois] ), [Nb feux], DESC )
 			RETURN IF ( ISBLANK ( [Nb feux] ), [Raison du vide], CONCATENATEX ( haut, Calendrier[Mois], ", " ) )
+
+	measure 'Saisons avec un départ' =
+			-- nb de saisons (mars à octobre, depuis 2020) avec au moins un départ dans la commune, Bas-Rhin.
+			-- 1er critère de classement des communes régulières (au moins 2 pour entrer dans la liste).
+			-- Fixé sur 2020-2025 : le segment des années ne le change pas. Haguenau 3 ; Plaine, Niederbronn-les-Bains, Mertzwiller, Kutzenhausen 2
+			VAR t = CALCULATETABLE (
+			    Incendies,
+			    Calendrier[Année] >= 2020, Calendrier[N° Mois] >= 3, Calendrier[N° Mois] <= 10,
+			    Departements[Code département] = "67", REMOVEFILTERS ( Calendrier[Année] ) )
+			RETURN COUNTROWS ( SUMMARIZE ( t, Calendrier[Année] ) )
+		formatString: 0
+
+	measure 'Surface brûlée depuis 2020 (ha)' =
+			-- 2e critère de classement : la surface brûlée de mars à octobre depuis 2020, Bas-Rhin. Haguenau 12,4 ; Plaine 3,5 ; Niederbronn-les-Bains 2,0
+			CALCULATE ( [Surface brûlée (ha)],
+			    Calendrier[Année] >= 2020, Calendrier[N° Mois] >= 3, Calendrier[N° Mois] <= 10,
+			    Departements[Code département] = "67", REMOVEFILTERS ( Calendrier[Année] ) )
+		formatString: #,0.0
+
+	measure 'Part de la surface (causes connues)' =
+			-- part de la surface brûlée de chaque cause, sur la surface des feux de cause connue (vide pour « Non renseignée »).
+			-- Travaux 59 %, particuliers 32 %, malveillance 6 %, accidentelle 3 %
+			DIVIDE (
+			    CALCULATE ( [Surface brûlée (ha)], KEEPFILTERS ( Causes[Cause connue] = TRUE () ) ),
+			    CALCULATE ( [Surface brûlée (ha)], Causes[Cause connue] = TRUE (), REMOVEFILTERS ( Causes[Cause] ) ) )
+		formatString: 0%
+
+	measure 'Surface involontaire (texte)' =
+			-- pour la carte à côté de la part involontaire : « 568 ha sur 629 »
+			VAR inv = CALCULATE ( [Surface brûlée (ha)], Causes[Famille] = "Involontaire", REMOVEFILTERS ( Causes ) )
+			VAR connue = CALCULATE ( [Surface brûlée (ha)], Causes[Cause connue] = TRUE (), REMOVEFILTERS ( Causes ) )
+			RETURN IF ( ISBLANK ( connue ), [Raison du vide],
+			    SUBSTITUTE ( FORMAT ( inv + 0, "#,0", "fr-FR" ) & " ha sur " & FORMAT ( connue, "#,0", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
 	column 'Année'
 		dataType: int64

@@ -213,7 +213,7 @@ SWITCH (
     "non calculable"
 )
 
-Surface des 10 secteurs prioritaires =
+Surface des communes régulières =
 -- part de la surface du Bas-Rhin couverte par les communes régulières classées sur 2020-2023 : 4,6 % (8,3 % avec l'ancienne liste de 10)
 DIVIDE (
     CALCULATE ( SUM ( Communes[Surface (ha)] ), Communes[Secteur prioritaire 67] = TRUE (), ALL ( Communes ) ),
@@ -401,7 +401,7 @@ RETURN IF ( ISBLANK ( b ), "aucun bulletin", FORMAT ( b, "0" ) & " j / " & FORMA
 // Colonne calculée de MeteoFrance, triée par Niveau :
 // Niveau du bulletin = SWITCH ( MeteoFrance[Niveau], 1, "1 - faible", 2, "2 - modéré", 3, "3 - élevé", "4 - très élevé" )
 
-// ---------- Retours du prof du 09/12 (#156) : à créer dans Power BI Desktop ----------
+// ---------- Retours du prof du 09/12 (#156) : dans le modèle, tables Incendies et RegleSaisons ----------
 
 // 1. Page Où, tableau des communes : la régularité des départs (table Incendies)
 Saisons avec un départ =
@@ -425,17 +425,18 @@ CALCULATE ( [Surface brûlée (ha)],
 // 2. Page Où, graphique des causes : la surface à côté du nombre de feux (table Incendies)
 Part de la surface (causes connues) =
 -- part de la surface brûlée de chaque cause, sur la surface des feux de cause connue
-DIVIDE ( [Surface brûlée (ha)],
+-- le KEEPFILTERS laisse la ligne « Non renseignée » vide au lieu de la rapporter aux causes connues
+DIVIDE ( CALCULATE ( [Surface brûlée (ha)], KEEPFILTERS ( Causes[Cause connue] = TRUE () ) ),
     CALCULATE ( [Surface brûlée (ha)], Causes[Cause connue] = TRUE (), REMOVEFILTERS ( Causes[Cause] ) ) )
 // format : 0 %. Travaux 59 %, particuliers 32 %, malveillance 6 %, accidentelle 3 %
-// graphique : garder Nb feux en barres, mettre Surface brûlée (ha) et cette part en infobulle,
-// ou faire un 2e graphique en barres « Combien d'hectares brûlés par cause ? »
+// page Où : 2e graphique en barres sous celui des feux, la surface brûlée (ha) en infobulle
 
 Surface involontaire (texte) =
 -- pour la carte à côté de la part involontaire : « 568 ha sur 629 »
 VAR inv = CALCULATE ( [Surface brûlée (ha)], Causes[Famille] = "Involontaire", REMOVEFILTERS ( Causes ) )
 VAR connue = CALCULATE ( [Surface brûlée (ha)], Causes[Cause connue] = TRUE (), REMOVEFILTERS ( Causes ) )
-RETURN IF ( ISBLANK ( connue ), [Raison du vide], FORMAT ( inv, "#,0", "fr-FR" ) & " ha sur " & FORMAT ( connue, "#,0", "fr-FR" ) )
+RETURN IF ( ISBLANK ( connue ), [Raison du vide],
+    SUBSTITUTE ( FORMAT ( inv + 0, "#,0", "fr-FR" ) & " ha sur " & FORMAT ( connue, "#,0", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 // libellé de la carte : « de la surface brûlée de cause connue vient des causes involontaires »
 
 // 3. Page Quand : ce que la règle couvre et ce qu'elle laisse passer (table RegleSaisons)

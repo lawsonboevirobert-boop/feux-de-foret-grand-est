@@ -22,6 +22,28 @@ table RegleSaisons
 			RETURN CALCULATE ( SUM ( RegleSaisons[Départs couverts] ), RegleSaisons[Règle] = r ) & " sur "
 			    & CALCULATE ( SUM ( RegleSaisons[Départs] ), RegleSaisons[Règle] = r )
 
+	measure 'Départs couverts (règle)' =
+			-- La règle sans plafond (« seuil recalé chaque saison ») a les mêmes seuils : ses départs couverts sont tous
+			-- les départs des jours au-dessus du seuil. La différence avec la règle plafonnée, ce sont les départs
+			-- laissés passer parce que le budget de 20 jours était déjà épuisé. 97 sur 2017-2025
+			CALCULATE ( SUM ( RegleSaisons[Départs couverts] ), RegleSaisons[Règle] = "seuil recalé avec plafond" )
+		formatString: 0
+
+	measure 'Départs au-dessus du seuil' =
+			-- 254 sur 2017-2025
+			CALCULATE ( SUM ( RegleSaisons[Départs couverts] ), RegleSaisons[Règle] = "seuil recalé chaque saison" )
+		formatString: 0
+
+	measure 'Départs laissés passer, budget épuisé' =
+			-- 157 sur 2017-2025, dont 85 en 2020 et 46 en 2022
+			[Départs au-dessus du seuil] - [Départs couverts (règle)]
+		formatString: 0
+
+	measure 'Départs laissés passer, sous le seuil' =
+			-- 360 sur 2017-2025. Avec les deux mesures au-dessus : 614 départs
+			CALCULATE ( SUM ( RegleSaisons[Départs] ), RegleSaisons[Règle] = "seuil recalé avec plafond" ) - [Départs au-dessus du seuil]
+		formatString: 0
+
 	column 'Règle'
 		dataType: string
 		summarizeBy: none
