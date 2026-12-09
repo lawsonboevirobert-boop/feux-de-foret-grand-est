@@ -97,7 +97,7 @@ Pour 2027, le seuil se recale sur les saisons 2016 à 2026. Le dernier seuil cal
 
 Elle garantit que le budget est tenu, et elle choisit mieux les jours : 97 départs couverts, contre environ 36 avec autant de jours pris au hasard. Côté jours économisés, tout dépend de votre seuil actuel, que nous ne connaissons pas :
 
-- si vous déclenchez à « modéré », l'économie est d'environ 1 jour par saison sur 2017-2025. Elle se fait les étés comme 2026 : 35 jours de moins (20 au lieu de 55, en comptant le 29 mai), avec le risque de ne pas couvrir les départs de ces jours-là
+- si vous déclenchez à « modéré », l'économie est d'environ 1 jour par saison sur 2017-2025. Elle se fait les étés comme 2026 : 35 jours de moins (20 au lieu de 55, en comptant le 31 mai), avec le risque de ne pas couvrir les départs de ces jours-là
 - si vous déclenchez à « élevé », la règle demande environ 14 jours de plus par saison
 
 Le calcul complet est dans le [dossier de ROI](../kpi/05_roi.md).
