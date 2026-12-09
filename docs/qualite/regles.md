@@ -159,6 +159,24 @@ Compter les cases vides ne suffit pas : une ligne qui manque ne se voit pas (com
 - la cause vide (B9) n'est sans doute pas un manque au hasard : elle dépend du département et de l'année (saisie inégale). Donc on ne peut pas calculer "la part de feux de malveillance" sur les 13% connus et l'appliquer au reste. On donne le chiffre sur les feux connus, en le disant
 - règle P2 : les feux hors saison Météo des forêts (43% des feux) ne comptent ni comme "faible" ni comme "jour sans danger" : ils n'ont pas de niveau, point
 
+### Pourquoi la donnée manque : MCAR, MAR ou MNAR
+
+Le cours (séance qualité, p. 25) distingue trois cas, selon ce dont dépend le manque : de rien (MCAR, au hasard), d'une autre variable qu'on observe (MAR), ou de la valeur manquante elle-même (MNAR). Plus on va vers MNAR, plus ignorer le manque fausse les résultats. Nos manques, du plus sûr au plus risqué :
+
+| Ce qui manque | Ampleur | Le manque dépend de... | Cas | Ce qu'on en fait |
+|---|---|---|---|---|
+| l'heure du feu (00:00:00 pile, B5) | 7 feux | rien de connu | MCAR, supposé | heure mise à vide, date gardée ; trop peu de feux pour peser |
+| le détail feux de végétation des SIS de 2010 à 2013 (S2) | 4 années, tous les départements | l'année seulement : c'est le fichier qui ne le donne pas | MAR (année) | années laissées vides, jamais à 0 ; les séries SIS sautent de 2009 à 2014 |
+| la Météo des forêts hors juin-septembre (P2) | 43,5 % des feux sans niveau | la date : le bulletin n'est publié qu'en été | MAR (date) | ces feux n'ont pas de niveau, ni « faible » ni « sans danger » ; le FWI, calculé toute l'année, prend le relais |
+| le FWI 2026 après le 31/08 (F5) | septembre et octobre 2026 | la date : Copernicus a arrêté les mises à jour le 16/11/2026 | MAR (date) | 2026 se compare aux autres années de mars à août seulement |
+| la cause du feu (B9) | 87 % des feux | le département (0 % dans la Marne, 46 % dans les Ardennes) et la taille du feu (17,6 % des feux de 1 ha ou plus, 11,5 % des plus petits) | MAR au moins ; MNAR possible | part donnée sur les causes connues, par département, jamais étendue au reste ; résultat stable sur plusieurs sous-ensembles (57 à 63 % d'involontaire) |
+| des années entières sans aucun feu saisi (P1) | 114 départements-années sur 200 | le département et l'année (habitudes de saisie), alors que les SIS comptent des feux ces années-là | MAR au moins ; MNAR possible | années « non renseignées », sorties des taux ; les comparaisons entre années passent par les SIS |
+
+Les deux derniers cas sont ceux qu'il faut dire à l'oral :
+
+- **la cause** : si une cause de malveillance est plus difficile à établir qu'une cause de travaux, les feux de malveillance manquent plus souvent, et c'est la valeur elle-même qui explique le manque (MNAR). On ne peut ni le prouver ni l'exclure avec nos données. C'est pour ça qu'on ne donne jamais « la part de malveillance » comme si elle valait pour tous les feux
+- **les années vides** : si un département saisit surtout les années où il a eu de gros feux, les années renseignées surestiment son activité moyenne (MNAR). Pour le Bas-Rhin, ce n'est pas net : 2020 et 2022, saisons chaudes, sont renseignées, mais 2015, 2018 et 2019, autres saisons à FWI élevé, ne le sont pas. On ne calcule donc pas de moyenne par an sur la BDIFF seule : le nombre d'années renseignées est toujours donné à côté, et les SIS servent de série complète
+
 ## 4. Données personnelles (RGPD)
 
 ### Ce qu'on a, source par source
