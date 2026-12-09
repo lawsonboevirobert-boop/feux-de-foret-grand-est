@@ -8,7 +8,7 @@ Power BI lit le modèle en étoile du pipeline (`data/processed/etoile/`, #76) :
 |---|---|
 | `projet/TableauDeBord-SDIS67.pbip` | **le projet à ouvrir dans Power BI Desktop** |
 | `projet/TableauDeBord-SDIS67.SemanticModel/` | le modèle : tables, colonnes, mesures, relations, requêtes Power Query (format TMDL) |
-| `projet/TableauDeBord-SDIS67.Report/` | le rapport : l'accueil, les 4 pages numérotées et leurs visuels (format PBIR) |
+| `projet/TableauDeBord-SDIS67.Report/` | le rapport : l'accueil, les 5 pages numérotées et leurs visuels (format PBIR) |
 | `fiche-cadrage.md` | la fiche de cadrage du guide, remplie : décideur, décision, 3 questions, KPI, sources |
 | `requetes/`, `mesures.dax` | les mêmes requêtes et mesures en copie lisible, pour les relire ou les refaire à la main (parties 1 à 3) |
 | `theme_hetic.json` | le thème aux couleurs HETIC |
@@ -45,6 +45,7 @@ Le modèle : deux tables de faits et quatre dimensions, plus deux tables de para
 | SeuilFWI | (paramètre) | un seuil de FWI (mesures « (FWI) », sans page depuis #143) |
 | RegleSaisons (faits) | `docs/analyse/q4/jours-par-saison.csv`, budget de 20 jours | une règle de renfort et une saison, 2017-2025 |
 | RegleResultats (faits) | `docs/analyse/q4/resultats.csv`, budget de 20 jours, Grand Est | une des 4 règles de renfort |
+| JoursFWI (faits) | `fait_jour_departement`, années où la BDIFF est renseignée, avec un niveau de danger tiré du FWI | un jour x un département, 2006-2025 (31 413) |
 
 ```
               Communes      Causes
@@ -78,6 +79,8 @@ Le modèle : deux tables de faits et quatre dimensions, plus deux tables de para
 | `Calendrier[Date]` | `MeteoForets[Date]` |
 | `Departements[Code département]` | `Incendies[Code département]` |
 | `Departements[Code département]` | `MeteoForets[Code département]` |
+| `Calendrier[Date]` | `JoursFWI[Date]` |
+| `Departements[Code département]` | `JoursFWI[Code département]` |
 | `Communes[Code commune]` | `Incendies[Code commune]` |
 | `Causes[Cause]` | `Incendies[Cause]` |
 | `Departements[Code département]` | `InterventionsSIS[Code département]` |
@@ -112,7 +115,7 @@ Titre : **Saison des feux 2027 : où concentrer les moyens, et quand lancer le d
 - deux encadrés, « Où concentrer les moyens » à gauche et « Quand lancer le renfort » à droite : les recommandations de la réponse au SDIS (#105), dans l'ordre des deux problématiques
 - 4 chiffres, ceux de l'Où à gauche : 27,3 % des départs 2024-2025 du Bas-Rhin dans les 10 secteurs prioritaires (3 sur 11, à tester en 2027) ; 8,3 % de la surface du département ; puis ceux du Quand : 62 jours de renfort sur 69 sans aucun feu au niveau « modéré » ; 97 départs sur 614 couverts en 131 jours par la règle FWI recommandée (2017-2025). Ces mesures sont fixées sur leur périmètre (mesures « Accueil : … »)
 - deux encadrés, « Contre quoi faire de la prévention » et « Ce qu'il faut pour chiffrer en euros »
-- 4 boutons vers les pages numérotées
+- 5 boutons vers les pages numérotées
 
 Chaque page porte une question en titre et sa réponse juste en dessous ; chaque visuel a aussi une question en titre (`fiche-cadrage.md`).
 
@@ -149,9 +152,21 @@ Titre : **À partir de quel niveau de danger lancer le renfort ?**
 - tableau, « Dans le budget, quelle règle couvre le plus de départs ? » : les 4 règles de `RegleResultats`, avec les départs couverts, la part couverte, les jours, les jours de la saison la plus chargée et les saisons au-dessus de 20 jours
 - les tables `RegleSaisons` et `RegleResultats` ne sont reliées à rien : les segments de la page ne les filtrent pas
 
-### Page 4 · Détail
+### Page 4 · Détails
 
-Titre : **Combien de feux dans cette commune, cette année-là ?** (annexe, pour vérifier un cas)
+Titre : **Quels feux, quels mois, à quel niveau de danger ?**
+
+- segments : année, département
+- 4 cartes : `Part des feux de moins de 1 ha` (72,2 %), `Part de la surface, feux de 10 ha ou plus` (72,6 %), `Mois le plus touché` (juillet), `Part des jours avec feu, très élevé` (26,7 %, 35 jours sur 131, toujours affiché avec l'effectif)
+- histogramme empilé, « Quels mois concentrent les feux, et de quelle taille ? » : `Nb feux` par `Calendrier[Mois]`, empilé par `Incendies[Taille du feu]` (4 classes : moins de 0,1 ha, 0,1 à 1 ha, 1 à 10 ha, 10 ha ou plus)
+- tableau, « Des petits ou des grands feux : d'où vient la surface brûlée ? » : par taille, les feux, leur part, la surface et sa part. La plupart des feux sont petits, mais la surface vient des 33 feux de 10 ha ou plus
+- histogramme, « Part des jours avec un feu, selon le niveau de danger FWI » : `Part des jours avec feu` par `JoursFWI[Niveau de danger]`
+- tableau du détail par niveau : seuil de FWI, jours, jours avec feu, part des jours avec feu, part des feux
+- les 4 niveaux viennent du FWI, pas du bulletin : la Météo des forêts n'a jamais été « très élevé » dans le Grand Est en 2024-2025, et ne couvre que juin à septembre. Seuils : faible sous 11,2, modéré de 11,2 à 23,0, élevé de 23,0 à 38, très élevé à partir de 38 (décidés le 09/12, fiche dans `kpi/02_fiches_indicateurs.md`, partie Lawson)
+
+### Page 5 · Annexe
+
+Titre : **Combien de feux dans cette commune, cette année-là ?** (pour vérifier un cas)
 
 - tableau : `Communes[Commune]`, `Departements[Département]`, `Calendrier[Année]`, `Nb feux`, `Surface brûlée (ha)`, `Nb feux de 1 ha ou plus`
 - segments : année, département. Pas de segment de cause sur cette page (règle sur les données personnelles)
@@ -199,6 +214,24 @@ Page Quand, règle recommandée (les mêmes chiffres que `python -m src.q4`, bud
 | seuil recalé chaque saison | 254 | 286 | 75 | 6 |
 | seuil fixe avec plafond | 78 | 147 | 20 | 0 |
 | seuil recalé avec plafond (recommandée) | 97 (15,8 %) | 131 | 20 | 0 |
+
+Page Détails, sans filtre (Grand Est) :
+
+| Taille du feu | Feux | Surface (ha) | Part de la surface |
+|---|---|---|---|
+| moins de 0,1 ha | 433 | 5,4 | 0,3 % |
+| 0,1 à 1 ha | 98 | 29,4 | 1,9 % |
+| 1 à 10 ha | 171 | 398,6 | 25,2 % |
+| 10 ha ou plus | 33 | 1 146,5 | 72,6 % |
+
+| Niveau de danger (FWI, 2006-2025) | Jours | Jours avec feu | Part des jours avec feu | Part des feux |
+|---|---|---|---|---|
+| 1 - faible (< 11,2) | 27 220 | 303 | 1,1 % | 46,4 % |
+| 2 - modéré (11,2 à 23) | 3 027 | 196 | 6,5 % | 30,2 % |
+| 3 - élevé (23 à 38) | 1 035 | 100 | 9,7 % | 16,6 % |
+| 4 - très élevé (≥ 38) | 131 | 35 | 26,7 % | 6,8 % |
+
+Mois le plus touché : juillet (177 feux), puis août (139) et avril (137).
 
 La table `SeuilFWI` et les mesures « (FWI) » restent dans le modèle (elles donnent encore les chiffres de `python -m src.h3`), mais n'ont plus de page : la règle recommandée les remplace.
 

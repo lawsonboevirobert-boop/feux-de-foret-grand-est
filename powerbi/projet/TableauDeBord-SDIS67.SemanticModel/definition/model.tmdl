@@ -8,4 +8,4 @@ model Model
 
 	annotation __PBI_TimeIntelligenceEnabled = 0
 
-	annotation PBI_QueryOrder = ["DossierProjet", "LireEtoile", "JoursDepartement", "Incendies", "MeteoForets", "Communes", "Departements", "Causes", "Seuil", "Calendrier", "SeuilFWI", "InterventionsSIS", "RegleSaisons", "RegleResultats"]
+	annotation PBI_QueryOrder = ["DossierProjet", "LireEtoile", "JoursDepartement", "Incendies", "MeteoForets", "Communes", "Departements", "Causes", "Seuil", "Calendrier", "SeuilFWI", "InterventionsSIS", "RegleSaisons", "RegleResultats", "JoursFWI"]

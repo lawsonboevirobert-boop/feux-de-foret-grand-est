@@ -279,3 +279,58 @@ Accueil : départs couverts par la règle =
 VAR r = "seuil recalé avec plafond"
 RETURN CALCULATE ( SUM ( RegleSaisons[Départs couverts] ), RegleSaisons[Règle] = r ) & " sur "
     & CALCULATE ( SUM ( RegleSaisons[Départs] ), RegleSaisons[Règle] = r )
+
+// ---------- Page Détails : taille des feux, mois, niveaux (#147) ----------
+// Deux colonnes calculées dans Incendies (Nouvelle colonne), pour classer les feux par taille :
+// Ordre taille =
+//     VAR s = Incendies[Surface (ha)]
+//     RETURN SWITCH ( TRUE (), s < 0.1, 1, s < 1, 2, s < 10, 3, 4 )
+// Taille du feu = SWITCH ( Incendies[Ordre taille], 1, "moins de 0,1 ha", 2, "0,1 à 1 ha", 3, "1 à 10 ha", "10 ha ou plus" )
+// (Taille du feu triée par Ordre taille.)
+
+Part des feux (taille) = DIVIDE ( [Nb feux], CALCULATE ( [Nb feux], REMOVEFILTERS ( Incendies[Taille du feu], Incendies[Ordre taille] ) ) )
+// format : 0.0%. Grand Est : 58,9 % sous 0,1 ha, 13,3 % de 0,1 à 1 ha, 23,3 % de 1 à 10 ha, 4,5 % au-dessus
+
+Part de la surface (taille) = DIVIDE ( [Surface brûlée (ha)], CALCULATE ( [Surface brûlée (ha)], REMOVEFILTERS ( Incendies[Taille du feu], Incendies[Ordre taille] ) ) )
+// format : 0.0%
+
+Part des feux de moins de 1 ha = DIVIDE ( CALCULATE ( [Nb feux], Incendies[Ordre taille] <= 2 ), [Nb feux] )
+// format : 0.0%. Grand Est : 72,2 % (531 feux sur 735)
+
+Part de la surface, feux de 10 ha ou plus = DIVIDE ( CALCULATE ( [Surface brûlée (ha)], Incendies[Ordre taille] = 4 ), [Surface brûlée (ha)] )
+// format : 0.0%. Grand Est : 72,6 % (33 feux, 1 146,5 ha sur 1 579,9)
+
+Mois le plus touché =
+-- le mois qui a le plus de feux saisis dans la sélection ; plusieurs mois en cas d'égalité
+VAR haut = TOPN ( 1, VALUES ( Calendrier[Mois] ), [Nb feux], DESC )
+RETURN IF ( ISBLANK ( [Nb feux] ), [Raison du vide], CONCATENATEX ( haut, Calendrier[Mois], ", " ) )
+// texte. Grand Est : juillet (177 feux), devant août (139) et avril (137)
+
+// Les mesures suivantes vont dans la table JoursFWI (requête 15_JoursFWI.pq) : un jour × un département
+// des années renseignées, 2006-2025, classé en 4 niveaux de danger d'après son FWI
+// (faible < 11,2 ≤ modéré < 23,0 ≤ élevé < 38 ≤ très élevé, décidé le 09/12, #147).
+// Deux colonnes calculées, triées par Niveau FWI :
+// Niveau de danger = SWITCH ( JoursFWI[Niveau FWI], 1, "1 - faible", 2, "2 - modéré", 3, "3 - élevé", "4 - très élevé" )
+// Seuil FWI = SWITCH ( JoursFWI[Niveau FWI], 1, "< 11,2", 2, "11,2 à 23", 3, "23 à 38", "≥ 38" )
+
+Jours classés = COUNTROWS ( JoursFWI )
+// format : #,0. Grand Est : 31 413
+
+Jours avec feu =
+-- jours x départements avec au moins un feu saisi ; vide si aucun jour dans la sélection
+IF ( ISBLANK ( [Jours classés] ), BLANK (), CALCULATE ( COUNTROWS ( JoursFWI ), JoursFWI[Nb feux] > 0 ) + 0 )
+// format : #,0
+
+Part des jours avec feu = DIVIDE ( [Jours avec feu], [Jours classés] )
+// format : 0.0%. Grand Est : 1,1 % faible, 6,5 % modéré, 9,7 % élevé, 26,7 % très élevé
+
+Part des feux (niveau) =
+-- part des feux de la sélection partis à ce niveau de danger
+DIVIDE ( SUM ( JoursFWI[Nb feux] ), CALCULATE ( SUM ( JoursFWI[Nb feux] ), REMOVEFILTERS ( JoursFWI[Niveau de danger], JoursFWI[Niveau FWI], JoursFWI[Seuil FWI] ) ) )
+// format : 0.0%. Grand Est : 46,4 % des feux partent un jour faible, 6,8 % un jour très élevé
+
+Part des jours avec feu, très élevé = CALCULATE ( [Part des jours avec feu], JoursFWI[Niveau FWI] = 4 )
+// format : 0.0%. Grand Est : 26,7 % (35 jours sur 131)
+
+// Versions texte, sur le modèle habituel : Part des feux de moins de 1 ha (texte),
+// Part de la surface, feux de 10 ha ou plus (texte), Part des jours avec feu, très élevé (texte)

@@ -26,3 +26,11 @@ relationship 2d0f1b34-d33f-5d07-a4b9-bf813fa3b666
 	fromColumn: InterventionsSIS.'Code département'
 	toColumn: Departements.'Code département'
 
+
+relationship 9eaee631-fa54-4dd2-b4b5-f151902f108f
+	fromColumn: JoursFWI.Date
+	toColumn: Calendrier.Date
+
+relationship b2e6cdf3-a32d-4ddc-906c-a0518b673be9
+	fromColumn: JoursFWI.'Code département'
+	toColumn: Departements.'Code département'

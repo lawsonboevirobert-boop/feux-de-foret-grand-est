@@ -299,6 +299,31 @@ table Incendies
 			VAR v = [Précision (FWI)]
 			RETURN IF ( ISBLANK ( v ), IF ( [Jours de renfort (FWI)] = 0, "aucun jour", [Raison du vide] ), SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
 
+	measure 'Part des feux (taille)' = DIVIDE ( [Nb feux], CALCULATE ( [Nb feux], REMOVEFILTERS ( Incendies[Taille du feu], Incendies[Ordre taille] ) ) )
+		formatString: 0.0%
+
+	measure 'Part de la surface (taille)' = DIVIDE ( [Surface brûlée (ha)], CALCULATE ( [Surface brûlée (ha)], REMOVEFILTERS ( Incendies[Taille du feu], Incendies[Ordre taille] ) ) )
+		formatString: 0.0%
+
+	measure 'Part des feux de moins de 1 ha' = DIVIDE ( CALCULATE ( [Nb feux], Incendies[Ordre taille] <= 2 ), [Nb feux] )
+		formatString: 0.0%
+
+	measure 'Part de la surface, feux de 10 ha ou plus' = DIVIDE ( CALCULATE ( [Surface brûlée (ha)], Incendies[Ordre taille] = 4 ), [Surface brûlée (ha)] )
+		formatString: 0.0%
+
+	measure 'Part des feux de moins de 1 ha (texte)' =
+			VAR v = [Part des feux de moins de 1 ha]
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
+
+	measure 'Part de la surface, feux de 10 ha ou plus (texte)' =
+			VAR v = [Part de la surface, feux de 10 ha ou plus]
+			RETURN IF ( ISBLANK ( v ), IF ( NOT ISBLANK ( [Nb feux] ), "0,0 %", [Raison du vide] ), SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
+
+	measure 'Mois le plus touché' =
+			-- le mois qui a le plus de feux saisis dans la sélection ; plusieurs mois en cas d'égalité
+			VAR haut = TOPN ( 1, VALUES ( Calendrier[Mois] ), [Nb feux], DESC )
+			RETURN IF ( ISBLANK ( [Nb feux] ), [Raison du vide], CONCATENATEX ( haut, Calendrier[Mois], ", " ) )
+
 	column 'Année'
 		dataType: int64
 		formatString: 0
@@ -348,6 +373,18 @@ table Incendies
 		dataType: string
 		summarizeBy: none
 		sourceColumn: Niveau du jour
+
+	column 'Ordre taille' =
+			VAR s = Incendies[Surface (ha)]
+			RETURN SWITCH ( TRUE (), s < 0.1, 1, s < 1, 2, s < 10, 3, 4 )
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+
+	column 'Taille du feu' = SWITCH ( Incendies[Ordre taille], 1, "moins de 0,1 ha", 2, "0,1 à 1 ha", 3, "1 à 10 ha", "10 ha ou plus" )
+		dataType: string
+		summarizeBy: none
+		sortByColumn: 'Ordre taille'
 
 	partition Incendies = m
 		mode: import

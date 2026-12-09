@@ -406,6 +406,7 @@ On est fin 2027, le SDIS a mal réglé son dispositif renforcé à cause de cet 
 | Jours de renfort utilisés par saison | garde-fou | mesure le coût. Monte si la règle déclenche trop |
 | Précision (jours de renfort avec au moins un départ) | garde-fou | baisse si on ajoute des jours peu risqués. Dit aussi le nombre de fausses alertes |
 | Surface brûlée des départs couverts (part et surface moyenne) | garde-fou | un départ couvert n'est pas un départ éteint plus tôt : dit si le renfort limite vraiment les dégâts |
+| Part des jours avec feu par niveau de danger (FWI en 4 niveaux) | complémentaire | traduit le seuil dans les 4 niveaux que le SDIS connaît. Ne guide pas seul le déclenchement : il ne tient pas compte du budget de jours |
 | Nombre de départs de la période, années non renseignées, part des départs hors juin-septembre (43 %) | contexte | dit si le taux est lisible, ne guide pas l'action |
 | Les 20 jours de FWI le plus haut choisis après coup ; les jours « modéré » ou plus de la Météo des forêts ; le taux du 67 seul | écartés | raisons dans les [écartés du jeu](#écartés) |
 
@@ -442,6 +443,46 @@ La méthode, commune à tout le jeu, est dans le [journal](decisions.md) (08/12)
 - Dans le 67, le FWI moyen vaut environ 27 les jours « modéré » de la Météo des forêts et 43 les jours « élevé » (médianes, de juin 2024 à août 2026 : 44 et 6 jours)
 - Un seuil calé pour 20 jours tombe vers FWI 23, donc en dessous du niveau « modéré »
 - La règle proposée au SDIS aura deux parties : un seuil de FWI seul (la règle combinée de H3 ne fait pas mieux, #99), et un plafond de jours par saison (ou un seuil revu chaque année sur les dernières saisons)
+
+### Indicateur complémentaire : part des jours avec feu, par niveau de danger
+
+La Météo des forêts a 4 niveaux, mais elle ne suffit pas pour les lire : elle ne couvre que juin à septembre depuis 2024, et n'a jamais été « très élevé » dans le Grand Est en 2024-2025 (la première fois, c'est le 30/07/2026, et la BDIFF 2026 n'existe pas encore). On classe donc chaque jour en 4 niveaux d'après son FWI, qui existe tous les jours depuis 2006.
+
+| | |
+|---|---|
+| Niveau du jour | d'après le FWI moyen du département ce jour-là (pondéré par la forêt de ses communes, #91) : **faible** sous 11,2 ; **modéré** de 11,2 à 23,0 ; **élevé** de 23,0 à 38 ; **très élevé** à partir de 38 |
+| Numérateur | nb de jours × départements du niveau avec au moins un feu saisi dans la BDIFF |
+| Dénominateur | nb de jours × départements du niveau |
+| Unité | %, toujours affiché avec le nombre de jours du niveau |
+| À côté | la part des feux partis à ce niveau, pour ne pas oublier que la plupart partent les jours faibles ou modérés |
+| Période | toute l'année, années renseignées seulement (règle P1) : 2006-2025, 31 413 jours × départements, 735 feux |
+| Périmètre | Grand Est, le 67 pour information |
+| Fréquence | une fois par saison, à la fin de la saison, comme le KPI principal |
+| Propriétaire | le même que le KPI principal (supposé, #41) |
+| Où le voir | page « 4. Détails » du tableau de bord (table `JoursFWI`) |
+
+Pourquoi ces seuils (décidés le 09/12, #147) :
+- **23,0** sépare modéré et élevé : c'est le seuil du KPI principal, calé pour 20 jours de renfort par saison. Le niveau « élevé » veut donc dire « un jour où la règle aurait renforcé »
+- **11,2** reprend une limite des classes européennes d'EFFIS, et **38** laisse au niveau « très élevé » environ 1 jour sur 240, assez pour qu'il se lise
+- on a écarté deux autres jeux de seuils. Les classes d'EFFIS (5,2 / 11,2 / 21,3) sont trop basses pour le Grand Est : le niveau « faible » ne garde qu'un feu sur quatre, et l'accord avec le bulletin n'est que de 58 %. Des seuils calés sur le bulletin (22 / 41,5 / 59,5) collent à 96 % aux niveaux publiés, mais le niveau « très élevé » ne tombe qu'un jour en 19 ans
+- avec 11,2 / 23,0 / 38, le niveau du FWI est le même que celui du bulletin 79 % des jours publiés de 2024-2025
+
+Valeurs de départ (Grand Est, 2006-2025) :
+
+| Niveau | FWI | Jours | Jours avec feu | Part des jours avec feu | Part des feux |
+|---|---|---|---|---|---|
+| faible | < 11,2 | 27 220 | 303 | 1,1 % | 46,4 % |
+| modéré | 11,2 à 23 | 3 027 | 196 | 6,5 % | 30,2 % |
+| élevé | 23 à 38 | 1 035 | 100 | 9,7 % | 16,6 % |
+| très élevé | ≥ 38 | 131 | 35 | 26,7 % | 6,8 % |
+
+- **Lecture :** un jour « très élevé » sur quatre a eu un feu, contre un sur cent au niveau « faible ». Mais 77 % des feux partent les jours faibles ou modérés : le niveau dit quand le risque est le plus fort, pas où sont la plupart des feux
+- **Robuste :** l'ordre des niveaux tient sur 2017-2025 (1,3 %, 7,0 %, 10,6 %, 28,9 %) et dans le 67 seul (1,2 %, 10 %, 20 %, 30 %, sur 10 jours « très élevé » seulement). Avant 2017, il y a trop peu de jours saisis pour séparer les niveaux du haut : 10 jours « très élevé », aucun feu
+- **Limites :**
+  - les jours « très élevé » sont rares et groupés : 67 des 131 tombent en 2022, et presque tous en juillet et août. Une saison seule ne se lit pas
+  - ce n'est pas le niveau officiel : le bulletin ajoute la sécheresse de la végétation et l'avis des prévisionnistes. On le présente comme « le niveau d'après le FWI », jamais comme celui de Météo-France
+  - un jour = un département : un jour dangereux dans les Vosges compte à part d'un jour calme dans la Marne
+- **Calcul :** dans Power BI (requête `15_JoursFWI.pq`), et en Python sur `jour_departement.csv` (colonnes `fwi_moyen`, `nb_feux`, `statut_bdiff`)
 
 Lien avec le KPI de Firas : lui dit **où** renforcer, celui-ci **quand**. Les deux se lisent ensemble.
 
