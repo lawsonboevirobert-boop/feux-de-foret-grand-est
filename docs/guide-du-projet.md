@@ -29,7 +29,7 @@ Le cours a deux UE avec la même prof (Marine Prost) :
 | Lawson Robert | @lawsonboevirobert-boop | chef de projet + sources | demander à la prof la forme du rendu (S6, 10/12) et rendre le 11/12 ; régénérer la clé EWDS |
 | Denis Wilson-Bahun | @wilsonDenis | qualité et conformité (RGPD) | fait : sa partie relue sur `main`, la limite RGPD entre les pages Où et Annexe écrite (#157) |
 | Franck Kevin Tambou | @FranckTambou | pipeline et modèle | relire une dernière fois le dossier `kpi/` et les chiffres du Power BI ; le modèle est relu (#156) |
-| Firas (firas.ja) | @firasjaouahdoups3-glitch | renfort pipeline, depuis le 18/11 | valider les chiffres des communes régulières dans sa fiche Q1 (#156) et relire une dernière fois le dossier `kpi/` |
+| Firas (firas.ja) | @firasjaouahdoups3-glitch | renfort pipeline, depuis le 18/11 | fait : les chiffres des communes régulières validés dans sa fiche Q1 (#159) ; relire une dernière fois le dossier `kpi/` |
 
 Les objectifs et fiches indicateurs de chacun sont dans `kpi/`, écrits et commités par leur auteur. Le journal et le glossaire du dossier KPI sont fusionnés (#123). Séances 3 et 4 : bruit et seuil d'alerte, plan d'attribution, classement et ROI sont fusionnés (#124 à #141). La ligne « Propriétaire » est faite pour les quatre fiches.
 
