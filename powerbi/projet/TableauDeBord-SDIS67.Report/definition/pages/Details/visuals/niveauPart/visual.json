@@ -382,7 +382,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quelle part des jours a eu un feu, selon le niveau de danger ?'"
+                  "Value": "'Part des jours avec un feu, selon le niveau de danger FWI'"
                 }
               }
             },

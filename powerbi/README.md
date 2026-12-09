@@ -157,10 +157,10 @@ Titre : **À partir de quel niveau de danger lancer le renfort ?**
 Titre : **Quels feux, quels mois, à quel niveau de danger ?**
 
 - segments : année, département
-- 4 cartes : `Part des feux de moins de 1 ha` (72,2 %), `Part de la surface, feux de 10 ha ou plus` (72,6 %), `Mois le plus touché` (juillet), `Part des jours avec feu, très élevé` (26,7 %)
+- 4 cartes : `Part des feux de moins de 1 ha` (72,2 %), `Part de la surface, feux de 10 ha ou plus` (72,6 %), `Mois le plus touché` (juillet), `Part des jours avec feu, très élevé` (26,7 %, 35 jours sur 131, toujours affiché avec l'effectif)
 - histogramme empilé, « Quels mois concentrent les feux, et de quelle taille ? » : `Nb feux` par `Calendrier[Mois]`, empilé par `Incendies[Taille du feu]` (4 classes : moins de 0,1 ha, 0,1 à 1 ha, 1 à 10 ha, 10 ha ou plus)
 - tableau, « Des petits ou des grands feux : d'où vient la surface brûlée ? » : par taille, les feux, leur part, la surface et sa part. La plupart des feux sont petits, mais la surface vient des 33 feux de 10 ha ou plus
-- histogramme, « Quelle part des jours a eu un feu, selon le niveau de danger ? » : `Part des jours avec feu` par `JoursFWI[Niveau de danger]`
+- histogramme, « Part des jours avec un feu, selon le niveau de danger FWI » : `Part des jours avec feu` par `JoursFWI[Niveau de danger]`
 - tableau du détail par niveau : seuil de FWI, jours, jours avec feu, part des jours avec feu, part des feux
 - les 4 niveaux viennent du FWI, pas du bulletin : la Météo des forêts n'a jamais été « très élevé » dans le Grand Est en 2024-2025, et ne couvre que juin à septembre. Seuils : faible sous 11,2, modéré de 11,2 à 23,0, élevé de 23,0 à 38, très élevé à partir de 38 (décidés le 09/12, fiche dans `kpi/02_fiches_indicateurs.md`, partie Lawson)
 

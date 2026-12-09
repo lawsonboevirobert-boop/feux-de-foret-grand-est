@@ -28,7 +28,7 @@
               },
               "queryRef": "JoursFWI.Niveau de danger",
               "nativeQueryRef": "Niveau de danger",
-              "displayName": "Niveau de danger"
+              "displayName": "Niveau FWI"
             },
             {
               "field": {
@@ -473,7 +473,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Le détail par niveau (jours × départements, 2006-2025)'"
+                  "Value": "'Le détail par niveau de danger FWI (jours × départements, 2006-2025)'"
                 }
               }
             },

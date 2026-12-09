@@ -21,7 +21,11 @@ table JoursFWI
 
 	measure 'Part des jours avec feu, très élevé (texte)' =
 			VAR v = [Part des jours avec feu, très élevé]
-			RETURN IF ( ISBLANK ( v ), IF ( ISBLANK ( [Jours classés] ), [Raison du vide], "aucun jour" ), SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
+			-- toujours avec l'effectif : « 26,7 % (35 sur 131) »
+			VAR j = CALCULATE ( [Jours classés], JoursFWI[Niveau FWI] = 4 )
+			VAR f = CALCULATE ( [Jours avec feu], JoursFWI[Niveau FWI] = 4 )
+			RETURN IF ( ISBLANK ( v ), IF ( ISBLANK ( [Jours classés] ), [Raison du vide], "aucun jour" ),
+			    SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) & " (" & f & " sur " & j & ")" )
 
 	column Date
 		dataType: dateTime
