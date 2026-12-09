@@ -45,6 +45,7 @@ Le modèle : deux tables de faits et quatre dimensions, plus deux tables de para
 | SeuilFWI | (paramètre) | un seuil de FWI (mesures « (FWI) », sans page depuis #143) |
 | RegleSaisons (faits) | `docs/analyse/q4/jours-par-saison.csv`, budget de 20 jours | une règle de renfort et une saison, 2017-2025 |
 | RegleResultats (faits) | `docs/analyse/q4/resultats.csv`, budget de 20 jours, Grand Est | une des 4 règles de renfort |
+| JoursFWI (faits) | `fait_jour_departement`, années où la BDIFF est renseignée, avec un niveau de danger tiré du FWI | un jour x un département, 2006-2025 (31 413) |
 
 ```
               Communes      Causes
@@ -78,6 +79,8 @@ Le modèle : deux tables de faits et quatre dimensions, plus deux tables de para
 | `Calendrier[Date]` | `MeteoForets[Date]` |
 | `Departements[Code département]` | `Incendies[Code département]` |
 | `Departements[Code département]` | `MeteoForets[Code département]` |
+| `Calendrier[Date]` | `JoursFWI[Date]` |
+| `Departements[Code département]` | `JoursFWI[Code département]` |
 | `Communes[Code commune]` | `Incendies[Code commune]` |
 | `Causes[Cause]` | `Incendies[Cause]` |
 | `Departements[Code département]` | `InterventionsSIS[Code département]` |
@@ -154,11 +157,12 @@ Titre : **À partir de quel niveau de danger lancer le renfort ?**
 Titre : **Quels feux, quels mois, à quel niveau de danger ?**
 
 - segments : année, département
-- 4 cartes : `Part des feux de moins de 1 ha` (72,2 %), `Part de la surface, feux de 10 ha ou plus` (72,6 %), `Mois le plus touché` (juillet), `Part des jours avec feu` (2,2 % des jours de bulletin)
+- 4 cartes : `Part des feux de moins de 1 ha` (72,2 %), `Part de la surface, feux de 10 ha ou plus` (72,6 %), `Mois le plus touché` (juillet), `Part des jours avec feu, très élevé` (26,7 %)
 - histogramme empilé, « Quels mois concentrent les feux, et de quelle taille ? » : `Nb feux` par `Calendrier[Mois]`, empilé par `Incendies[Taille du feu]` (4 classes : moins de 0,1 ha, 0,1 à 1 ha, 1 à 10 ha, 10 ha ou plus)
 - tableau, « Des petits ou des grands feux : d'où vient la surface brûlée ? » : par taille, les feux, leur part, la surface et sa part. La plupart des feux sont petits, mais la surface vient des 33 feux de 10 ha ou plus
-- histogramme, « Quelle part des jours a eu un feu, selon le niveau du bulletin ? » : `Part des jours avec feu` par `MeteoForets[Niveau du bulletin]`
-- tableau du détail par niveau : jours de bulletin, jours avec feu, part, feux pour 100 jours. Le niveau « élevé » ne compte que 2 jours : son 50 % se joue à un jour près
+- histogramme, « Quelle part des jours a eu un feu, selon le niveau de danger ? » : `Part des jours avec feu` par `JoursFWI[Niveau de danger]`
+- tableau du détail par niveau : seuil de FWI, jours, jours avec feu, part des jours avec feu, part des feux
+- les 4 niveaux viennent du FWI, pas du bulletin : la Météo des forêts n'a jamais été « très élevé » dans le Grand Est en 2024-2025, et ne couvre que juin à septembre. Seuils : faible sous 11,2, modéré de 11,2 à 23,0, élevé de 23,0 à 38, très élevé à partir de 38 (décidés le 09/12, fiche dans `kpi/02_fiches_indicateurs.md`, partie Lawson)
 
 ### Page 5 · Annexe
 
@@ -220,11 +224,12 @@ Page Détails, sans filtre (Grand Est) :
 | 1 à 10 ha | 171 | 398,6 | 25,2 % |
 | 10 ha ou plus | 33 | 1 146,5 | 72,6 % |
 
-| Niveau du bulletin (2024-2025) | Jours | Jours avec feu | Part | Feux pour 100 jours |
+| Niveau de danger (FWI, 2006-2025) | Jours | Jours avec feu | Part des jours avec feu | Part des feux |
 |---|---|---|---|---|
-| 1 - faible | 1 731 | 33 | 1,9 % | 2,1 |
-| 2 - modéré | 67 | 6 | 9,0 % | 11,9 |
-| 3 - élevé | 2 | 1 | 50,0 % | 50,0 |
+| 1 - faible (< 11,2) | 27 220 | 303 | 1,1 % | 46,4 % |
+| 2 - modéré (11,2 à 23) | 3 027 | 196 | 6,5 % | 30,2 % |
+| 3 - élevé (23 à 38) | 1 035 | 100 | 9,7 % | 16,6 % |
+| 4 - très élevé (≥ 38) | 131 | 35 | 26,7 % | 6,8 % |
 
 Mois le plus touché : juillet (177 feux), puis août (139) et avril (137).
 
