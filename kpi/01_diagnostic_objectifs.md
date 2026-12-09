@@ -10,6 +10,13 @@ Un niveau est **établi** s'il s'appuie sur une citation de la commande ou un r�
 
 ## 1. Diagnostic (groupe)
 
+### Les deux problématiques
+
+| Problématique | Objectifs retenus (partie 3) | Indicateur suivi |
+|---|---|---|
+| **1. Où le SDIS 67 doit-il concentrer ses moyens, humains et financiers, contre les départs de feu ?** | 3 (les 10 communes) et 4 (les causes) | part des départs dans les 10 communes ; part involontaire parmi les causes connues |
+| **2. À partir de quel niveau de danger le SDIS 67 doit-il lancer le dispositif renforcé, sans dépasser son budget ?** | 1 (la règle de déclenchement) et 2 (le seuil du 67) | taux de départs couverts à budget fixé ; écart entre le seuil propre et le seuil régional |
+
 ### Les quatre niveaux
 
 | Niveau | Question | Pour le SDIS 67 | Établi ou supposé | Sur quoi ça s'appuie |
@@ -207,7 +214,7 @@ Pourquoi 20 % de plus : c'est le gain que H3 demande à la règle combinée. Un 
 
 **4. Situation de référence**
 
-- taux de départs couverts du 67 sur le test 2017-2025, calculé le 22/11 (FWI moyen pondéré par la forêt, journal du 22/11) : seuil régional (14,1) **39 sur 63 (62 %)**, avec 44 jours de renfort par saison ; seuil propre (13,2) **35 sur 63 (56 %)**, avec 40 jours. Écart : **−10 %**, soit 4 départs de moins pour 4 jours de moins par saison. Rapportées aux jours utilisés, les deux règles font pareil (environ 3,4 fois mieux que le hasard). On est loin des +20 % : on garde le seuil régional. Détail et contrôles dans la fiche (`kpi/02`)
+- taux de départs couverts du 67 sur le test 2017-2025, calculé le 22/11 (FWI moyen pondéré par la forêt, journal du 22/11) : seuil régional (14,1) **39 sur 63 (62 %)**, avec 44 jours de renfort par saison ; seuil propre (13,2) **35 sur 63 (56 %)**, avec 39 jours. Écart : **−10 %**, soit 4 départs de moins pour 5 jours de moins par saison. Rapportées aux jours utilisés, les deux règles font pareil (environ 3,4 fois mieux que le hasard). On est loin des +20 % : on garde le seuil régional. Détail et contrôles dans la fiche (`kpi/02`)
 - départs du 67 sur le test 2017-2025 : **63** (22 en 2020, 28 en 2022, 2 en 2023, 1 en 2024, 10 en 2025). 2017, 2018, 2019 et 2021 sont « non renseigné » (règle P1)
 - établi avec la Météo des forêts, qui a la même échelle partout (2024-2026) : le niveau « modéré » ou plus a été atteint 60 jours dans le 67, contre 50 dans les Vosges et 110 dans la Marne. Un même seuil ne donne donc pas le même nombre de jours de renfort selon le département
 - au niveau « modéré », en 2024-2025 : 3 départs couverts sur 8 dans le 67, 6 sur 38 dans le reste du Grand Est. Le 67 est sous le plancher de 20 : donné pour information, pas comme preuve
@@ -225,7 +232,7 @@ Mise en commun des objectifs de la partie 2, doublons fusionnés : 3 à 5 object
 
 | # | Objectif retenu | Question | Porté par | Fiche indicateur |
 |---|---|---|---|---|
-| 1 | D'ici le 11/12/2026, montrer sur les années de test 2023-2025, dans le Grand Est, qu'une règle de déclenchement calée sur 2017-2022 couvre au moins 23 % des départs de feu (28 sur 123), sans plus de jours de renfort que le FWI seul (19 jours sur les 3 saisons). Départ : **19 %** (23 sur 123). Résultat : non atteint, H3 non validée (#99). Clos le 07/12 : sur 9 saisons, la règle recommandée (Q4) couvre 15,8 % des départs (marge 11,1 % à 20,8 %) et bat le hasard ; objectif v1 sur la saison 2026, au moins 11 % (partie 2, Lawson, point 6) | Q3, Q4 (H3) | Lawson | taux de départs couverts |
+| 1 | D'ici le 11/12/2026, montrer sur les années de test 2023-2025, dans le Grand Est, qu'une règle de déclenchement calée sur 2017-2022 couvre au moins 23 % des départs de feu (28 sur 123), sans plus de jours de renfort que le FWI seul (19 jours sur les 3 saisons). Départ : **19 %** (23 sur 123). Non atteint, H3 non validée (#99) ; clos le 07/12 et remplacé par un objectif v1 sur la règle de Q4 (partie 2, Lawson, point 6) | Q3, Q4 (H3) | Lawson | taux de départs couverts |
 | 2 | D'ici le 11/12/2026, dire au SDIS 67 si un seuil propre au Bas-Rhin couvre au moins 20 % de départs en plus que le seuil régional, sans plus de jours de renfort (test 2017-2025). Départ : **−10 %**, on garde pour l'instant le seuil régional | Q5 (H5) | Franck | écart entre le seuil propre et le seuil régional (#86) |
 | 3 | Bas-Rhin, saisons 2026 et 2027 cumulées : les 10 communes prioritaires, classées avant la saison, reçoivent au moins 27 % des départs de feu, en couvrant au plus 10 % du département. Départ : **27 %** (3 sur 11) | Q1 (H1) | Firas | part des départs dans les secteurs prioritaires |
 | 4 | D'ici le 11/12/2026, montrer que la cause involontaire reste au-dessus de 50 % des causes connues dans chaque sous-ensemble fixé à l'avance, toujours affichée avec le taux de cause renseignée. Départ : **60 %** (58 sur 97), avec 13,2 % de causes renseignées | Q2 | Denis | part des départs de cause involontaire |

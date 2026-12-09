@@ -1,0 +1,13 @@
+parametre,valeur,roi_-50%,roi_-20%,roi_+20%,roi_+50%,bascule_en_%,baseline
+jours_economises,1.111,-0.688,-0.5,-0.25,-0.062,61.0,modéré ou plus
+cout_recurrent,1.0,-0.091,-0.286,-0.444,-0.524,-61.0,modéré ou plus
+cout_initial,3.0,-0.231,-0.324,-0.419,-0.474,-101.0,modéré ou plus
+couverts_gagnes,0.0,-0.375,-0.375,-0.375,-0.375,,modéré ou plus
+valeur_depart,2.0,-0.375,-0.375,-0.375,-0.375,,modéré ou plus
+montee,0.5,-0.41,-0.389,-0.361,-0.34,,modéré ou plus
+jours_economises,-14.333,-0.302,-0.532,-0.674,-0.735,-69.0,élevé ou plus
+couverts_gagnes,3.4,-0.808,-0.693,-0.539,-0.424,161.0,élevé ou plus
+valeur_depart,2.0,-0.808,-0.693,-0.539,-0.424,161.0,élevé ou plus
+cout_recurrent,1.0,-0.603,-0.611,-0.621,-0.628,-982.0,élevé ou plus
+cout_initial,3.0,-0.609,-0.613,-0.619,-0.623,,élevé ou plus
+montee,0.5,-0.637,-0.624,-0.607,-0.595,,élevé ou plus

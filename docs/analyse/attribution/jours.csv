@@ -1,0 +1,13 @@
+zone,periode,jours,nb_jours,departs,departs_1ha,part_1ha,bas,haut,fwi_moyen
+Grand Est,2017-2025,jours de renfort (règle de Q4),131,97,21,0.216,0.141,0.297,23.228
+Grand Est,2017-2025,juste sous le seuil,180,72,21,0.292,0.169,0.409,14.486
+Grand Est,2017-2025,"au-dessus du seuil, après le plafond",155,157,51,0.325,0.243,0.409,24.918
+Grand Est,2020-2025,jours de renfort (règle de Q4),71,93,21,0.226,0.147,0.308,24.817
+Grand Est,2020-2025,juste sous le seuil,120,64,20,0.312,0.182,0.444,15.202
+Grand Est,2020-2025,"au-dessus du seuil, après le plafond",65,135,38,0.281,0.207,0.355,27.366
+67,2017-2025,jours de renfort (règle de Q4),131,19,3,0.158,0.0,0.381,23.228
+67,2017-2025,juste sous le seuil,180,8,2,0.25,0.0,0.625,14.486
+67,2017-2025,"au-dessus du seuil, après le plafond",155,11,2,0.182,0.0,0.455,24.918
+67,2020-2025,jours de renfort (règle de Q4),71,19,3,0.158,0.0,0.381,24.817
+67,2020-2025,juste sous le seuil,120,8,2,0.25,0.0,0.625,15.202
+67,2020-2025,"au-dessus du seuil, après le plafond",65,11,2,0.182,0.0,0.455,27.366
