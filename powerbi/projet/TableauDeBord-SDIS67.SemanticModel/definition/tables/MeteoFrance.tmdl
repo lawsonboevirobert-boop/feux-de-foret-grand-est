@@ -18,6 +18,30 @@ table MeteoFrance
 			DIVIDE ( [Jours de bulletin], CALCULATE ( [Jours de bulletin], REMOVEFILTERS ( MeteoFrance[Niveau], MeteoFrance[Niveau du bulletin] ) ) )
 		formatString: 0.0%
 
+	measure 'Part des jours faible' =
+			-- part des jours de bulletin au niveau « faible » dans la zone : 0 % s'il n'a jamais été atteint, vide sans bulletin
+			IF ( ISBLANK ( [Jours de bulletin] ), BLANK (),
+			    DIVIDE ( CALCULATE ( [Jours de bulletin], MeteoFrance[Niveau] = 1 ), [Jours de bulletin] ) + 0 )
+		formatString: 0.0%
+
+	measure 'Part des jours modéré' =
+			-- part des jours de bulletin au niveau « modéré » dans la zone : 0 % s'il n'a jamais été atteint, vide sans bulletin
+			IF ( ISBLANK ( [Jours de bulletin] ), BLANK (),
+			    DIVIDE ( CALCULATE ( [Jours de bulletin], MeteoFrance[Niveau] = 2 ), [Jours de bulletin] ) + 0 )
+		formatString: 0.0%
+
+	measure 'Part des jours élevé' =
+			-- part des jours de bulletin au niveau « élevé » dans la zone : 0 % s'il n'a jamais été atteint, vide sans bulletin
+			IF ( ISBLANK ( [Jours de bulletin] ), BLANK (),
+			    DIVIDE ( CALCULATE ( [Jours de bulletin], MeteoFrance[Niveau] = 3 ), [Jours de bulletin] ) + 0 )
+		formatString: 0.0%
+
+	measure 'Part des jours très élevé' =
+			-- part des jours de bulletin au niveau « très élevé » dans la zone : 0 % s'il n'a jamais été atteint, vide sans bulletin
+			IF ( ISBLANK ( [Jours de bulletin] ), BLANK (),
+			    DIVIDE ( CALCULATE ( [Jours de bulletin], MeteoFrance[Niveau] >= 4 ), [Jours de bulletin] ) + 0 )
+		formatString: 0.0%
+
 	measure 'Bas-Rhin contre la médiane' =
 			-- jours « modéré » ou plus : le Bas-Rhin / le département médian de France, sur les saisons choisies
 			VAR b = CALCULATE ( [Jours modéré ou plus], REMOVEFILTERS ( DepartementsFrance ), MeteoFrance[Code département] = "67" )
