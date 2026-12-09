@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "nav4",
   "position": {
-    "x": 1024,
+    "x": 856,
     "y": 582,
     "z": 14,
-    "width": 236,
+    "width": 198,
     "height": 56,
     "tabOrder": 14
   },
@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'5. Annexe'"
+                  "Value": "'5. France'"
                 }
               }
             },
@@ -181,7 +181,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'Detail'"
+                  "Value": "'France'"
                 }
               }
             }
