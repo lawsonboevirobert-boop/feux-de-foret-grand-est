@@ -139,11 +139,12 @@ Titre : **Où en est le Bas-Rhin par rapport au Grand Est ?**
 Titre : **Où concentrer les moyens contre les départs de feu ?**
 
 - segments : année, département. Pas de segment de cause
-- carte : `Secteurs prioritaires 67, 2024-2025` (27,3 %, toujours sur le Bas-Rhin et 2024-2025, quels que soient les segments), « Les communes régulières reçoivent quelle part des départs ? »
-- 2 cartes : `Part involontaire (causes connues)` (60 %, 58 sur 97) et `Part cause connue` (97 sur 735, 13 %)
-- tableau des communes du Bas-Rhin, « Quelles communes surveiller en premier en 2027 ? » : `Communes[Commune]`, `Secteur 2020-2023` (classés sur 2020-2023, mesurés en 2024-2025), `Dans la liste 2027` (la liste de la réponse au SDIS), `Feux saisis dans le Bas-Rhin`
+- carte « Communes régulières » : `Secteurs prioritaires 67, 2024-2025` (27,3 %, toujours sur le Bas-Rhin et 2024-2025, quels que soient les segments)
+- 3 cartes : `Part involontaire (causes connues)` (60 %, 58 sur 97), `Surface involontaire (texte)` (568 ha sur 629) et `Part cause connue` (97 sur 735, 13 %)
+- tableau des communes du Bas-Rhin, « Quelles communes surveiller en 2027 ? (régularité, puis surface) » : `Communes[Commune]`, `Saisons avec un départ` (de mars à octobre, depuis 2020), `Surface brûlée depuis 2020 (ha)`, `Dans la liste 2027` (la liste de la réponse au SDIS), `Secteur 2020-2023` (classés sur 2020-2023, mesurés en 2024-2025), `Feux saisis dans le Bas-Rhin`. Trié sur les saisons, puis sur la surface : Haguenau (3 saisons, 12,4 ha), puis Plaine, Niederbronn-les-Bains, Mertzwiller et Kutzenhausen (2 saisons)
 - barres triées, « Sur quelle cause mettre l'argent de la prévention ? » : `Nb causes connues` par `Causes[Cause]`, pour que les 638 feux sans cause n'écrasent pas le graphique
-- interactions coupées (Format > Modifier les interactions, « Aucun ») entre le graphique des causes et le tableau des communes, dans les deux sens, et des communes vers les cartes des causes. Les segments Année et Département ne filtrent pas non plus le tableau des communes : sinon, une année avec peu de feux suffirait à relier une cause à une commune. La cause ne se lit jamais par commune (`docs/qualite/regles.md`). Dans le projet, c'est `visualInteractions` dans `pages/Ou/page.json`
+- barres triées, « Et en hectares ? » : `Part de la surface (causes connues)` par `Causes[Cause]` (travaux 59 %, particuliers 32 %, malveillance 6 %, accidentelle 3 %), la surface en hectares en infobulle
+- interactions coupées (Format > Modifier les interactions, « Aucun ») entre les deux graphiques des causes et le tableau des communes, dans les deux sens, et des communes vers les cartes des causes. Les segments Année et Département ne filtrent pas non plus le tableau des communes : sinon, une année avec peu de feux suffirait à relier une cause à une commune. La cause ne se lit jamais par commune (`docs/qualite/regles.md`). Dans le projet, c'est `visualInteractions` dans `pages/Ou/page.json`
 
 ### Page 3 · Quand
 
@@ -153,7 +154,7 @@ Titre : **À partir de quel niveau de danger lancer le renfort ?**
 - 3 cartes de la Météo des forêts : `Jours de renfort`, `Taux couverts (Météo des forêts)`, `Précision` ; une carte de la règle recommandée : `Taux couverts (règle recommandée)` (15,8 %)
 - histogramme, « Combien de feux partent quand le bulletin n'est pas publié ? » : `Nb feux` par `Calendrier[Mois]` (mars et avril : beaucoup de feux, pas encore de bulletin)
 - histogramme, « Les feux partent-ils les jours annoncés dangereux ? » : `Feux un jour de bulletin` par `Incendies[Niveau du jour]` : seulement les feux partis un jour de bulletin (37 faible, 8 modéré, 1 élevé), sinon les 689 feux sans bulletin écrasent le graphique
-- histogramme, « Quelle règle tient le budget de 20 jours ? » : `Jours, seuil fixe` et `Jours, règle recommandée` par `RegleSaisons[Saison]`
+- histogramme empilé, « Départs couverts et laissés passer par la règle, par saison » : `Départs couverts (règle)`, `Départs laissés passer, budget épuisé` et `Départs laissés passer, sous le seuil` par `RegleSaisons[Saison]` (97 + 157 + 360 = 614 sur 2017-2025 ; 85 laissés passer faute de budget en 2020, 46 en 2022). Les jours de renfort de la saison en infobulle
 - tableau, « Dans le budget, quelle règle couvre le plus de départs ? » : les 4 règles de `RegleResultats`, avec les départs couverts, la part couverte, les jours, les jours de la saison la plus chargée et les saisons au-dessus de 20 jours
 - les tables `RegleSaisons` et `RegleResultats` ne sont reliées à rien : les segments de la page ne les filtrent pas
 
@@ -178,7 +179,7 @@ Titre : **Le Grand Est et le Bas-Rhin face au reste de la France**
 - carte choroplèthe, « Où partent les feux de végétation ? (par région) » : `Feux de végétation (France)` par `DepartementsFrance[Lieu]`, en dégradé de vert
 - histogramme, « En quelle année le Grand Est a-t-il eu le plus de feux de végétation ? » : `Feux de végétation, Grand Est` par `SISFrance[Année]`
 - carte choroplèthe, « Où le bulletin est-il le plus souvent « modéré » ou plus ? (par région) » : `Part des jours modéré ou plus` par `DepartementsFrance[Lieu]`. Une part et non un nombre de jours, pour comparer des régions qui n'ont pas le même nombre de départements
-- barres 100 %, « Le bulletin est-il plus souvent haut ailleurs qu'ici ? » : `Part des jours (niveau)` par `DepartementsFrance[Région]` et `MeteoFrance[Niveau du bulletin]`
+- histogramme groupé, « Le bulletin est-il plus souvent haut ailleurs ? (part des jours) » : `Part des jours faible`, `modéré`, `élevé` et `très élevé` par `DepartementsFrance[Région]`. Les 4 niveaux sont toujours affichés : un niveau jamais atteint vaut 0,0 % au lieu de disparaître. Grand Est 79,1 / 17,6 / 3,3 / 0,1 %, reste de la France 65,8 / 25,9 / 7,8 / 0,4 %
 - les cartes sont cadrées sur la métropole (zoom fixe) ; les boutons + et − permettent de zoomer sur une région
 
 ### Page 6 · Réponses 2027
@@ -187,7 +188,7 @@ Titre : **Nos réponses pour la saison 2027, et ce que 2026 nous apprend**
 
 - la page reprend les réponses de `docs/reponse-sdis.md` (version du 09/12/2026) : c'est la conclusion du tableau de bord, à lire après les pages de chiffres
 - 4 chiffres clés : 97 départs couverts sur 614 en 131 jours (règle recommandée, 2017-2025), le dernier seuil de FWI calculé (20,4 en 2025), 27 % des départs 2024-2025 du Bas-Rhin dans les communes régulières (3 sur 11), et le FWI moyen de mars à août 2026 (14,5, le plus haut jamais enregistré dans nos données)
-- 3 blocs : où concentrer les moyens en 2027 (Haguenau puis 4 communes régulières à tester, la prévention sur les travaux puis les particuliers), quand lancer le dispositif renforcé (la règle en 3 étapes et le repli sur « modéré » avec plafond), ce que 2026 nous apprend
+- 3 blocs : les recommandations 1 à 3 dans l'ordre de la matrice impact / effort (saisir la cause, la prévention sur les travaux puis les particuliers, Haguenau puis 4 communes régulières), la recommandation 4 (la règle FWI en 3 étapes et le repli sur « modéré » avec plafond), ce que 2026 nous apprend
 - le calendrier jusqu'au 1er mars 2027 et ce qu'il nous faut du SDIS (coût d'une journée, budget 2027, seuil actuel, interventions 2026)
 - ce sont des zones de texte, pas des mesures : si `docs/reponse-sdis.md` change, mettre la page à jour à la main
 
