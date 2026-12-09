@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "nav3",
   "position": {
-    "x": 964,
+    "x": 772,
     "y": 582,
     "z": 13,
-    "width": 300,
+    "width": 236,
     "height": 56,
     "tabOrder": 13
   },
@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'4. Détail'"
+                  "Value": "'4. Détails'"
                 }
               }
             },
@@ -181,7 +181,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'Detail'"
+                  "Value": "'Details'"
                 }
               }
             }
