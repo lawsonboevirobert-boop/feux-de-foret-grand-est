@@ -20,15 +20,15 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "MeteoForets"
+                      "Entity": "JoursFWI"
                     }
                   },
-                  "Property": "Part des jours avec feu (texte)"
+                  "Property": "Part des jours avec feu, très élevé (texte)"
                 }
               },
-              "queryRef": "MeteoForets.Part des jours avec feu (texte)",
-              "nativeQueryRef": "Part des jours avec feu (texte)",
-              "displayName": "des jours de bulletin avec un feu"
+              "queryRef": "JoursFWI.Part des jours avec feu, très élevé (texte)",
+              "nativeQueryRef": "Part des jours avec feu, très élevé (texte)",
+              "displayName": "des jours « très élevé » ont eu un feu"
             }
           ]
         }

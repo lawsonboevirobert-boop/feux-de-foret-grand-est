@@ -20,29 +20,44 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "MeteoForets"
+                      "Entity": "JoursFWI"
                     }
                   },
-                  "Property": "Niveau du bulletin"
+                  "Property": "Niveau de danger"
                 }
               },
-              "queryRef": "MeteoForets.Niveau du bulletin",
-              "nativeQueryRef": "Niveau du bulletin",
-              "displayName": "Niveau du jour"
+              "queryRef": "JoursFWI.Niveau de danger",
+              "nativeQueryRef": "Niveau de danger",
+              "displayName": "Niveau de danger"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "JoursFWI"
+                    }
+                  },
+                  "Property": "Seuil FWI"
+                }
+              },
+              "queryRef": "JoursFWI.Seuil FWI",
+              "nativeQueryRef": "Seuil FWI",
+              "displayName": "FWI du jour"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "MeteoForets"
+                      "Entity": "JoursFWI"
                     }
                   },
-                  "Property": "Jours publiés"
+                  "Property": "Jours classés"
                 }
               },
-              "queryRef": "MeteoForets.Jours publiés",
-              "nativeQueryRef": "Jours publiés",
+              "queryRef": "JoursFWI.Jours classés",
+              "nativeQueryRef": "Jours classés",
               "displayName": "Jours"
             },
             {
@@ -50,13 +65,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "MeteoForets"
+                      "Entity": "JoursFWI"
                     }
                   },
                   "Property": "Jours avec feu"
                 }
               },
-              "queryRef": "MeteoForets.Jours avec feu",
+              "queryRef": "JoursFWI.Jours avec feu",
               "nativeQueryRef": "Jours avec feu",
               "displayName": "Jours avec feu"
             },
@@ -65,13 +80,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "MeteoForets"
+                      "Entity": "JoursFWI"
                     }
                   },
                   "Property": "Part des jours avec feu"
                 }
               },
-              "queryRef": "MeteoForets.Part des jours avec feu",
+              "queryRef": "JoursFWI.Part des jours avec feu",
               "nativeQueryRef": "Part des jours avec feu",
               "displayName": "Part des jours avec feu"
             },
@@ -80,15 +95,15 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "MeteoForets"
+                      "Entity": "JoursFWI"
                     }
                   },
-                  "Property": "Feux pour 100 jours"
+                  "Property": "Part des feux (niveau)"
                 }
               },
-              "queryRef": "MeteoForets.Feux pour 100 jours",
-              "nativeQueryRef": "Feux pour 100 jours",
-              "displayName": "Feux pour 100 jours"
+              "queryRef": "JoursFWI.Part des feux (niveau)",
+              "nativeQueryRef": "Part des feux (niveau)",
+              "displayName": "Part des feux"
             }
           ]
         }
@@ -100,10 +115,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "MeteoForets"
+                    "Entity": "JoursFWI"
                   }
                 },
-                "Property": "Niveau du bulletin"
+                "Property": "Niveau de danger"
               }
             },
             "direction": "Ascending"
@@ -119,13 +134,41 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "110D"
+                  "Value": "100D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "MeteoForets.Niveau du bulletin"
+            "metadata": "JoursFWI.Niveau de danger"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "85D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "JoursFWI.Seuil FWI"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "65D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "JoursFWI.Jours classés"
           }
         },
         {
@@ -139,7 +182,7 @@
             }
           },
           "selector": {
-            "metadata": "MeteoForets.Jours publiés"
+            "metadata": "JoursFWI.Jours avec feu"
           }
         },
         {
@@ -147,13 +190,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "80D"
+                  "Value": "85D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "MeteoForets.Jours avec feu"
+            "metadata": "JoursFWI.Part des jours avec feu"
           }
         },
         {
@@ -161,27 +204,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "100D"
+                  "Value": "70D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "MeteoForets.Part des jours avec feu"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "90D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "MeteoForets.Feux pour 100 jours"
+            "metadata": "JoursFWI.Part des feux (niveau)"
           }
         }
       ],
@@ -444,7 +473,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Le détail par niveau (jours × départements, juin à septembre 2024-2025)'"
+                  "Value": "'Le détail par niveau (jours × départements, 2006-2025)'"
                 }
               }
             },

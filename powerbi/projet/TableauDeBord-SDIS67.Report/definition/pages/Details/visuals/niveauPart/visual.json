@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "MeteoForets"
+                      "Entity": "JoursFWI"
                     }
                   },
-                  "Property": "Niveau du bulletin"
+                  "Property": "Niveau de danger"
                 }
               },
-              "queryRef": "MeteoForets.Niveau du bulletin",
-              "nativeQueryRef": "Niveau du bulletin"
+              "queryRef": "JoursFWI.Niveau de danger",
+              "nativeQueryRef": "Niveau de danger"
             }
           ]
         },
@@ -38,13 +38,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "MeteoForets"
+                      "Entity": "JoursFWI"
                     }
                   },
                   "Property": "Part des jours avec feu"
                 }
               },
-              "queryRef": "MeteoForets.Part des jours avec feu",
+              "queryRef": "JoursFWI.Part des jours avec feu",
               "nativeQueryRef": "Part des jours avec feu",
               "displayName": "Part des jours avec feu"
             }
@@ -58,10 +58,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "MeteoForets"
+                    "Entity": "JoursFWI"
                   }
                 },
-                "Property": "Niveau du bulletin"
+                "Property": "Niveau de danger"
               }
             },
             "direction": "Ascending"
@@ -210,7 +210,7 @@
                         "Measure": {
                           "Expression": {
                             "SourceRef": {
-                              "Entity": "MeteoForets"
+                              "Entity": "JoursFWI"
                             }
                           },
                           "Property": "Part des jours avec feu"
@@ -382,7 +382,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quelle part des jours a eu un feu, selon le niveau du bulletin ?'"
+                  "Value": "'Quelle part des jours a eu un feu, selon le niveau de danger ?'"
                 }
               }
             },
