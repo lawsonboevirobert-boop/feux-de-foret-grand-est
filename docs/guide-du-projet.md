@@ -26,12 +26,12 @@ Le cours a deux UE avec la même prof (Marine Prost) :
 
 | Membre | GitHub | Rôle | Ce qu'il peut prendre maintenant |
 |---|---|---|---|
-| Lawson Robert | @lawsonboevirobert-boop | chef de projet + sources | finaliser la réponse au SDIS du 11/12 (premier jet fusionné, #105) ; faire relire et fusionner le dossier KPI des séances 3 et 4 (#124, #126, #130, #136) ; relancer le SDIS (#41) |
-| Denis Wilson-Bahun | @wilsonDenis | qualité et conformité (RGPD) | relire le dossier KPI (#124 à #136) ; reprendre la référence, le bruit et le seuil d'alerte de son KPI dans sa fiche ; sa partie de la réponse (Q2) est relue (#105) |
-| Franck Kevin Tambou | @FranckTambou | pipeline et modèle | relire le dossier KPI (#124 à #136) ; reprendre la référence, le bruit et le seuil d'alerte de son KPI dans sa fiche ; sa partie de la réponse (Q5) est relue (#105) |
-| Firas (firas.ja) | @firasjaouahdoups3-glitch | renfort pipeline, depuis le 18/11 | ajouter la ligne « Propriétaire » de sa fiche (#131) ; reprendre la référence, le bruit et le seuil d'alerte de son KPI dans sa fiche ; sa partie de la réponse (Q1) est relue (#105) |
+| Lawson Robert | @lawsonboevirobert-boop | chef de projet + sources | faire fusionner le Power BI réorganisé en Où / Quand (#144) ; préparer le rendu du 11/12 (réponse au SDIS et dossier `kpi/`) |
+| Denis Wilson-Bahun | @wilsonDenis | qualité et conformité (RGPD) | relire et approuver le Power BI (#144), RGPD compris ; relire une dernière fois la réponse au SDIS avant l'envoi |
+| Franck Kevin Tambou | @FranckTambou | pipeline et modèle | relire une dernière fois le dossier `kpi/` et les chiffres du Power BI (#144) |
+| Firas (firas.ja) | @firasjaouahdoups3-glitch | renfort pipeline, depuis le 18/11 | relire une dernière fois le dossier `kpi/` ; ses parties sont fusionnées (#139, #140, #141) |
 
-Les objectifs et fiches indicateurs de chacun sont dans `kpi/`, écrits et commités par leur auteur. Le journal et le glossaire du dossier KPI sont fusionnés (#123). Séances 3 et 4 : bruit et seuil d'alerte, plan d'attribution, classement et ROI, en relecture (#124 à #136). La ligne « Propriétaire » est faite pour Denis, Franck et Lawson ; il reste celle de Firas (#131).
+Les objectifs et fiches indicateurs de chacun sont dans `kpi/`, écrits et commités par leur auteur. Le journal et le glossaire du dossier KPI sont fusionnés (#123). Séances 3 et 4 : bruit et seuil d'alerte, plan d'attribution, classement et ROI sont fusionnés (#124 à #141). La ligne « Propriétaire » est faite pour les quatre fiches.
 
 Le responsable d'un domaine relit les PR de ce domaine. Un changement de rôle va dans le journal des décisions.
 
@@ -94,18 +94,18 @@ La matrice questions × sources est dans `docs/sources/matrice.md` (#47), l'inve
 ## 6. Ce qui manque
 
 Données :
-- le coût d'un jour de renfort, le budget et le seuil actuel du SDIS 67 : sans eux, H4 et la partie coût de Q4 ne se chiffrent pas. Pas de réponse au 06/12 : la réponse au SDIS part sans ces chiffres
+- le coût d'un jour de renfort, le budget et le seuil actuel du SDIS 67 : sans eux, H4 et la partie coût de Q4 ne se chiffrent pas. Pas de réponse au 09/12 : la réponse au SDIS part sans ces chiffres, et la demande part avec elle (partie 6 ; #41 fermé)
 - la cause de 87 % des feux : on ne donne la part des causes que sur les feux connus, par département
 - les années vides de la BDIFF : marquées « non renseigné », jamais « 0 feu »
 - le calcul exact des niveaux de la Météo des forêts : un PDF de Météo-France, dans les fichiers du défi, à lire
 - l'indice n'existe que de juin à septembre, alors que 43 % des feux tombent hors saison (221 en mars-avril). Chaque KPI doit dire s'il porte sur la saison ou sur l'année
 
 Travail :
-- `kpi/` : les 4 fiches, le jeu v0, les objectifs retenus et le diagnostic sont faits (#95), ainsi que les marges d'erreur (#115). Les décisions et le glossaire (partie H) sont fusionnés (#123). Les parties D à G (bruit et seuil d'alerte, attribution, classement, ROI) et la correction des doublons sont en relecture, dans l'ordre #124, #126, #130, #136. Le sommaire `kpi/README.md` renvoie chaque partie de la consigne à son fichier
+- `kpi/` : les 4 fiches, le jeu v0, les objectifs retenus et le diagnostic sont faits (#95), ainsi que les marges d'erreur (#115). Les décisions et le glossaire (partie H) sont fusionnés (#123). Les parties D à G (bruit et seuil d'alerte, attribution, classement, ROI) et la correction des doublons sont fusionnées (#124 à #141). Le sommaire `kpi/README.md` renvoie chaque partie de la consigne à son fichier
 - le nettoyage (#37) et la table commune → maille (#89) sont faits
-- le modèle en étoile est fait (#90) ; le Power BI le lit, avec une page FWI (#108)
+- le modèle en étoile est fait (#90) ; le Power BI le lit (#108). Ses pages suivent les deux problématiques, Où puis Quand, avec la règle recommandée : vérifié dans Power BI Desktop, en relecture (#144)
 - H3 est testée et n'est pas validée (#99) ; la règle de Q4 qui tient le budget est faite (#103)
-- la réponse au SDIS du 11/12 : premier jet fusionné (#105), à finaliser avec le dossier KPI
+- la réponse au SDIS du 11/12 : fusionnée, dans l'ordre des deux problématiques, Où puis Quand (#142). À relire une dernière fois avant l'envoi
 - l'exo 3 partie A de Franck est faite (#80)
 
 À trancher en groupe :
@@ -127,11 +127,11 @@ Travail :
 | mer 18/11 | qualité | profil, 3 règles en tests, rapport de qualité | fait (#49, #67) |
 | jeu 19/11 | UE01.B séances 1 et 2 | diagnostic + objectifs SMART, puis `kpi/02_fiches_indicateurs.md` | fait : 4 objectifs, 4 fiches, jeu v0, diagnostic (#95) |
 | fin de semaine | | premier squelette du pipeline + tests (V1) | fait : récupération, qualité et nettoyage de toutes les sources |
-| décembre | UE01.B S3, FOAD, S4 | bruit et seuil d'alerte, plan d'attribution, classement, ROI | journal et glossaire fusionnés (#123) ; le reste en relecture (#124 à #136) |
+| décembre | UE01.B S3, FOAD, S4 | bruit et seuil d'alerte, plan d'attribution, classement, ROI | fait : tout est fusionné (#123 à #141) |
 | mar 8/12 | UE01.A S4 | | |
-| mer 9/12 | UE01.A S5 + FOAD 2 | modèle en étoile historisé et testé | fait (#90) ; Power BI branché dessus (#108) |
+| mer 9/12 | UE01.A S5 + FOAD 2 | modèle en étoile historisé et testé | fait (#90) ; Power BI branché dessus (#108), pages Où / Quand en relecture (#144) |
 | jeu 10/12 | UE01.A S6 | finalisation | |
-| ven 11/12 | | réponse au SDIS, et rendu du dossier `kpi/` à 23h59 | premier jet fusionné (#105) ; dossier KPI en relecture |
+| ven 11/12 | | réponse au SDIS, et rendu du dossier `kpi/` à 23h59 | réponse fusionnée (#142) ; dossier KPI fusionné |
 
 UE01.B, ce que chacun doit rendre dans `kpi/` :
 1. en binôme, le diagnostic : stratégie, enjeu, objectif, action, chacun marqué établi ou supposé, plus une hypothèse stratégique et son verdict
