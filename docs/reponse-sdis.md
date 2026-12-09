@@ -2,7 +2,7 @@
 
 Pour la direction du SDIS du Bas-Rhin. Équipe du projet HETIC EU01 (Grand Est) : Lawson Robert, Denis Wilson-Bahun, Franck Kevin Tambou, Firas.
 
-Version de travail du 08/12/2026, à finaliser pour le 11/12/2026.
+Version du 09/12/2026, pour la remise du 11/12/2026.
 
 Vous nous avez posé deux questions. Elles donnent les deux problématiques de ce document :
 
