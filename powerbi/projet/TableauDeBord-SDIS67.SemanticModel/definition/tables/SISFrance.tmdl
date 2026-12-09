@@ -1,0 +1,73 @@
+table SISFrance
+
+	measure 'Feux de végétation (France)' = SUM ( SISFrance[Feux de végétation] )
+		formatString: #,0
+
+	measure 'Feux de végétation, Grand Est' = CALCULATE ( [Feux de végétation (France)], DepartementsFrance[Région] = "Grand Est" )
+		formatString: #,0
+
+	measure 'Part du Grand Est' =
+			-- part des feux de végétation français partis dans le Grand Est, sur les années choisies
+			DIVIDE ( [Feux de végétation, Grand Est], CALCULATE ( [Feux de végétation (France)], REMOVEFILTERS ( DepartementsFrance ) ) )
+		formatString: 0.0%
+
+	measure 'Année record, France' =
+			-- l'année qui a le plus de feux de végétation en France, quels que soient les segments
+			VAR t = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( SISFrance[Année] ), REMOVEFILTERS ( SISFrance ), REMOVEFILTERS ( DepartementsFrance ) ),
+			    "@f", CALCULATE ( [Feux de végétation (France)], REMOVEFILTERS ( DepartementsFrance ) ) )
+			RETURN MAXX ( TOPN ( 1, FILTER ( t, NOT ISBLANK ( [@f] ) ), [@f], DESC ), SISFrance[Année] )
+		formatString: 0
+
+	measure 'Année record, Grand Est' =
+			-- l'année qui a le plus de feux de végétation dans le Grand Est, quels que soient les segments
+			VAR t = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( SISFrance[Année] ), REMOVEFILTERS ( SISFrance ), REMOVEFILTERS ( DepartementsFrance ) ),
+			    "@f", CALCULATE ( [Feux de végétation (France)], REMOVEFILTERS ( DepartementsFrance ), DepartementsFrance[Région] = "Grand Est" ) )
+			RETURN MAXX ( TOPN ( 1, FILTER ( t, NOT ISBLANK ( [@f] ) ), [@f], DESC ), SISFrance[Année] )
+		formatString: 0
+
+	measure 'Rang du Bas-Rhin' =
+			-- rang du Bas-Rhin parmi les départements, par nombre de feux de végétation sur les années choisies.
+			-- La BSPP et le BMPM n'ont pas de code département : ils comptent dans le total France, pas dans le classement
+			VAR t = CALCULATETABLE (
+			    FILTER ( ADDCOLUMNS ( VALUES ( DepartementsFrance[Code département] ), "@f", [Feux de végétation (France)] ), NOT ISBLANK ( [@f] ) && DepartementsFrance[Code département] <> "" ),
+			    REMOVEFILTERS ( DepartementsFrance ) )
+			VAR f67 = CALCULATE ( [Feux de végétation (France)], REMOVEFILTERS ( DepartementsFrance ), DepartementsFrance[Code département] = "67" )
+			RETURN IF ( ISBLANK ( f67 ), "aucune donnée", COUNTROWS ( FILTER ( t, [@f] > f67 ) ) + 1 & "e sur " & COUNTROWS ( t ) )
+
+	column 'Année'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Année
+
+	column 'Code département'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Code département
+
+	column 'Feux de végétation'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: Feux de végétation
+
+	partition SISFrance = m
+		mode: import
+		source =
+				// Table de faits (chargée) : les feux de végétation des SIS dans tous les départements, une ligne = un département et une année
+				// (2008-2024). Même fichier que InterventionsSIS, sans le filtre sur le Grand Est. C'est la seule série de départs de feu
+				// qui couvre toute la France et se compare d'une année à l'autre. Pas de détail de 2010 à 2013 (règle S2) : la case reste vide.
+				let
+				    Source = Table.PromoteHeaders(Csv.Document(
+				        File.Contents(DossierProjet & "data\processed\interventions_sis.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ), [PromoteAllScalars = true]),
+				    Colonnes = Table.SelectColumns(Source, {"annee", "departement", "feux_vegetation"}),
+				    Vides = Table.ReplaceValue(Colonnes, "", null, Replacer.ReplaceValue, {"feux_vegetation"}),
+				    Types = Table.TransformColumnTypes(Vides, {{"annee", Int64.Type}, {"departement", type text}, {"feux_vegetation", type number}}, "en-US"),
+				    Entiers = Table.TransformColumnTypes(Types, {{"feux_vegetation", Int64.Type}}),
+				    Renommer = Table.RenameColumns(Entiers, {{"annee", "Année"}, {"departement", "Code département"}, {"feux_vegetation", "Feux de végétation"}})
+				in
+				    Renommer
+
+	annotation PBI_ResultType = Table
