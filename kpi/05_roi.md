@@ -44,7 +44,7 @@ Saison par saison dans le 67 (`saisons.csv`). Les jours portent sur les 9 saison
 | 2026 | 43 (juin à août) | 6 | 20 | pas encore publié | | | |
 
 Vérification avec la vraie Météo des forêts, pour « modéré ou plus » dans le 67 (**sourcé**, archives de la Météo des forêts) :
-- 0 jour en 2024, 5 en 2025 et 55 en 2026, soit 60 jours. La règle en utilise 31 sur les mêmes saisons ;
+- 0 jour en 2024, 5 en 2025 et 55 en 2026, soit 60 jours (en 2026, toute la période de publication : 54 jours de juin à septembre, plus le 31 mai). La règle en utilise 31 sur les mêmes saisons ;
 - **mais tout l'écart vient de 2026.** Sur 2024 et 2025, la vraie Météo des forêts donne 5 jours, et la règle en utilise 11, soit 3 de plus par saison. En 2026 : 55 contre 20 ;
 - 2026 pèse aussi sur le calage de la baseline reconstituée : 43 des 49 jours « modéré » appariés sont de 2026.
 
