@@ -1,5 +1,24 @@
 table MeteoForets
 
+	measure 'Jours publiés' = CALCULATE ( COUNTROWS ( MeteoForets ), MeteoForets[BDIFF renseignée] = TRUE () )
+		formatString: #,0
+
+	measure 'Jours avec feu' =
+			-- jours x départements de bulletin avec au moins un feu saisi ; vide si aucun jour publié
+			IF ( ISBLANK ( [Jours publiés] ), BLANK (),
+			    CALCULATE ( COUNTROWS ( MeteoForets ), MeteoForets[BDIFF renseignée] = TRUE (), MeteoForets[Nb feux] > 0 ) + 0 )
+		formatString: #,0
+
+	measure 'Part des jours avec feu' = DIVIDE ( [Jours avec feu], [Jours publiés] )
+		formatString: 0.0%
+
+	measure 'Feux pour 100 jours' = DIVIDE ( CALCULATE ( SUM ( MeteoForets[Nb feux] ), MeteoForets[BDIFF renseignée] = TRUE () ), [Jours publiés] ) * 100
+		formatString: 0.0
+
+	measure 'Part des jours avec feu (texte)' =
+			VAR v = [Part des jours avec feu]
+			RETURN IF ( ISBLANK ( v ), [Raison du vide], SUBSTITUTE ( FORMAT ( v, "0.0 %", "fr-FR" ), UNICHAR ( 8239 ), UNICHAR ( 160 ) ) )
+
 	column Date
 		dataType: dateTime
 		formatString: dd/mm/yyyy
@@ -27,6 +46,11 @@ table MeteoForets
 		formatString: 0
 		summarizeBy: none
 		sourceColumn: Nb feux
+
+	column 'Niveau du bulletin' = SWITCH ( MeteoForets[Niveau], 1, "1 - faible", 2, "2 - modéré", 3, "3 - élevé", 4, "4 - très élevé" )
+		dataType: string
+		summarizeBy: none
+		sortByColumn: Niveau
 
 	partition MeteoForets = m
 		mode: import

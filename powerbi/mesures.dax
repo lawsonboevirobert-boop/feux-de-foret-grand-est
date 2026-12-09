@@ -279,3 +279,50 @@ Accueil : départs couverts par la règle =
 VAR r = "seuil recalé avec plafond"
 RETURN CALCULATE ( SUM ( RegleSaisons[Départs couverts] ), RegleSaisons[Règle] = r ) & " sur "
     & CALCULATE ( SUM ( RegleSaisons[Départs] ), RegleSaisons[Règle] = r )
+
+// ---------- Page Détails : taille des feux, mois, niveaux (#147) ----------
+// Deux colonnes calculées dans Incendies (Nouvelle colonne), pour classer les feux par taille :
+// Ordre taille =
+//     VAR s = Incendies[Surface (ha)]
+//     RETURN SWITCH ( TRUE (), s < 0.1, 1, s < 1, 2, s < 10, 3, 4 )
+// Taille du feu = SWITCH ( Incendies[Ordre taille], 1, "moins de 0,1 ha", 2, "0,1 à 1 ha", 3, "1 à 10 ha", "10 ha ou plus" )
+// (Taille du feu triée par Ordre taille.) Dans MeteoForets, une colonne pour lire le niveau en clair :
+// Niveau du bulletin = SWITCH ( MeteoForets[Niveau], 1, "1 - faible", 2, "2 - modéré", 3, "3 - élevé", 4, "4 - très élevé" )
+// (triée par Niveau.)
+
+Part des feux (taille) = DIVIDE ( [Nb feux], CALCULATE ( [Nb feux], REMOVEFILTERS ( Incendies[Taille du feu], Incendies[Ordre taille] ) ) )
+// format : 0.0%. Grand Est : 58,9 % sous 0,1 ha, 13,3 % de 0,1 à 1 ha, 23,3 % de 1 à 10 ha, 4,5 % au-dessus
+
+Part de la surface (taille) = DIVIDE ( [Surface brûlée (ha)], CALCULATE ( [Surface brûlée (ha)], REMOVEFILTERS ( Incendies[Taille du feu], Incendies[Ordre taille] ) ) )
+// format : 0.0%
+
+Part des feux de moins de 1 ha = DIVIDE ( CALCULATE ( [Nb feux], Incendies[Ordre taille] <= 2 ), [Nb feux] )
+// format : 0.0%. Grand Est : 72,2 % (531 feux sur 735)
+
+Part de la surface, feux de 10 ha ou plus = DIVIDE ( CALCULATE ( [Surface brûlée (ha)], Incendies[Ordre taille] = 4 ), [Surface brûlée (ha)] )
+// format : 0.0%. Grand Est : 72,6 % (33 feux, 1 146,5 ha sur 1 579,9)
+
+Mois le plus touché =
+-- le mois qui a le plus de feux saisis dans la sélection ; plusieurs mois en cas d'égalité
+VAR haut = TOPN ( 1, VALUES ( Calendrier[Mois] ), [Nb feux], DESC )
+RETURN IF ( ISBLANK ( [Nb feux] ), [Raison du vide], CONCATENATEX ( haut, Calendrier[Mois], ", " ) )
+// texte. Grand Est : juillet (177 feux), devant août (139) et avril (137)
+
+// Les mesures suivantes vont dans la table MeteoForets : un jour = un département, un jour de bulletin
+Jours publiés = CALCULATE ( COUNTROWS ( MeteoForets ), MeteoForets[BDIFF renseignée] = TRUE () )
+// format : #,0
+
+Jours avec feu =
+-- jours x départements de bulletin avec au moins un feu saisi ; vide si aucun jour publié
+IF ( ISBLANK ( [Jours publiés] ), BLANK (),
+    CALCULATE ( COUNTROWS ( MeteoForets ), MeteoForets[BDIFF renseignée] = TRUE (), MeteoForets[Nb feux] > 0 ) + 0 )
+// format : #,0
+
+Part des jours avec feu = DIVIDE ( [Jours avec feu], [Jours publiés] )
+// format : 0.0%. Grand Est 2024-2025 : 2,2 % en tout ; 1,9 % au niveau faible, 9,0 % au modéré, 50 % à l'élevé (1 jour sur 2)
+
+Feux pour 100 jours = DIVIDE ( CALCULATE ( SUM ( MeteoForets[Nb feux] ), MeteoForets[BDIFF renseignée] = TRUE () ), [Jours publiés] ) * 100
+// format : 0.0. Faible 2,1 ; modéré 11,9
+
+// Versions texte, sur le modèle habituel : Part des feux de moins de 1 ha (texte),
+// Part de la surface, feux de 10 ha ou plus (texte), Part des jours avec feu (texte)
