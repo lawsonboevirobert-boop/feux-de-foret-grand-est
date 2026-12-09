@@ -10,6 +10,13 @@ Un niveau est **établi** s'il s'appuie sur une citation de la commande ou un r�
 
 ## 1. Diagnostic (groupe)
 
+### Les deux problématiques
+
+| Problématique | Objectifs retenus (partie 3) | Indicateur suivi |
+|---|---|---|
+| **1. Où le SDIS 67 doit-il concentrer ses moyens, humains et financiers, contre les départs de feu ?** | 3 (les 10 communes) et 4 (les causes) | part des départs dans les 10 communes ; part involontaire parmi les causes connues |
+| **2. À partir de quel niveau de danger le SDIS 67 doit-il lancer le dispositif renforcé, sans dépasser son budget ?** | 1 (la règle de déclenchement) et 2 (le seuil du 67) | taux de départs couverts à budget fixé ; écart entre le seuil propre et le seuil régional |
+
 ### Les quatre niveaux
 
 | Niveau | Question | Pour le SDIS 67 | Établi ou supposé | Sur quoi ça s'appuie |
