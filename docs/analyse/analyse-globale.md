@@ -33,7 +33,7 @@ Les deux suivent la grille SMART :
 | | 1. Où | 2. Quand |
 |---|---|---|
 | **Spécifique** | le SDIS 67, les communes du Bas-Rhin, les causes de feu | le SDIS 67, le niveau de déclenchement du dispositif renforcé |
-| **Mesurable** | part des départs dans les communes choisies, comparée à leur part de surface (3 départs sur 11 pour 8,3 % de la surface en 2024-2025) | départs couverts et jours de renfort par saison (97 départs sur 614 en 131 jours, 2017-2025) |
+| **Mesurable** | part des départs dans les communes choisies, comparée à leur part de surface (3 départs sur 11 pour 4,6 % de la surface en 2024-2025, communes classées sur la régularité de leurs départs) | départs couverts et jours de renfort par saison (97 départs sur 614 en 131 jours, 2017-2025) |
 | **Atteignable** | données publiques 2006-2025 : BDIFF, COG, BD Forêt | données publiques : FWI de Copernicus, Météo des forêts, BDIFF ; règle testée sur 9 saisons |
 | **Réaliste** | c'est la première demande du SDIS | c'est la deuxième demande du SDIS |
 | **Temporel** | décision avant le 1er mars 2027, appliquée de mars à octobre 2027 | règle fixée avant le 1er mars 2027, budget tenu chaque saison à partir de 2027 |

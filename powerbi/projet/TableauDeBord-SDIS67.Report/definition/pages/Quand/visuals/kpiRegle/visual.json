@@ -28,7 +28,7 @@
               },
               "queryRef": "RegleSaisons.Taux couverts (règle recommandée) (texte)",
               "nativeQueryRef": "Taux couverts (règle recommandée) (texte)",
-              "displayName": "Départs couverts, règle FWI recommandée"
+              "displayName": "couverts, règle FWI recommandée"
             }
           ]
         }

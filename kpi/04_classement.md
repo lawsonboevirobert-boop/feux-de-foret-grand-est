@@ -26,7 +26,7 @@ Termes : [glossaire](glossaire.md). Les choix sont aussi dans le [journal des d�
 |---|---|---|---|---|
 | 1 | règle de déclenchement : le FWI seul, seuil recalé chaque hiver, plafond de 20 jours ; au moins 11 % des départs couverts en 2026 | Q3, Q4 | complète : FWI de 2006 à août 2026 sans trou, 614 départs jugés sur 9 saisons | classé |
 | 2 | seuil propre au 67, s'il couvre au moins 20 % de départs en plus que le seuil régional | Q5 | complète : 63 départs du 67 sur 2017-2025, avec la marge | classé |
-| 3 | les 10 communes prioritaires du 67 reçoivent au moins 27 % des départs en 2026 et 2027 | Q1 | **manque** : 11 départs pour la valeur de départ (marge de 0 % à 50 %), bruit non estimable, et les saisons mesurées ne seront publiées qu'en 2027 et 2028 | **reporté** avant le classement |
+| 3 | les communes régulières du 67 reçoivent au moins 27 % des départs en 2026 et 2027 | Q1 | **manque** : 11 départs pour la valeur de départ (marge de 0 % à 50 %), bruit non estimable, et les saisons mesurées ne seront publiées qu'en 2027 et 2028 | **reporté** avant le classement |
 | 4 | la cause involontaire reste au-dessus de 50 % des causes connues | Q2 | **partielle** : 97 causes connues sur 735 départs (13,2 %), et la saisie des causes change (41,4 % de causes renseignées en 2025, une alerte du bruit) | classé, avec cette réserve |
 
 ## 3. La matrice impact × coût
@@ -56,7 +56,7 @@ Le détail de chaque case :
 |---|---|---|---|---|---|
 | **1** | règle de déclenchement de Q4 | Q3, Q4 | fort (choix des jours établi ; effet sur les feux supposé) | faible | **mené en premier**, objet du dossier de ROI |
 | 2 | prévention ciblée sur la cause involontaire | Q2 | moyen, supposé | non chiffré | **reporté** |
-| 3 | moyens fixes dans les 10 communes prioritaires | Q1 | non mesurable aujourd'hui | non chiffré | **reporté** (donnée manquante) |
+| 3 | moyens fixes dans les communes régulières | Q1 | non mesurable aujourd'hui | non chiffré | **reporté** (donnée manquante) |
 | 4 | seuil propre au 67 | Q5 | nul | faible | **abandonné** |
 
 L'objectif 1 passe en tête parce qu'il est le seul dont l'impact est mesuré et le coût faible. C'est aussi la question centrale de la commande : à partir de quand lancer le dispositif renforcé.
@@ -79,7 +79,7 @@ L'objectif 1 passe en tête parce qu'il est le seul dont l'impact est mesuré et
 
 **Rang 3, objectif 3 (Q1) : reporté**
 
-- **Ce qu'on reporte :** placer pour 2027 des moyens fixes (guet, patrouilles prépositionnées) sur les 10 communes de notre liste
+- **Ce qu'on reporte :** placer pour 2027 des moyens fixes (guet, patrouilles prépositionnées) sur les communes de notre liste (les communes régulières depuis le 09/12)
 - **Pourquoi :**
   - 11 départs seulement pour la valeur de départ, avec une marge de 0 % à 50 % ;
   - le bruit n'est pas estimable ;

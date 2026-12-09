@@ -28,7 +28,7 @@
               },
               "queryRef": "JoursFWI.Part des jours avec feu, très élevé (texte)",
               "nativeQueryRef": "Part des jours avec feu, très élevé (texte)",
-              "displayName": "des jours « très élevé » (FWI) ont eu un feu"
+              "displayName": "jours FWI « très élevé » avec un feu"
             }
           ]
         }
@@ -65,7 +65,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "26D"
+                  "Value": "18D"
                 }
               }
             },

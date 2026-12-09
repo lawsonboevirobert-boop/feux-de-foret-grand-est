@@ -7,7 +7,7 @@ Pour l'équipe et pour la réponse au SDIS, état au 07/12/2026. Calculs refaits
 - Les feux de la BDIFF ne se comparent pas d'une année à l'autre : le nombre de départements qui saisissent va de 0 à 10.
 - Les feux de végétation des statistiques des SIS se comparent : tous les départements, chaque année (sauf 2010-2013, sans détail).
 - Le FWI de Copernicus suit les feux réels. Sur les 13 années où on a les deux, le FWI moyen de la saison et les feux de végétation des SIS du Grand Est montent et descendent ensemble : corrélation de rang de **0,87**, et **0,90** avec les jours au-dessus du seuil de 23,0.
-- 2026 est la saison la plus dangereuse depuis 2006 d'après le FWI : de mars à août, un FWI moyen de 14,5 (record précédent : 11,7 en 2020) et 50 jours au-dessus du seuil (32 en 2020). Ses feux ne seront publiés qu'en 2027.
+- 2026 est la saison la plus dangereuse jamais enregistrée dans nos données (2006-2026) d'après le FWI : de mars à août, un FWI moyen de 14,5 (record précédent : 11,7 en 2020) et 50 jours au-dessus du seuil (32 en 2020). Ses feux ne seront publiés qu'en 2027.
 - La Météo des forêts, seule source de 2026 complète, le confirme : 683 jours × département au niveau « modéré » ou plus dans le Grand Est, contre 69 en 2025. Cette année-là, le FWI et le niveau officiel disent la même chose, et le niveau annoncé deux jours avant était déjà le bon pour 86 % des jours à risque.
 
 ## 2. Ce que chaque source permet de comparer

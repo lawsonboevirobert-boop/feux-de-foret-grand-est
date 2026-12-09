@@ -90,6 +90,26 @@
       "source": "segDep",
       "target": "tabCommunes",
       "type": "NoFilter"
+    },
+    {
+      "source": "surfaceCause",
+      "target": "tabCommunes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "surfaceCause",
+      "target": "kpiSecteurs",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tabCommunes",
+      "target": "surfaceCause",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tabCommunes",
+      "target": "kpiSurfInvol",
+      "type": "NoFilter"
     }
   ]
 }

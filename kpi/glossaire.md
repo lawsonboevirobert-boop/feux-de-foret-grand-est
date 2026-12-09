@@ -110,7 +110,7 @@ Statuts :
 | feu manqué | Un départ survenu un jour qui n'est pas un jour de renfort. | définition du groupe |
 | gain sur le hasard | Part des départs couverts ÷ part des jours de renfort parmi les jours de mars à octobre des saisons jugées. À 1, la règle ne fait pas mieux que des jours tirés au hasard. | définition du groupe |
 | écart relatif (fiche de Franck) | (départs couverts par le seuil propre − départs couverts par le seuil régional) ÷ départs couverts par le seuil régional, dans le 67. | définition du groupe |
-| communes prioritaires (secteurs prioritaires) | Les 10 communes du 67 qui ont eu le plus de départs de mars à octobre sur la période de classement, classées avant la saison mesurée. Égalités : surface brûlée, puis code commune. | définition du groupe |
+| communes prioritaires (secteurs prioritaires, communes régulières) | Les communes du 67 qui ont eu des départs de mars à octobre sur au moins 2 saisons de la période de classement, classées avant la saison mesurée : nombre de saisons avec un départ, puis surface brûlée, puis code commune (règle du 09/12 ; avant, les 10 communes avec le plus de départs). | définition du groupe |
 | cause connue | Un départ dont la cause BDIFF n'est pas « inconnue ». Une cause vide reste « inconnue », jamais devinée (règle B9). | définition du groupe |
 | cause involontaire | Les causes BDIFF « Involontaire (travaux) » et « Involontaire (particulier) ». | vérifié (`definitions.pdf` de la BDIFF) |
 | taux de cause renseignée | Causes connues ÷ départs. | définition du groupe |

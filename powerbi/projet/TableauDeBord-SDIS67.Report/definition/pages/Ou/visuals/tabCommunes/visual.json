@@ -31,18 +31,33 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Communes"
+                      "Entity": "Incendies"
                     }
                   },
-                  "Property": "Secteur 2020-2023"
+                  "Property": "Saisons avec un départ"
                 }
               },
-              "queryRef": "Communes.Secteur 2020-2023",
-              "nativeQueryRef": "Secteur 2020-2023",
-              "displayName": "Secteur 2020-2023"
+              "queryRef": "Incendies.Saisons avec un départ",
+              "nativeQueryRef": "Saisons avec un départ",
+              "displayName": "Saisons avec départ"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Incendies"
+                    }
+                  },
+                  "Property": "Surface brûlée depuis 2020 (ha)"
+                }
+              },
+              "queryRef": "Incendies.Surface brûlée depuis 2020 (ha)",
+              "nativeQueryRef": "Surface brûlée depuis 2020 (ha)",
+              "displayName": "ha depuis 2020"
             },
             {
               "field": {
@@ -61,6 +76,21 @@
             },
             {
               "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Communes"
+                    }
+                  },
+                  "Property": "Secteur 2020-2023"
+                }
+              },
+              "queryRef": "Communes.Secteur 2020-2023",
+              "nativeQueryRef": "Secteur 2020-2023",
+              "displayName": "Secteur 2020-23"
+            },
+            {
+              "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
@@ -72,7 +102,7 @@
               },
               "queryRef": "Incendies.Feux saisis dans le Bas-Rhin",
               "nativeQueryRef": "Feux saisis dans le Bas-Rhin",
-              "displayName": "Feux saisis 2006-2025"
+              "displayName": "Feux saisis"
             }
           ]
         }
@@ -87,7 +117,20 @@
                     "Entity": "Incendies"
                   }
                 },
-                "Property": "Feux saisis dans le Bas-Rhin"
+                "Property": "Saisons avec un départ"
+              }
+            },
+            "direction": "Descending"
+          },
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Incendies"
+                  }
+                },
+                "Property": "Surface brûlée depuis 2020 (ha)"
               }
             },
             "direction": "Descending"
@@ -103,7 +146,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "170D"
+                  "Value": "150D"
                 }
               }
             }
@@ -117,13 +160,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "100D"
+                  "Value": "66D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Communes.Secteur 2020-2023"
+            "metadata": "Incendies.Saisons avec un départ"
           }
         },
         {
@@ -131,7 +174,21 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "80D"
+                  "Value": "62D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Incendies.Surface brûlée depuis 2020 (ha)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "52D"
                 }
               }
             }
@@ -145,7 +202,21 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "120D"
+                  "Value": "62D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Communes.Secteur 2020-2023"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "58D"
                 }
               }
             }
@@ -188,6 +259,13 @@
               }
             },
             "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "wordWrap": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -407,7 +485,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quelles communes surveiller en premier en 2027 ?'"
+                  "Value": "'Quelles communes surveiller en 2027 ? (régularité, puis surface)'"
                 }
               }
             },

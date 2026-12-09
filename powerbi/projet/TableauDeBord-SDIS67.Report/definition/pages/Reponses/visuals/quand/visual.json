@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Quand lancer le dispositif renforcé",
+                    "value": "Quand lancer le renfort (reco 4)",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "13pt",
@@ -55,7 +55,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "1. chaque hiver, recalez le seuil sur les 11 saisons précédentes, pour tenir votre budget de jours ;",
+                    "value": "a) chaque hiver, recalez le seuil sur les 11 saisons précédentes, pour tenir votre budget de jours ;",
                     "textStyle": {
                       "fontWeight": "normal",
                       "fontSize": "10pt",
@@ -79,7 +79,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "2. de mars à octobre, renforcez les jours où le FWI moyen du Grand Est dépasse ce seuil ;",
+                    "value": "b) de mars à octobre, renforcez les jours où le FWI moyen du Grand Est dépasse ce seuil ;",
                     "textStyle": {
                       "fontWeight": "normal",
                       "fontSize": "10pt",
@@ -103,7 +103,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "3. arrêtez quand les jours de la saison sont épuisés.",
+                    "value": "c) arrêtez quand les jours de la saison sont épuisés.",
                     "textStyle": {
                       "fontWeight": "normal",
                       "fontSize": "10pt",

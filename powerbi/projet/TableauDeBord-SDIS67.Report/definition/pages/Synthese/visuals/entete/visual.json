@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "83 feux saisis sur 735 depuis 2006, et 12 années sur 20 sans aucune saisie dans le Bas-Rhin : une année vide est « non renseignée », pas « 0 feu ». Les feux de végétation des SIS (2008-2024) se comparent d'une année à l'autre, pas les feux saisis dans la BDIFF.",
+                    "value": "83 feux saisis sur 735 depuis 2006, 12 années sur 20 sans saisie : une année vide est « non renseignée », pas « 0 feu ». Pour comparer les années, prenez les feux des SIS (2008-2024).",
                     "textStyle": {
                       "fontWeight": "normal",
                       "fontSize": "9pt",

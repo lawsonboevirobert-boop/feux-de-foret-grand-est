@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Sources : statistiques des SIS (feux de végétation) 2008-2024, Météo des forêts 2024-2026, COG 2026 de l'INSEE. Le Bas-Rhin est compté dans le Grand Est.",
+                    "value": "Sources : SIS 2008-2024, Météo des forêts 2024-2026, COG 2026 (INSEE). Le Bas-Rhin compte dans le Grand Est.",
                     "textStyle": {
                       "fontWeight": "normal",
                       "fontSize": "8pt",

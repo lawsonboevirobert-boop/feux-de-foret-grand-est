@@ -10,7 +10,7 @@
     "tabOrder": 9
   },
   "visual": {
-    "visualType": "hundredPercentStackedBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -32,25 +32,6 @@
             }
           ]
         },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "MeteoFrance"
-                    }
-                  },
-                  "Property": "Niveau du bulletin"
-                }
-              },
-              "queryRef": "MeteoFrance.Niveau du bulletin",
-              "nativeQueryRef": "Niveau du bulletin",
-              "displayName": "Niveau du bulletin"
-            }
-          ]
-        },
         "Y": {
           "projections": [
             {
@@ -61,12 +42,57 @@
                       "Entity": "MeteoFrance"
                     }
                   },
-                  "Property": "Jours de bulletin"
+                  "Property": "Part des jours faible"
                 }
               },
-              "queryRef": "MeteoFrance.Jours de bulletin",
-              "nativeQueryRef": "Jours de bulletin",
-              "displayName": "Jours de bulletin"
+              "queryRef": "MeteoFrance.Part des jours faible",
+              "nativeQueryRef": "Part des jours faible",
+              "displayName": "1 - faible"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeteoFrance"
+                    }
+                  },
+                  "Property": "Part des jours modéré"
+                }
+              },
+              "queryRef": "MeteoFrance.Part des jours modéré",
+              "nativeQueryRef": "Part des jours modéré",
+              "displayName": "2 - modéré"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeteoFrance"
+                    }
+                  },
+                  "Property": "Part des jours élevé"
+                }
+              },
+              "queryRef": "MeteoFrance.Part des jours élevé",
+              "nativeQueryRef": "Part des jours élevé",
+              "displayName": "3 - élevé"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeteoFrance"
+                    }
+                  },
+                  "Property": "Part des jours très élevé"
+                }
+              },
+              "queryRef": "MeteoFrance.Part des jours très élevé",
+              "nativeQueryRef": "Part des jours très élevé",
+              "displayName": "4 - très élevé"
             }
           ]
         }
@@ -98,6 +124,13 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -196,7 +229,88 @@
                   }
                 }
               }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#B7E0CB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "MeteoFrance.Part des jours faible"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6FB08F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "MeteoFrance.Part des jours modéré"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E07B39'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "MeteoFrance.Part des jours élevé"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#A23B2A'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "MeteoFrance.Part des jours très élevé"
           }
         }
       ]
@@ -324,7 +438,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Le bulletin est-il plus souvent haut ailleurs qu''ici ?'"
+                  "Value": "'Le bulletin est-il plus souvent haut ailleurs ? (part des jours)'"
                 }
               }
             },

@@ -1,10 +1,10 @@
 // Dimension (chargée) : dim_commune, les 5 115 communes du Grand Est au COG 2026.
 // Le pipeline ne garde que le code (minimisation) : le nom vient du COG, seulement pour l'affichage.
 let
-    // les 10 secteurs prioritaires du 67 classés sur 2020-2023, mesurés sur 2024-2025 (fiche de Firas, kpi/02)
-    Secteurs2020a2023 = {"67180", "67482", "67291", "67377", "67254", "67436", "67003", "67522", "67544", "67179"},
-    // la liste pour 2027, classée sur les départs de mars à octobre 2020-2025 (réponse au SDIS, partie 2)
-    Liste2027 = {"67180", "67482", "67291", "67377", "67324", "67254", "67437", "67436", "67003", "67122"},
+    // les communes régulières du 67 classées sur 2020-2023 (départs sur au moins 2 saisons), mesurées sur 2024-2025 (réponse au SDIS, partie 2)
+    Secteurs2020a2023 = {"67180", "67377", "67291", "67254"},
+    // la liste pour 2027 : saisons avec un départ (mars à octobre 2020-2025, au moins 2), puis surface brûlée (réponse au SDIS, partie 2)
+    Liste2027 = {"67180", "67377", "67324", "67291", "67254"},
     Source = Table.SelectColumns(LireEtoile("dim_commune"),
         {"code_commune_2026", "departement", "surface_commune_ha", "surface_foret_ha", "part_resineux"}),
     // part de résineux vide : commune sans forêt

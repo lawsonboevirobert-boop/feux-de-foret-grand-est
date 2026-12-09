@@ -6,11 +6,12 @@ Une partie par membre, sur son objectif. Le jeu d'indicateurs v0 du groupe est �
 
 ### Objectif (rappel)
 
-- **La question, la décision, les trois formulations, l'objectif SMART et la valeur de départ :** dans [diagnostic et objectifs](01_diagnostic_objectifs.md#firas), partie 2, Firas. En bref : les 10 communes prioritaires, classées avant la saison, reçoivent au moins 27 % des départs du 67 sur 2026 et 2027 cumulées, en couvrant au plus 10 % du département. Valeur de départ : 27 % (3 sur 11 en 2024-2025)
+- **La question, la décision, les trois formulations, l'objectif SMART et la valeur de départ :** dans [diagnostic et objectifs](01_diagnostic_objectifs.md#firas), partie 2, Firas. En bref : les communes régulières (des départs sur au moins 2 saisons), classées avant la saison, reçoivent au moins 27 % des départs du 67 sur 2026 et 2027 cumulées, en couvrant au plus 10 % du département. Valeur de départ : 27 % (3 sur 11 en 2024-2025)
 - **marge d'erreur de la valeur de départ : de 0 % à 50 %** (à 95 %, en tirant 10 000 fois des jours entiers ; de 10 % à 57 % avec l'intervalle de Wilson). Sur 11 départs, le taux ne se lit pas : c'est pour ça que l'objectif porte sur 2026 et 2027 cumulées, avec le plancher de 20 départs ([marges des KPI](../docs/analyse/marges-kpi.md), #114)
 - **comment la valeur de départ a bougé :**
   - au départ j'avais écrit 40 % sur une valeur de 42 %. Elle était fausse : pas de règle pour les égalités, et des feux hors saison comptés (voir la relecture de #60). Je garde la valeur obtenue avec la règle écrite avant le calcul, même si elle est plus basse
   - puis 33 % (4 sur 12) : le 2e feu de Haguenau du 13/08/2025 était compté. C'est un doublon probable (même commune, date, heure et surface, règle B3), repéré par le nettoyage dans `feux.csv` (#66). Sans lui : 3 sur 11 = 27 %. La liste des 10 communes ne change pas
+  - puis, le 09/12, la règle de classement change après la relecture du prof : on classe sur le nombre de saisons avec un départ, plus sur le nombre de départs. Strasbourg avait 4 départs, tous en 2022 et de quelques m² : ce n'est pas un risque qui revient. Seules les communes avec des départs sur au moins 2 saisons entrent. Classées sur 2020-2023, elles sont 4 (Haguenau, Plaine, Mertzwiller, Kutzenhausen) et reçoivent les mêmes 3 départs sur 11 (27 %), pour 4,6 % de la surface au lieu de 8,3 %. Cette règle a été écrite après avoir vu 2024-2025 : le test n'est pas aveugle, il faudra la juger sur 2026 et 2027
 
 ### Indicateur principal : part des départs dans les secteurs prioritaires
 
@@ -19,11 +20,11 @@ Une partie par membre, sur son objectif. Le jeu d'indicateurs v0 du groupe est �
 | Numérateur | nb de départs de feu de la saison, dans le Bas-Rhin, dont la commune est dans la liste des K communes prioritaires |
 | Dénominateur | nb de départs de feu de la saison dans le Bas-Rhin |
 | Unité | % |
-| Paramètres | K (nombre de communes prioritaires : 10) ; la période qui sert à classer (2020-2023 pour la valeur de départ, 2020-2025 pour 2027) ; l'unité de secteur (commune, ou plus tard maille FWI ou massif) ; ce qu'on appelle un départ (tous les feux de la BDIFF, ou seulement ceux de 1 ha ou plus) |
+| Paramètres | le nombre minimum de saisons avec un départ (2 depuis le 09/12 ; avant, K = 10 communes) ; la période qui sert à classer (2020-2023 pour la valeur de départ, 2020-2025 pour 2027) ; l'unité de secteur (commune, ou plus tard maille FWI ou massif) ; ce qu'on appelle un départ (tous les feux de la BDIFF, ou seulement ceux de 1 ha ou plus) |
 | Saison | seulement les départs du 1er mars au 31 octobre, pour classer comme pour mesurer. 5 des 83 feux du 67 sont hors saison (février 2008, janvier et février 2022, février 2023) : ils ne comptent pas |
-| Règle de classement | écrite avant le calcul : 1) nb de départs sur la période de classement, du plus grand au plus petit ; 2) à égalité, la plus grande surface brûlée ; 3) s'il reste une égalité, le code commune (ordre croissant, choix arbitraire mais fixe) |
+| Règle de classement | depuis le 09/12 : 1) nb de saisons avec au moins un départ sur la période de classement, au moins 2 pour entrer dans la liste ; 2) à égalité, la plus grande surface brûlée ; 3) s'il reste une égalité, le code commune (ordre croissant). Avant : le nb de départs à la place du nb de saisons, et les 10 premières communes |
 | Point important | la liste est fixée **avant** la saison mesurée. Si on classe et on mesure sur les mêmes années, le chiffre est toujours flatteur (voir les écartés) |
-| Propriétaire | au SDIS 67, le service qui place les moyens fixes (guet, patrouilles) avant la saison (supposé, à confirmer, #41). Il refait la liste des 10 communes avant chaque saison et mesure la part à la fin de la saison |
+| Propriétaire | au SDIS 67, le service qui place les moyens fixes (guet, patrouilles) avant la saison (supposé, à confirmer, #41). Il refait la liste des communes régulières avant chaque saison et mesure la part à la fin de la saison |
 | Périmètre | Bas-Rhin (514 communes au COG 2026) |
 | Période | saison (1er mars au 31 octobre), comme le KPI du seuil |
 | Granularité | une commune |
@@ -31,7 +32,7 @@ Une partie par membre, sur son objectif. Le jeu d'indicateurs v0 du groupe est �
 
 Pourquoi la règle des égalités compte : sur 2020-2023, 7 communes ont au moins 2 départs, puis 29 communes en ont 1 chacune. Les 3 dernières places du top 10 se jouent entre ces 29. Sans règle, on peut trouver n'importe quelle valeur entre deux extrêmes, selon les communes qu'on prend.
 
-### Changer un paramètre : K = 10 → K = 20
+### Changer un paramètre : K = 10 → K = 20 (avec l'ancienne règle)
 
 | | K = 10 | K = 20 |
 |---|---|---|
@@ -49,7 +50,8 @@ Pourquoi la règle des égalités compte : sur 2020-2023, 7 communes ont au moin
 - **Champs :** `Département`, `Code INSEE`, `Année`, `Date de première alerte`, `Surface parcourue (m2)` (pour les égalités et le KPI secondaire). Pour le garde-fou : la surface des communes (geo.api.gouv.fr, COG 2026)
 - **Lignes utilisables :** 84 feux sur 84 dans le Bas-Rhin (code commune, date et surface remplis à 100 %). 1 doublon probable retiré (règle B3, Haguenau le 13/08/2025), donc 83 feux, dont 78 en saison. Les codes existent tous dans le COG 2026, il n'y a rien à convertir
 - **Mais** seulement 8 années renseignées sur 20 (2007, 2008, 2011, 2020, 2022 à 2025, règle P1). Les autres sont « non renseigné », jamais « 0 feu ». Et peu de feux par saison : 22 en 2020, 26 en 2022, 1 en 2023, 1 en 2024, 10 en 2025
-- **La liste classée sur 2020-2023** (49 départs en saison) : Haguenau 5, Strasbourg 4, Mertzwiller 3, Plaine 2, Kutzenhausen 2, Saulxures 2, Albé 2, puis à 1 départ : Weislingen et Wissembourg (1,5 ha chacune), Haegen (1 ha, à égalité avec Lohr, départagées par le code commune ; aucune des deux n'a de feu en 2024-2025, donc ce choix ne change pas le KPI)
+- **La liste 2027 (règle du 09/12)**, classée sur 2020-2025 : Haguenau (3 saisons, 8 départs, 12,4 ha), puis Plaine, Niederbronn-les-Bains, Mertzwiller et Kutzenhausen (2 saisons chacune). 5,3 % de la surface du département
+- **L'ancienne liste classée sur 2020-2023** (49 départs en saison) : Haguenau 5, Strasbourg 4, Mertzwiller 3, Plaine 2, Kutzenhausen 2, Saulxures 2, Albé 2, puis à 1 départ : Weislingen et Wissembourg (1,5 ha chacune), Haegen (1 ha, à égalité avec Lohr, départagées par le code commune ; aucune des deux n'a de feu en 2024-2025, donc ce choix ne change pas le KPI)
 - **Les 11 départs de 2024-2025 :** Haguenau 3 (dans la liste), et 8 hors liste : Saverne 2, Niederbronn-les-Bains, Rothbach, Wingen-sur-Moder, Wangenbourg-Engenthal, Mutzig, Obersteinbach
 - **Calcul :** `pandas`, quelques lignes. Il tournera sur la table `feux.csv` du nettoyage (#37)
 
@@ -92,7 +94,7 @@ Même méthode que tout le jeu ([journal](decisions.md), 08/12). Pour mon KPI, u
 ### Garde-fou : part du département couverte par les secteurs prioritaires
 
 - **Formule :** surface des K communes prioritaires ÷ surface du Bas-Rhin (479 427 ha)
-- **Valeur de départ :** 8,3 % (classement 2020-2023), 9,1 % sur toute la période
+- **Valeur de départ :** 4,6 % avec les communes régulières classées sur 2020-2023 (8,3 % avec l'ancien top 10, 9,1 % sur toute la période)
 - **Pourquoi lui :** il ne mesure pas les feux, il mesure le coût. Si on monte K pour faire monter le KPI, il monte aussi. Sa limite : au plus 10 %
 - **Avec lui :**
   - **volume :** le nombre de départs de la saison est toujours affiché à côté du taux
@@ -104,7 +106,7 @@ Même méthode que tout le jeu ([journal](decisions.md), 08/12). Pour mon KPI, u
 - **Par qui :** celui qui présente les résultats au SDIS (nous, ou plus tard le service qui suit le chiffre), sans mauvaise foi
 - **Comment :** classer les communes sur les mêmes années que celles où on mesure, et monter K à 20. Ou choisir les ex aequo après avoir vu les résultats
 - **Effet :** le KPI passe de 27 % à 59 %. On croit les feux très concentrés et on fige des moyens sur 20 communes, sans couvrir un seul départ de plus
-- **Garde-fou :** la surface couverte (de 8,3 % à 12,4 %, au-dessus de la limite de 10 %), la règle « classement avant la saison » et la règle des égalités écrite à l'avance
+- **Garde-fou :** la surface couverte (4,6 % avec les communes régulières ; de 8,3 % à 12,4 % avec l'ancien top 10 selon K, au-dessus de la limite de 10 %), la règle « classement avant la saison » et la règle des égalités écrite à l'avance
 - **Risque résiduel :**
   - les feux qui ne sont pas dans la BDIFF : le garde-fou ne voit pas la sous-saisie
   - un secteur prioritaire où la prévention a marché a moins de feux, puis sort du classement l'année suivante. Le chiffre baisse alors que le dispositif a fonctionné
@@ -673,7 +675,7 @@ Mise en commun des 4 fiches de ce fichier : Firas (**où** renforcer, Q1), Lawso
 | Décision du SDIS 67 (commande) | Chiffre qui la guide | Fiche |
 |---|---|---|
 | à partir de quand lancer le dispositif renforcé | taux de départs couverts à budget fixé | Lawson |
-| où placer des moyens fixes (guet, patrouilles) | part des départs dans les 10 communes prioritaires | Firas |
+| où placer des moyens fixes (guet, patrouilles) | part des départs dans les communes régulières | Firas |
 | garder le seuil régional ou prendre un seuil propre au 67 | écart de départs couverts entre le seuil propre et le seuil régional, à jours égaux | Franck |
 | sur quel levier mettre la prévention | part des départs de cause involontaire parmi les causes connues | Denis |
 
@@ -682,13 +684,13 @@ Mise en commun des 4 fiches de ce fichier : Firas (**où** renforcer, Q1), Lawso
 | Rôle | Indicateur | Valeur de départ | Période | Pourquoi ce rôle |
 |---|---|---|---|---|
 | **KPI principal** | Taux de départs couverts à budget fixé, avec les jours de renfort utilisés | 19 % (23 sur 123, 19 jours de renfort ; marge 9,5 % à 28,8 %) ; sur 9 saisons avec la règle de Q4, 15,8 % (97 sur 614, 131 jours ; marge 11,1 % à 20,8 %), Grand Est, test 2023-2025, FWI du pipeline. Se lit sur le Grand Est : le 67 seul (13 départs sur le test) est donné pour information | année entière | répond à la question centrale de la commande : le seuil de déclenchement. C'est aussi lui qui a testé H3 : non validée (#99) |
-| KPI secondaire | Part des départs dans les 10 communes prioritaires (classées avant la saison) | 27 % (3 sur 11), 67, 2024-2025, pour 8,3 % de la surface | saison mars-octobre | prépare le principal : une fois le jour décidé, où envoyer les moyens |
+| KPI secondaire | Part des départs dans les communes régulières (classées avant la saison) | 27 % (3 sur 11), 67, 2024-2025, pour 4,6 % de la surface | saison mars-octobre | prépare le principal : une fois le jour décidé, où envoyer les moyens |
 | KPI secondaire | Écart de départs couverts entre le seuil propre au 67 et le seuil régional, à jours égaux, toujours affiché avec l'écart sans 2020 et 2022 | −10 % (35 contre 39 départs sur 63, 39 et 44 jours par saison), 67, test 2017-2025 | année entière | dit si le seuil du principal vaut aussi pour le 67. Se lit avec lui : même définition d'un départ couvert, même budget |
 | KPI secondaire | Part des départs de cause involontaire parmi les causes connues | 60 % (58 sur 97), Grand Est 2006-2025 | année entière | dit sur quel levier mettre la prévention, toute l'année |
 | KPI secondaire | Feux de 1 ha ou plus couverts (jours de renfort) | 6 sur 25, Grand Est, test 2023-2025 | année entière | 10 % des feux font 85 % de la surface brûlée : ce sont eux qui coûtent |
 | Garde-fou | Jours de renfort utilisés par saison, et pour chaque règle dans le 67 | 19 jours sur 2023-2025 (6 par saison) ; dans le 67, 44 jours par saison pour le seuil régional et 40 pour le seuil propre (test 2017-2025) | année entière | mesure le coût du principal. Monte si la règle déclenche trop |
 | Garde-fou | Précision : jours de renfort avec au moins un départ | 74 % (14 jours sur 19) | année entière | baisse si on ajoute des jours peu risqués. Donne aussi les fausses alertes (5 jours sur 19) |
-| Garde-fou | Part du 67 couverte par les communes prioritaires | 8,3 %, limite 10 % | - | mesure le coût du secondaire « où ». Monte si on gonfle la liste |
+| Garde-fou | Part du 67 couverte par les communes prioritaires | 4,6 %, limite 10 % | - | mesure le coût du secondaire « où ». Monte si on gonfle la liste |
 | Garde-fou | Taux de cause renseignée | 13,2 % (97 sur 735) | année entière | sans lui, la part involontaire a l'air solide alors qu'elle porte sur 13 % des feux |
 | Garde-fou commun | Marge d'erreur de chaque KPI, à 95 % (bootstrap par jour) | Lawson 9,5 % à 28,8 % ; Firas 0 % à 50 % ; Denis 49,5 % à 69,4 % ; Franck −21 % à −2 % ([marges des KPI](../docs/analyse/marges-kpi.md)) | celle du KPI | dit si un écart entre deux règles ou deux années est plus grand que le hasard. Sans elle, 19 % et 23 % ont l'air différents |
 | Garde-fou commun | Sensibilité : la conclusion du KPI principal dans 8 variantes de calcul | 8 sur 8 battent le hasard, borne basse comprise (de × 1,3 à × 3,0) | 2017-2025 | dit si la conclusion dépend d'un choix de calcul, d'un département ou de deux étés |
@@ -734,7 +736,7 @@ Calculé le 08/12 sur la couche nettoyée (`python -m src.bruit`, #122). Résult
 |---|---|---|---|---|---|---|
 | Taux de départs couverts (règle de Q4) | KPI principal | dans la [fiche de Lawson](#référence-bruit-et-seuil-dalerte-q3-q4-séance-3) | | | | |
 | Feux de 1 ha ou plus couverts | KPI secondaire | 2020-2025 | - | **non estimable** : au moins 20 feux de 1 ha ou plus seulement en 2020 (44) et 2022 (34), deux saisons qui ne se suivent pas | pas de seuil. On lit plusieurs saisons cumulées | - |
-| Part des départs dans les 10 communes prioritaires | KPI secondaire | dans la [fiche de Firas](#référence-bruit-et-seuil-dalerte-q1) | | | | |
+| Part des départs dans les communes régulières | KPI secondaire | dans la [fiche de Firas](#référence-bruit-et-seuil-dalerte-q1) | | | | |
 | Écart de départs couverts, seuil propre contre seuil régional (67) | KPI secondaire | dans la [fiche de Franck](#référence-bruit-et-seuil-dalerte-de-lécart-q5) | | | | |
 | Part involontaire parmi les causes connues | KPI secondaire | dans la [fiche de Denis](#référence-bruit-et-seuil-dalerte-de-la-part-involontaire-séance-3) | | | | |
 | Jours de renfort par saison (règle de Q4) | garde-fou | 2017-2025 (le FWI n'a pas de trou de saisie) | non (−0,58 ; p 0,10) | 20 jours (2020 → 2021) ; 5,5 | le plafond fixe le haut à 20 : il ne peut pas déraper vers le haut. L'alerte utile est sur la ligne suivante | 2026 : 20 contre 11 en 2025 : dans le bruit |
@@ -744,7 +746,7 @@ Calculé le 08/12 sur la couche nettoyée (`python -m src.bruit`, #122). Résult
 | Taux de cause renseignée | garde-fou | dans la [fiche de Denis](#référence-bruit-et-seuil-dalerte-de-la-part-involontaire-séance-3) | | | | |
 | Nombre de départs (Grand Est) | garde-fou commun | 2020-2025 | non (−0,80 ; p 0,10) | 119 départs (2022 → 2023) ; 105 | plus de 119 départs d'écart : on vérifie la saisie (départements renseignés) avant de lire un taux de la saison | 2025 : 58 contre 55 en 2023 : dans le bruit |
 | Marge d'erreur, sensibilité, plancher de 20 | garde-fous communs | sans objet | - | ce sont des règles de lecture, pas des séries qui varient d'une saison à l'autre | - | - |
-| Part du 67 couverte par les communes prioritaires | garde-fou | sans objet | - | ne bouge que si la liste change (8,3 % aujourd'hui) | la limite de 10 % de l'objectif, fixée à l'avance : au-delà, on raccourcit la liste | - |
+| Part du 67 couverte par les communes prioritaires | garde-fou | sans objet | - | ne bouge que si la liste change (4,6 % aujourd'hui, 8,3 % avec l'ancien top 10) | la limite de 10 % de l'objectif, fixée à l'avance : au-delà, on raccourcit la liste | - |
 | Années non renseignées dans la BDIFF | contexte | 2006-2025 | oui (voir plus haut) | c'est la tendance de la saisie, la raison de l'historique 2020-2025 | pas de seuil : un contexte ne déclenche aucune décision | - |
 | Part des départs hors juin-septembre | contexte | 2020-2025 | non (−0,60 ; p 0,28) | 52,1 points (2021 → 2022) ; 43,7 | pas de seuil : contexte | 2025 : 29,3 % contre 23,6 % en 2023 : dans le bruit |
 | Part des causes connues venant des Ardennes | contexte | 2020-2025 | - | **non estimable** (mêmes saisons que la part involontaire) | pas de seuil : contexte | - |
