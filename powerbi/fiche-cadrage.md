@@ -6,8 +6,8 @@ Binôme : Lawson Robert et Denis Wilson-Bahun  Date : 20/11/2026, mise à jour l
 |---|---|
 | **Le décideur** | la direction du SDIS 67 (pompiers du Bas-Rhin) |
 | **La décision** | avant la saison 2027 (mars) : où concentrer les moyens contre les départs de feu, et à partir de quel niveau de la Météo des forêts lancer le dispositif renforcé (patrouilles, guet), avec un budget qui limite le nombre de jours |
-| **Problématique 1 · Où** | Où le SDIS 67 doit-il concentrer ses moyens, humains et financiers, contre les départs de feu ? |
-| **Problématique 2 · Quand** | À partir de quel niveau de danger le SDIS 67 doit-il lancer le dispositif renforcé, sans dépasser son budget ? |
+| **Problématique 1 · Où** | Pour la saison des feux 2027 (mars à octobre), sur quelles communes du Bas-Rhin et sur quelles causes de feu le SDIS 67 doit-il concentrer ses moyens humains et financiers, en décidant avant le 1er mars 2027 ? |
+| **Problématique 2 · Quand** | Pour la saison des feux 2027 (mars à octobre), à partir de quel niveau de danger le SDIS 67 doit-il lancer le dispositif renforcé pour couvrir le plus de départs de feu sans dépasser son budget de jours par saison, en fixant la règle avant le 1er mars 2027 ? |
 | **Question 1 · Où en est-on ?** | combien de feux, quelle surface, où et quelles années, dans le Bas-Rhin comparé au reste du Grand Est |
 | **Question 2 · Pourquoi ?** | quand partent les feux (mois, saison, niveau de danger du jour), et pour quelles causes, quand elles sont connues |
 | **Question 3 · Que fait-on ?** | quel niveau de déclenchement couvre le plus de feux pour le moins de jours sans feu ; quelles communes du 67 surveiller en priorité |
