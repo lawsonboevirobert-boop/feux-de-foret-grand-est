@@ -78,7 +78,17 @@
     },
     {
       "source": "tabCommunes",
-      "target": "kpiNbCauses",
+      "target": "kpiInvol",
+      "type": "NoFilter"
+    },
+    {
+      "source": "segAnnee",
+      "target": "tabCommunes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "segDep",
+      "target": "tabCommunes",
       "type": "NoFilter"
     }
   ]

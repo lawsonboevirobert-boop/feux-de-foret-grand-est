@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
-  "name": "kpiNbCauses",
+  "name": "kpiInvol",
   "position": {
     "x": 756,
     "y": 88,
@@ -23,12 +23,12 @@
                       "Entity": "Incendies"
                     }
                   },
-                  "Property": "Nb causes connues (texte)"
+                  "Property": "Part involontaire (causes connues) (texte)"
                 }
               },
-              "queryRef": "Incendies.Nb causes connues (texte)",
-              "nativeQueryRef": "Nb causes connues (texte)",
-              "displayName": "Causes connues"
+              "queryRef": "Incendies.Part involontaire (causes connues) (texte)",
+              "nativeQueryRef": "Part involontaire (causes connues) (texte)",
+              "displayName": "Involontaire, sur les causes connues"
             }
           ]
         }

@@ -234,7 +234,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Le seuil actuel'"
+                  "Value": "'Au niveau modéré'"
                 }
               }
             },

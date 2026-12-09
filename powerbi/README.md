@@ -109,8 +109,8 @@ Sur chaque page, la même grille (1 280 x 720, marges de 16 px, lecture en Z) :
 
 Titre : **Saison des feux 2027 : où concentrer les moyens, et quand lancer le dispositif renforcé**
 
-- deux encadrés, « Où placer les moyens fixes » à gauche et « Quand lancer le renfort » à droite : les recommandations de la réponse au SDIS (#105), dans l'ordre des deux problématiques
-- 4 chiffres, ceux de l'Où à gauche : 27,3 % des départs 2024-2025 du Bas-Rhin dans les 10 secteurs prioritaires ; 8,3 % de la surface du département ; puis ceux du Quand : 62 jours de renfort sur 69 sans aucun feu au niveau « modéré » ; 97 départs sur 614 couverts en 131 jours par la règle FWI recommandée (2017-2025). Ces mesures sont fixées sur leur périmètre (mesures « Accueil : … »)
+- deux encadrés, « Où concentrer les moyens » à gauche et « Quand lancer le renfort » à droite : les recommandations de la réponse au SDIS (#105), dans l'ordre des deux problématiques
+- 4 chiffres, ceux de l'Où à gauche : 27,3 % des départs 2024-2025 du Bas-Rhin dans les 10 secteurs prioritaires (3 sur 11, à tester en 2027) ; 8,3 % de la surface du département ; puis ceux du Quand : 62 jours de renfort sur 69 sans aucun feu au niveau « modéré » ; 97 départs sur 614 couverts en 131 jours par la règle FWI recommandée (2017-2025). Ces mesures sont fixées sur leur périmètre (mesures « Accueil : … »)
 - deux encadrés, « Contre quoi faire de la prévention » et « Ce qu'il faut pour chiffrer en euros »
 - 4 boutons vers les pages numérotées
 
@@ -132,10 +132,10 @@ Titre : **Où concentrer les moyens contre les départs de feu ?**
 
 - segments : année, département. Pas de segment de cause
 - carte : `Secteurs prioritaires 67, 2024-2025` (27,3 %, toujours sur le Bas-Rhin et 2024-2025, quels que soient les segments), « Les 10 communes reçoivent quelle part des départs ? »
-- 2 cartes : `Nb causes connues` et `Part cause connue` (97 sur 735, 13 %)
+- 2 cartes : `Part involontaire (causes connues)` (60 %, 58 sur 97) et `Part cause connue` (97 sur 735, 13 %)
 - tableau des communes du Bas-Rhin, « Quelles communes surveiller en premier en 2027 ? » : `Communes[Commune]`, `Secteur 2020-2023` (classés sur 2020-2023, mesurés en 2024-2025), `Dans la liste 2027` (la liste de la réponse au SDIS), `Feux saisis dans le Bas-Rhin`
-- barres triées, « Sur quelle cause mettre l'argent de la prévention ? » : `Nb feux` par `Causes[Cause]`
-- interactions coupées (Format > Modifier les interactions, « Aucun ») entre le graphique des causes et le tableau des communes, dans les deux sens, et des communes vers les cartes des causes : la cause ne se lit jamais par commune (`docs/qualite/regles.md`). Dans le projet, c'est `visualInteractions` dans `pages/Ou/page.json`
+- barres triées, « Sur quelle cause mettre l'argent de la prévention ? » : `Nb causes connues` par `Causes[Cause]`, pour que les 638 feux sans cause n'écrasent pas le graphique
+- interactions coupées (Format > Modifier les interactions, « Aucun ») entre le graphique des causes et le tableau des communes, dans les deux sens, et des communes vers les cartes des causes. Les segments Année et Département ne filtrent pas non plus le tableau des communes : sinon, une année avec peu de feux suffirait à relier une cause à une commune. La cause ne se lit jamais par commune (`docs/qualite/regles.md`). Dans le projet, c'est `visualInteractions` dans `pages/Ou/page.json`
 
 ### Page 3 · Quand
 

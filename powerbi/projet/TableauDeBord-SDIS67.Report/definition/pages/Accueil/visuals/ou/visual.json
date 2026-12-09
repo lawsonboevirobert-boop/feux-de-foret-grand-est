@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Où placer les moyens fixes",
+                    "value": "Où concentrer les moyens",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "13pt",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Les départs du Bas-Rhin se concentrent sur quelques communes. Pour 2027 : Haguenau, Strasbourg, Mertzwiller, Plaine, Niederbronn-les-Bains, Kutzenhausen, Saverne, Saulxures, Albé et Wangenbourg-Engenthal, soit 8,6 % de la surface du département. La liste se refait avant chaque saison, avec la même règle.",
+                    "value": "Les départs du Bas-Rhin se concentrent sur quelques communes : en 2024-2025, les 10 communes prioritaires ont reçu 27 % des départs, mais sur 11 départs seulement (3 sur 11). À tester en 2027 avec des moyens légers (patrouilles, guet mobile) : Haguenau, Strasbourg, Mertzwiller, Plaine, Niederbronn-les-Bains, Kutzenhausen, Saverne, Saulxures, Albé et Wangenbourg-Engenthal, soit 8,6 % de la surface du département. La liste se refait avant chaque saison, avec la même règle.",
                     "textStyle": {
                       "fontWeight": "normal",
                       "fontSize": "10.5pt",

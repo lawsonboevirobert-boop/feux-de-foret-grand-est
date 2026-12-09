@@ -11,7 +11,7 @@ let
         {"seuil", type number}, {"jours", Int64.Type}, {"departs", Int64.Type}, {"couverts", Int64.Type}}, "en-US"),
     Budget20 = Table.SelectRows(Types, each [budget] = 20),
     Colonnes = Table.RemoveColumns(Budget20, {"budget"}),
-    // l'ordre des règles dans les visuels : de la règle actuelle (seuil fixe) à la règle recommandée
+    // l'ordre des règles dans les visuels : du seuil fixe à la règle recommandée
     Ordre = Table.AddColumn(Colonnes, "Ordre règle", each
         if [regle] = "seuil fixe" then 1
         else if [regle] = "seuil recalé chaque saison" then 2

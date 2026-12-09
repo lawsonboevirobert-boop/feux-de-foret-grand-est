@@ -41,12 +41,12 @@
                       "Entity": "Incendies"
                     }
                   },
-                  "Property": "Nb feux"
+                  "Property": "Nb causes connues"
                 }
               },
-              "queryRef": "Incendies.Nb feux",
-              "nativeQueryRef": "Nb feux",
-              "displayName": "Feux saisis"
+              "queryRef": "Incendies.Nb causes connues",
+              "nativeQueryRef": "Nb causes connues",
+              "displayName": "Feux de cause connue"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "Incendies"
                   }
                 },
-                "Property": "Nb feux"
+                "Property": "Nb causes connues"
               }
             },
             "direction": "Descending"
@@ -213,7 +213,7 @@
                               "Entity": "Incendies"
                             }
                           },
-                          "Property": "Nb feux"
+                          "Property": "Nb causes connues"
                         }
                       },
                       "FillRule": {
@@ -382,7 +382,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sur quelle cause mettre l''argent de la prévention ?'"
+                  "Value": "'Sur quelle cause mettre l''argent de la prévention ? (97 causes connues)'"
                 }
               }
             },
