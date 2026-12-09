@@ -1,6 +1,6 @@
 # Guide du projet
 
-À lire en premier, ou à donner à quelqu'un qui arrive. État au 06/12/2026. Si une ligne n'est plus vraie, on la corrige dans une PR.
+À lire en premier, ou à donner à quelqu'un qui arrive. État au 09/12/2026, à la veille du rendu. Si une ligne n'est plus vraie, on la corrige dans une PR.
 
 ## 1. Le projet en bref
 
@@ -26,10 +26,10 @@ Le cours a deux UE avec la même prof (Marine Prost) :
 
 | Membre | GitHub | Rôle | Ce qu'il peut prendre maintenant |
 |---|---|---|---|
-| Lawson Robert | @lawsonboevirobert-boop | chef de projet + sources | faire fusionner le Power BI réorganisé en Où / Quand (#144) ; préparer le rendu du 11/12 (réponse au SDIS et dossier `kpi/`) |
-| Denis Wilson-Bahun | @wilsonDenis | qualité et conformité (RGPD) | relire et approuver le Power BI (#144), RGPD compris ; relire une dernière fois la réponse au SDIS avant l'envoi |
-| Franck Kevin Tambou | @FranckTambou | pipeline et modèle | relire une dernière fois le dossier `kpi/` et les chiffres du Power BI (#144) |
-| Firas (firas.ja) | @firasjaouahdoups3-glitch | renfort pipeline, depuis le 18/11 | relire une dernière fois le dossier `kpi/` ; ses parties sont fusionnées (#139, #140, #141) |
+| Lawson Robert | @lawsonboevirobert-boop | chef de projet + sources | demander à la prof la forme du rendu (S6, 10/12) et rendre le 11/12 ; régénérer la clé EWDS |
+| Denis Wilson-Bahun | @wilsonDenis | qualité et conformité (RGPD) | fait : sa partie relue sur `main`, la limite RGPD entre les pages Où et Annexe écrite (#157) |
+| Franck Kevin Tambou | @FranckTambou | pipeline et modèle | relire une dernière fois le dossier `kpi/` et les chiffres du Power BI ; le modèle est relu (#156) |
+| Firas (firas.ja) | @firasjaouahdoups3-glitch | renfort pipeline, depuis le 18/11 | valider les chiffres des communes régulières dans sa fiche Q1 (#156) et relire une dernière fois le dossier `kpi/` |
 
 Les objectifs et fiches indicateurs de chacun sont dans `kpi/`, écrits et commités par leur auteur. Le journal et le glossaire du dossier KPI sont fusionnés (#123). Séances 3 et 4 : bruit et seuil d'alerte, plan d'attribution, classement et ROI sont fusionnés (#124 à #141). La ligne « Propriétaire » est faite pour les quatre fiches.
 
@@ -66,7 +66,7 @@ Détail dans `docs/analyse/analyse-globale.md`.
 
 | | Question | Hypothèse | Chiffrée ? |
 |---|---|---|---|
-| Q1 / H1 | Où et quand partent les feux dans le 67 ? | ils se concentrent sur une minorité de communes ou massifs | oui (fiche de Firas) : 27 % des départs dans 10 communes en 2024-2025, à mesurer sur 2026-2027 |
+| Q1 / H1 | Où et quand partent les feux dans le 67 ? | ils se concentrent sur une minorité de communes ou massifs | oui (fiche de Firas) : les communes où les départs reviennent (au moins 2 saisons depuis 2020) ont reçu 27 % des départs 2024-2025 (3 sur 11) pour 4,6 % de la surface ; à mesurer sur 2026-2027 (#156) |
 | Q2 / H2 | Quelle part des feux a une cause humaine ? | une partie a une cause humaine | oui (fiche de Denis) : la cause involontaire fait 57 % à 63 % des causes connues |
 | Q3 / H3 | Le type de jour, l'historique du secteur et la part de résineux aident-ils à prévoir les départs, en plus de l'indice ? | une règle qui les combine avec l'indice couvre au moins 20 % de départs en plus, à jours de renfort égaux | oui : non validée (#99) |
 | Q4 / H4 | Pour chaque seuil : jours de renfort, départs couverts, fausses alertes, feux manqués, coût ? | le budget ne couvre qu'une partie des jours à risque | limite tant que le SDIS n'a pas donné son budget (#41) ; la règle qui le tient : #103 |
@@ -103,9 +103,10 @@ Données :
 Travail :
 - `kpi/` : les 4 fiches, le jeu v0, les objectifs retenus et le diagnostic sont faits (#95), ainsi que les marges d'erreur (#115). Les décisions et le glossaire (partie H) sont fusionnés (#123). Les parties D à G (bruit et seuil d'alerte, attribution, classement, ROI) et la correction des doublons sont fusionnées (#124 à #141). Le sommaire `kpi/README.md` renvoie chaque partie de la consigne à son fichier
 - le nettoyage (#37) et la table commune → maille (#89) sont faits
-- le modèle en étoile est fait (#90) ; le Power BI le lit (#108). Ses pages suivent les deux problématiques, Où puis Quand, avec la règle recommandée : vérifié dans Power BI Desktop, en relecture (#144)
+- le modèle est fait (#90) : une constellation, deux tables de faits avec des dimensions en flocon (#156). Le Power BI le lit (#108) et a 8 pages : Accueil, Contexte, Où, Quand, Détails, France, Réponses 2027, Annexe (#144, #148, #151, #153, #156). Tout est fusionné et vérifié dans Power BI Desktop. Limite RGPD connue entre Où et Annexe, acceptée pour le rendu (#157)
 - H3 est testée et n'est pas validée (#99) ; la règle de Q4 qui tient le budget est faite (#103)
-- la réponse au SDIS du 11/12 : fusionnée, dans l'ordre des deux problématiques, Où puis Quand (#142). À relire une dernière fois avant l'envoi
+- la réponse au SDIS du 11/12 : fusionnée (#142), puis revue après les retours de la prof du 09/12 : recommandations dans l'ordre de la matrice impact / effort, communes classées sur la régularité, surface par cause (#156)
+- les données manquantes sont classées en MCAR, MAR ou MNAR dans `docs/qualite/regles.md` (#155)
 - l'exo 3 partie A de Franck est faite (#80)
 
 À trancher en groupe :
@@ -129,9 +130,9 @@ Travail :
 | fin de semaine | | premier squelette du pipeline + tests (V1) | fait : récupération, qualité et nettoyage de toutes les sources |
 | décembre | UE01.B S3, FOAD, S4 | bruit et seuil d'alerte, plan d'attribution, classement, ROI | fait : tout est fusionné (#123 à #141) |
 | mar 8/12 | UE01.A S4 | | |
-| mer 9/12 | UE01.A S5 + FOAD 2 | modèle en étoile historisé et testé | fait (#90) ; Power BI branché dessus (#108), pages Où / Quand en relecture (#144) |
-| jeu 10/12 | UE01.A S6 | finalisation | |
-| ven 11/12 | | réponse au SDIS, et rendu du dossier `kpi/` à 23h59 | réponse fusionnée (#142) ; dossier KPI fusionné |
+| mer 9/12 | UE01.A S5 + FOAD 2 | modèle en étoile historisé et testé | fait (#90) ; Power BI complet, 8 pages (#144 à #156) ; retours de la prof intégrés (#156) |
+| jeu 10/12 | UE01.A S6 | finalisation | demander à la prof la forme du rendu |
+| ven 11/12 | | réponse au SDIS, et rendu du dossier `kpi/` à 23h59 | prêt : réponse revue (#156), dossier KPI fusionné |
 
 UE01.B, ce que chacun doit rendre dans `kpi/` :
 1. en binôme, le diagnostic : stratégie, enjeu, objectif, action, chacun marqué établi ou supposé, plus une hypothèse stratégique et son verdict
@@ -149,6 +150,7 @@ UE01.B, ce que chacun doit rendre dans `kpi/` :
 | `docs/sources/` | une fiche par source, l'inventaire, la matrice |
 | `docs/qualite/regles.md` | les règles de qualité et le RGPD |
 | `docs/qualite/rapport-qualite.md` | ce que nos chiffres peuvent affirmer ou pas (#49) |
+| `docs/reponse-sdis.md` | la réponse au SDIS 67 : nos recommandations pour 2027 |
 | `docs/decisions.md` | le journal des décisions |
 | `docs/glossaire.md` | les définitions complètes |
 | `docs/organisation/repartition-taches.md` | la répartition des tickets |
@@ -163,7 +165,7 @@ UE01.B, ce que chacun doit rendre dans `kpi/` :
 | `docs/analyse/budget-jours-q4.md` | Q4 : la règle qui tient le budget de jours (#103) |
 | `docs/analyse/comparaison-annees.md` | les années 2006-2026 source par source, le lien entre le FWI et les feux des SIS, et 2026 |
 | `src/h3/`, `src/q4/` | le code de ces deux tests |
-| `powerbi/` | le tableau de bord du SDIS 67 (#83) |
+| `powerbi/` | le tableau de bord du SDIS 67 (#83) ; `powerbi/README.md` décrit les 8 pages et les chiffres à retrouver |
 | `kpi/` | le dossier évalué de l'UE01.B ; `kpi/README.md` dit où est chaque partie de la consigne |
 | `CONTRIBUTING.md` | comment on travaille sur le dépôt (#68) |
 
