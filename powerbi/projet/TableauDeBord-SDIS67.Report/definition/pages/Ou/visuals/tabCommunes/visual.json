@@ -103,7 +103,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "258D"
+                  "Value": "170D"
                 }
               }
             }
@@ -117,7 +117,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "129D"
+                  "Value": "100D"
                 }
               }
             }
@@ -131,7 +131,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "129D"
+                  "Value": "80D"
                 }
               }
             }
@@ -145,7 +145,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "120D"
                 }
               }
             }

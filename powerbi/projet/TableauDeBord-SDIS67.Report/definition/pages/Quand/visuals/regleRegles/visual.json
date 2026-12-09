@@ -43,7 +43,7 @@
               },
               "queryRef": "RegleResultats.Départs couverts",
               "nativeQueryRef": "Départs couverts",
-              "displayName": "Départs couverts"
+              "displayName": "Couverts"
             },
             {
               "field": {
@@ -58,7 +58,7 @@
               },
               "queryRef": "RegleResultats.Part couverte",
               "nativeQueryRef": "Part couverte",
-              "displayName": "Part couverte"
+              "displayName": "Part"
             },
             {
               "field": {
@@ -88,7 +88,7 @@
               },
               "queryRef": "RegleResultats.Jours au plus par saison",
               "nativeQueryRef": "Jours au plus par saison",
-              "displayName": "Jours au plus en une saison"
+              "displayName": "Max par saison"
             },
             {
               "field": {
@@ -103,7 +103,7 @@
               },
               "queryRef": "RegleResultats.Saisons au-dessus du budget",
               "nativeQueryRef": "Saisons au-dessus du budget",
-              "displayName": "Saisons au-dessus de 20 jours"
+              "displayName": "Saisons > 20 j"
             }
           ]
         }
@@ -134,7 +134,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "150D"
+                  "Value": "170D"
                 }
               }
             }
@@ -148,7 +148,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "64D"
+                  "Value": "60D"
                 }
               }
             }
@@ -162,7 +162,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "60D"
+                  "Value": "52D"
                 }
               }
             }
@@ -176,7 +176,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "50D"
+                  "Value": "44D"
                 }
               }
             }
@@ -190,7 +190,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "70D"
+                  "Value": "64D"
                 }
               }
             }
@@ -204,7 +204,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "80D"
+                  "Value": "64D"
                 }
               }
             }
@@ -247,6 +247,13 @@
               }
             },
             "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "wordWrap": {
               "expr": {
                 "Literal": {
                   "Value": "true"
