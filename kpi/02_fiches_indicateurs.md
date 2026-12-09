@@ -17,7 +17,7 @@ Une partie par membre, sur son objectif. Le jeu d'indicateurs v0 du groupe est �
 
 | | |
 |---|---|
-| Numérateur | nb de départs de feu de la saison, dans le Bas-Rhin, dont la commune est dans la liste des K communes prioritaires |
+| Numérateur | nb de départs de feu de la saison, dans le Bas-Rhin, dont la commune est dans la liste des communes régulières, faite avant la saison |
 | Dénominateur | nb de départs de feu de la saison dans le Bas-Rhin |
 | Unité | % |
 | Paramètres | le nombre minimum de saisons avec un départ (2 depuis le 09/12 ; avant, K = 10 communes) ; la période qui sert à classer (2020-2023 pour la valeur de départ, 2020-2025 pour 2027) ; l'unité de secteur (commune, ou plus tard maille FWI ou massif) ; ce qu'on appelle un départ (tous les feux de la BDIFF, ou seulement ceux de 1 ha ou plus) |
@@ -30,7 +30,7 @@ Une partie par membre, sur son objectif. Le jeu d'indicateurs v0 du groupe est �
 | Granularité | une commune |
 | Fréquence | une fois par saison. La liste est revue avant chaque saison |
 
-Pourquoi la règle des égalités compte : sur 2020-2023, 7 communes ont au moins 2 départs, puis 29 communes en ont 1 chacune. Les 3 dernières places du top 10 se jouent entre ces 29. Sans règle, on peut trouver n'importe quelle valeur entre deux extrêmes, selon les communes qu'on prend.
+Pourquoi la règle des égalités comptait : avec l'ancien top 10, sur 2020-2023, 7 communes avaient au moins 2 départs, puis 29 communes en avaient 1 chacune. Les 3 dernières places se jouaient entre ces 29 : sans règle, on pouvait trouver n'importe quelle valeur entre deux extrêmes. Avec la règle du 09/12, toutes les communes qui ont au moins 2 saisons entrent dans la liste. Les égalités ne changent plus qui est dedans, seulement l'ordre : sur 2020-2023, les 4 communes ont 2 saisons chacune et la surface brûlée les range.
 
 ### Changer un paramètre : K = 10 → K = 20 (avec l'ancienne règle)
 
@@ -62,7 +62,7 @@ Pourquoi la règle des égalités compte : sur 2020-2023, 7 communes ont au moin
 | tous les départs de feu | les feux saisis dans la BDIFF | sous-saisie : 12 années vides dans le 67, alors que les SIS comptent des centaines d'interventions feux de végétation par an. Si la saisie est meilleure dans certaines forêts (domaniales, ONF), elles ressortent en tête | **surestime** la concentration |
 | un secteur (massif, zone d'intervention) | la commune | une grande commune boisée (Haguenau, 18 000 ha de forêt autour) a plus de feux juste parce qu'elle est grande | **surestime** l'intérêt des grandes communes. D'où le garde-fou en surface |
 | le lieu du départ | la commune de la fiche | un feu en lisière peut être noté dans la commune voisine (Haguenau / Mertzwiller) | flou, dans les deux sens |
-| une commune à risque | une commune classée avec 1 seul départ, départagée par la surface | un seul gros feu suffit à faire entrer une commune (Weislingen, Wissembourg, Haegen : 1 feu chacune) | **surestime** le risque de ces communes |
+| une commune à risque | une commune avec des départs sur au moins 2 saisons | deux tout petits feux sur deux saisons suffisent à faire entrer une commune (Kutzenhausen : 0,05 ha brûlé en tout ; Mertzwiller : 0,11 ha) | **surestime** le risque de ces communes |
 
 ### RACER
 
@@ -93,7 +93,7 @@ Même méthode que tout le jeu ([journal](decisions.md), 08/12). Pour mon KPI, u
 
 ### Garde-fou : part du département couverte par les secteurs prioritaires
 
-- **Formule :** surface des K communes prioritaires ÷ surface du Bas-Rhin (479 427 ha)
+- **Formule :** surface des communes régulières ÷ surface du Bas-Rhin (479 427 ha)
 - **Valeur de départ :** 4,6 % avec les communes régulières classées sur 2020-2023 (8,3 % avec l'ancien top 10, 9,1 % sur toute la période)
 - **Pourquoi lui :** il ne mesure pas les feux, il mesure le coût. Si on monte K pour faire monter le KPI, il monte aussi. Sa limite : au plus 10 %
 - **Avec lui :**
@@ -104,8 +104,8 @@ Même méthode que tout le jeu ([journal](decisions.md), 08/12). Pour mon KPI, u
 ### Détournement (K4)
 
 - **Par qui :** celui qui présente les résultats au SDIS (nous, ou plus tard le service qui suit le chiffre), sans mauvaise foi
-- **Comment :** classer les communes sur les mêmes années que celles où on mesure, et monter K à 20. Ou choisir les ex aequo après avoir vu les résultats
-- **Effet :** le KPI passe de 27 % à 59 %. On croit les feux très concentrés et on fige des moyens sur 20 communes, sans couvrir un seul départ de plus
+- **Comment :** classer les communes sur les mêmes années que celles où on mesure, et baisser le minimum à 1 saison
+- **Effet :** le KPI passe de 27 % à 100 % (les 60 départs de 2020-2025 tombent dans la liste, puisque la liste est faite avec eux). On croit les feux très concentrés et on fige des moyens sur 42 communes, 18,6 % du département. Avec l'ancien top 10, la même triche (monter K à 20) donnait 59 %, sans couvrir un seul départ de plus
 - **Garde-fou :** la surface couverte (4,6 % avec les communes régulières ; de 8,3 % à 12,4 % avec l'ancien top 10 selon K, au-dessus de la limite de 10 %), la règle « classement avant la saison » et la règle des égalités écrite à l'avance
 - **Risque résiduel :**
   - les feux qui ne sont pas dans la BDIFF : le garde-fou ne voit pas la sous-saisie
