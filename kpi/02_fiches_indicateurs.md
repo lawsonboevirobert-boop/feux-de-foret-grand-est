@@ -248,6 +248,34 @@ Lien avec les autres fiches : Firas dit **où** renforcer, Lawson **quand**, cel
 
 Chiffres recalculés le 21/11/2026 sur `feux.csv` (735 feux, sans le doublon de Haguenau, qui n'a pas de cause).
 
+### Référence, bruit et seuil d'alerte de la part involontaire (séance 3)
+
+La méthode, commune à tout le jeu, est dans le [journal](decisions.md) (08/12). Une saison est lisible pour ce KPI si elle a au moins 20 causes connues (plancher du jeu), ce qui est plus dur à atteindre que 20 départs.
+
+Saison par saison, Grand Est, sur `feux.csv` (`python -m src.bruit`, détail dans [`series.csv`](../docs/analyse/bruit/series.csv)) :
+
+| Saison | Départs | Causes connues (taux de cause renseignée) | Involontaire | Lisible |
+|---|---|---|---|---|
+| 2020 | 175 | 10 (5,7 %) | 5 sur 10 | non (10 causes) |
+| 2021 | 70 | 7 (10,0 %) | 7 sur 7 | non (7 causes) |
+| 2022 | 174 | 22 (12,6 %) | 15 sur 22 (68,2 %) | oui |
+| 2023 | 55 | 8 (14,5 %) | 4 sur 8 | non (8 causes) |
+| 2024 | 10 | 2 (20,0 %) | 1 sur 2 | non (10 départs, 2 causes) |
+| 2025 | 58 | 24 (41,4 %) | 13 sur 24 (54,2 %) | oui |
+| 2006-2025 cumulé | 735 | 97 (13,2 %) | **58 sur 97 (59,8 %)**, marge 49,5 % à 69,4 % | |
+
+- **Référence :** le cumul 2006-2025, 60 % (58 sur 97). Une saison seule ne sert pas de référence : seules 2022 et 2025 sont lisibles, et elles ne se suivent pas
+- **Historique retenu :** tout 2006-2025, cumulé. Couper à 2020-2025 comme les autres indicateurs ne laisserait que 73 causes, et toujours aucune paire de saisons lisibles qui se suivent
+- **Bruit : non estimable.** La méthode du jeu demande au moins 3 variations entre saisons lisibles qui se suivent ; on n'en a aucune. La seule mesure du hasard est la marge d'erreur (49,5 % à 69,4 %)
+- **Seuil d'alerte du KPI :** pas de seuil sur la part elle-même. On la lit sur le cumul, et elle ne se relit qu'à la publication d'une nouvelle saison de la BDIFF
+
+**Le garde-fou, le taux de cause renseignée, a une tendance.** Il monte à chaque saison lisible en départs : 5,7 %, 10,0 %, 12,6 %, 14,5 %, puis 41,4 % en 2025. Il n'y a donc pas de période stable, ni de bruit au sens du cours.
+
+- **Règle fixée ici :** deux années dont le taux de cause renseignée diffère de plus de 4,3 points (la plus forte variation de 2020 à 2023) ne se comparent pas sur la part involontaire : la différence peut venir de la saisie et pas des causes
+- **Dernière lecture : alerte en 2025.** Le taux passe de 14,5 % (2023) à 41,4 % : 2025 apporte à elle seule 24 des 97 causes connues
+- **Ce que l'alerte change :** on refait le KPI sans 2025. On trouve 61,6 % (45 sur 73) contre 59,8 % avec. La cause involontaire reste la première et au-dessus de 50 % : **la décision de Q2 ne change pas**
+- **Ce qu'on surveille ensuite :** si la saisie des causes reste à ce niveau, les saisons à venir deviendront lisibles une par une, et le bruit deviendra estimable. Il faudra alors relire la référence sur les seules saisons à taux de cause comparable
+
 ## Lawson : à partir de quand renforcer (Q3, Q4)
 
 Explication complète pour l'équipe : [le seuil et le KPI](../docs/analyse/seuil-et-kpi.md) (#56).
@@ -256,16 +284,8 @@ Explication complète pour l'équipe : [le seuil et le KPI](../docs/analyse/seui
 
 - **Questions :** Q4 : pour chaque seuil, combien de jours de renfort, de départs couverts, de fausses alertes ? Q3 : une règle qui ajoute à l'indice le type de jour, l'historique du secteur et la part de résineux fait-elle mieux que l'indice seul ? Hypothèse H3 : la règle combinée couvre au moins 20 % de départs en plus que l'indice seul, à jours de renfort égaux
 - **Décision du SDIS :** à partir de quand lancer le dispositif renforcé (patrouilles, guet), avec un budget qui limite le nombre de jours
-- **Action :** choisir les jours de renfort avec une règle calée sur les données, au lieu d'un niveau fixe de la Météo des forêts
 - **Objectif :** avec le même nombre de jours de renfort, couvrir plus de départs de feu
-- **Objectif SMART :** d'ici le rendu du 11 décembre 2026, montrer sur les années de test 2023-2025, dans le Grand Est, qu'une règle de déclenchement calée sur 2017-2022 couvre au moins 23 % des départs de feu (28 sur 123), sans utiliser plus de jours de renfort que le FWI seul (19 jours sur les 3 saisons)
-  - valeur de départ : **19 %** (23 départs sur 123), avec le FWI seul du pipeline (pondéré par la forêt, #91) calé sur 2017-2022 : 19 jours de renfort sur les 3 saisons de test, soit 6 par saison. Recalée le 25/11 (relecture de Firas sur #94) : l'ancien calcul, sur toutes les mailles du rectangle, donnait 21 % (26 sur 123) avec 25 jours
-  - pourquoi 23 % : 23 départs + 20 %, le gain que teste H3, soit au moins 28 départs couverts sur 123 avec 19 jours au plus
-  - **marge d'erreur de la valeur de départ : de 9,5 % à 28,8 %** (à 95 %, en tirant 10 000 fois des jours entiers, car les départs d'un même jour ne sont pas indépendants ; 12,8 % à 26,5 % avec l'intervalle de Wilson). L'objectif de 23 % est dans la marge : sur 3 saisons et 123 départs, un gain de 5 départs ne se distingue pas du hasard. Il faut plus de saisons pour prouver un gain de cette taille ([marges des KPI](../docs/analyse/marges-kpi.md), #114)
-  - **résultat du test (25/11, #99) : objectif non atteint.** La règle combinée couvre 66 départs, mais avec 105 jours de renfort ; à jours égaux, 24 départs contre 23. H3 n'est pas validée : on recommande le FWI seul ([test de H3](../docs/analyse/test-h3.md))
-  - si H3 est réfutée, on recommande le FWI seul avec un plafond de jours, qui fait déjà mieux qu'un seuil fixe de la Météo des forêts
-  - pourquoi le Grand Est et pas le 67 seul : le 67 n'a que 13 départs saisis sur 2023-2025. Le résultat se jouerait à un ou deux feux. Le 67 est donné pour information
-  - pourquoi pas un objectif sur la saison 2027 : la BDIFF 2027 ne sera publiée qu'en 2028. La saison 2027 sert au suivi, pas à la preuve
+- **Les trois formulations, l'objectif SMART, la valeur de départ et sa marge, le résultat du test :** dans [diagnostic et objectifs](01_diagnostic_objectifs.md), partie 2, Lawson. En bref : objectif non atteint, H3 non validée (#99), objectif clos le 07/12. On recommande la règle de Q4 (FWI seul, plafond de 20 jours), avec un objectif v1 sur la saison 2026 (point 6)
 
 Ce que disent les données (diagnostic) :
 - établi : dans le 67, de juin 2024 à août 2026 (les 335 jours où le FWI existe aussi), la Météo des forêts a donné 285 jours « faible », 44 « modéré », 6 « élevé », jamais « très élevé ». Un seuil à « élevé » ne déclenche presque jamais
@@ -387,11 +407,9 @@ On est fin 2027, le SDIS a mal réglé son dispositif renforcé à cause de cet 
 | Précision (jours de renfort avec au moins un départ) | garde-fou | baisse si on ajoute des jours peu risqués. Dit aussi le nombre de fausses alertes |
 | Surface brûlée des départs couverts (part et surface moyenne) | garde-fou | un départ couvert n'est pas un départ éteint plus tôt : dit si le renfort limite vraiment les dégâts |
 | Nombre de départs de la période, années non renseignées, part des départs hors juin-septembre (43 %) | contexte | dit si le taux est lisible, ne guide pas l'action |
-| Les 20 jours de FWI le plus haut de chaque saison, choisis après coup (32 % sur le test, 39 sur 123, mais 60 jours) | écarté | il faut connaître toute la saison pour les choisir. C'est un plafond théorique, pas une règle applicable |
-| Nombre de jours en niveau « modéré » ou plus de la Météo des forêts | écarté | dépend surtout de la météo de l'année. S'il double, personne ne fait rien de différent : métrique de vanité |
-| Taux de départs couverts dans le 67 seul | écarté comme KPI | 13 départs sur 3 saisons : il se joue à un feu. Donné pour information |
+| Les 20 jours de FWI le plus haut choisis après coup ; les jours « modéré » ou plus de la Météo des forêts ; le taux du 67 seul | écartés | raisons dans les [écartés du jeu](#écartés) |
 
-### Référence, bruit et seuil d'alerte (séance 3, 08/12)
+### Référence, bruit et seuil d'alerte (Q3, Q4, séance 3)
 
 La méthode, commune à tout le jeu, est dans le [journal](decisions.md) (08/12). Pour ce KPI :
 
@@ -408,7 +426,7 @@ La méthode, commune à tout le jeu, est dans le [journal](decisions.md) (08/12)
 | 2025 | 11 sur 58 | 11 | 19,0 % | oui |
 | 2017-2025 cumulé | 97 sur 614 | 131 | **15,8 %** (marge 11,1 % à 20,8 %) | |
 
-- **Historique retenu :** 2020-2025. Avant 2020, la BDIFF n'a des feux saisis que dans 1 à 5 départements par an : une variation y mesure la saisie, pas la règle
+- **Historique retenu :** 2020-2025, à cause de la saisie de la BDIFF avant 2020 (raison dans le [journal](decisions.md), 08/12)
 - **Tendance :** aucune qui se mesure (corrélation de rang de 0,60 avec l'année sur les 5 saisons lisibles, valeur p de 0,28)
 - **Bruit :** la plus forte variation d'une saison lisible à la suivante est de **24,7 points** (0 % en 2021, 24,7 % en 2022). La variation médiane est de 12,6 points. Ce qui fait le bruit, c'est d'abord l'été : en 2021 et en 2024, le FWI n'a jamais dépassé le seuil recalé, donc 0 jour de renfort et 0 % quelle que soit la qualité de la règle
 - **Seuil d'alerte :** une saison qui s'écarte de **plus de 25 points** de la dernière saison lisible. La dernière lecture est dans le bruit : 19,0 % en 2025 contre 30,9 % en 2023, soit 11,9 points de moins
@@ -664,11 +682,7 @@ Mise en commun des 4 fiches de ce fichier : Firas (**où** renforcer, Q1), Lawso
 
 ### Référence, bruit et seuil d'alerte de chaque indicateur (séance 3)
 
-Calculé le 08/12 sur la couche nettoyée (`python -m src.bruit`, #122). Résultats dans [`docs/analyse/bruit/`](../docs/analyse/bruit/) : `series.csv` (chaque indicateur saison par saison), `bruit.csv` (une ligne par indicateur), `blocs.csv`. La méthode est dans le [journal](decisions.md) (08/12) :
-- la référence est la dernière saison lisible ;
-- le bruit est la plus forte variation entre deux saisons lisibles qui se suivent ;
-- le seuil d'alerte est placé au-delà ;
-- en dessous de 3 variations, le bruit est « non estimable ».
+Calculé le 08/12 sur la couche nettoyée (`python -m src.bruit`, #122). Résultats dans [`docs/analyse/bruit/`](../docs/analyse/bruit/) : `series.csv` (chaque indicateur saison par saison), `bruit.csv` (une ligne par indicateur), `blocs.csv`. La méthode (référence, historique, bruit, seuil d'alerte, « non estimable ») est dans le [journal](decisions.md) (08/12).
 
 **Avant le bruit, la tendance.** Deux séries longues, de 2006 à 2025 :
 
@@ -677,16 +691,16 @@ Calculé le 08/12 sur la couche nettoyée (`python -m src.bruit`, #122). Résult
 
 | Indicateur | Rôle | Historique retenu | Tendance | Bruit (plus forte variation ; médiane) | Seuil d'alerte et décision liée | Dernière lecture |
 |---|---|---|---|---|---|---|
-| Taux de départs couverts (règle de Q4) | KPI principal | 2020-2025, 5 saisons lisibles | non (0,60 ; p 0,28) | 24,7 points (2021 → 2022) ; 12,6 | plus de 25 points d'écart avec la dernière saison lisible : on cherche l'explication avant de recaler le seuil. Détail et objectif dans la [fiche de Lawson](#référence-bruit-et-seuil-dalerte-séance-3-0812) | 2025 : 19,0 % contre 30,9 % en 2023 : dans le bruit |
+| Taux de départs couverts (règle de Q4) | KPI principal | dans la [fiche de Lawson](#référence-bruit-et-seuil-dalerte-q3-q4-séance-3) | | | | |
 | Feux de 1 ha ou plus couverts | KPI secondaire | 2020-2025 | - | **non estimable** : au moins 20 feux de 1 ha ou plus seulement en 2020 (44) et 2022 (34), deux saisons qui ne se suivent pas | pas de seuil. On lit plusieurs saisons cumulées | - |
 | Part des départs dans les 10 communes prioritaires | KPI secondaire | dans la [fiche de Firas](#référence-bruit-et-seuil-dalerte-q1) | | | | |
 | Écart de départs couverts, seuil propre contre seuil régional (67) | KPI secondaire | dans la [fiche de Franck](#référence-bruit-et-seuil-dalerte-de-lécart-q5) | | | | |
-| Part involontaire parmi les causes connues | KPI secondaire | 2020-2025 | - | **non estimable** : au moins 20 causes connues seulement en 2022 (22) et 2025 (24) | pas de seuil. On lit 2006-2025 cumulé, toujours avec le taux de cause renseignée (ligne plus bas) | - |
+| Part involontaire parmi les causes connues | KPI secondaire | dans la [fiche de Denis](#référence-bruit-et-seuil-dalerte-de-la-part-involontaire-séance-3) | | | | |
 | Jours de renfort par saison (règle de Q4) | garde-fou | 2017-2025 (le FWI n'a pas de trou de saisie) | non (−0,58 ; p 0,10) | 20 jours (2020 → 2021) ; 5,5 | le plafond fixe le haut à 20 : il ne peut pas déraper vers le haut. L'alerte utile est sur la ligne suivante | 2026 : 20 contre 11 en 2025 : dans le bruit |
 | Jours au-dessus du seuil recalé, avant le plafond | garde-fou | 2017-2025 | non (−0,54 ; p 0,13) | 67 jours (2020 → 2021) ; 23,5 | plus de 67 jours d'écart avec la saison précédente : le budget de 20 jours ne correspond plus à la saison, on en reparle avec le SDIS avant la suivante | 2026 (mars à août) : 60 contre 11 : dans le bruit, mais le plafond a coupé 40 jours |
 | Jours de renfort dans le 67 : seuil propre moins seuil régional | garde-fou | dans la [fiche de Franck](#référence-bruit-et-seuil-dalerte-de-lécart-q5) | | | | |
 | Précision (jours de renfort avec au moins un départ) | garde-fou | 2020-2025 | - | **non estimable** : 20 jours de renfort seulement en 2020, 2022 et 2023, une seule paire de saisons qui se suivent. Sur 2017-2025, la précision monte avec la saisie (voir plus haut) | pas de seuil. Lue sur plusieurs saisons cumulées : 74 % (14 jours sur 19) sur 2023-2025 avec le FWI seul | - |
-| Taux de cause renseignée | garde-fou | 2020-2025 | **oui** : chaque saison lisible au-dessus de la précédente (5,7 %, 10,0 %, 12,6 %, 14,5 %, 41,4 %) | pas de période stable, donc pas de bruit au sens du cours. Pour information, 4,3 points au plus de 2020 à 2023 | règle fixée ici : deux années dont le taux de cause renseignée diffère de plus de 4,3 points ne se comparent pas sur la part involontaire | **2025 : 41,4 % contre 14,5 % en 2023 : alerte.** 2025 pèse 24 des 97 causes connues. Sans 2025, la part involontaire vaut 61,6 % (45 sur 73), contre 59,8 % avec : la décision de Q2 ne change pas (à reprendre par Denis dans sa fiche) |
+| Taux de cause renseignée | garde-fou | dans la [fiche de Denis](#référence-bruit-et-seuil-dalerte-de-la-part-involontaire-séance-3) | | | | |
 | Nombre de départs (Grand Est) | garde-fou commun | 2020-2025 | non (−0,80 ; p 0,10) | 119 départs (2022 → 2023) ; 105 | plus de 119 départs d'écart : on vérifie la saisie (départements renseignés) avant de lire un taux de la saison | 2025 : 58 contre 55 en 2023 : dans le bruit |
 | Marge d'erreur, sensibilité, plancher de 20 | garde-fous communs | sans objet | - | ce sont des règles de lecture, pas des séries qui varient d'une saison à l'autre | - | - |
 | Part du 67 couverte par les communes prioritaires | garde-fou | sans objet | - | ne bouge que si la liste change (8,3 % aujourd'hui) | la limite de 10 % de l'objectif, fixée à l'avance : au-delà, on raccourcit la liste | - |
@@ -699,7 +713,7 @@ Calculé le 08/12 sur la couche nettoyée (`python -m src.bruit`, #122). Résult
 
 - Sur 17 lignes, le bruit se mesure pour 6. Pour les autres, une saison seule n'a pas assez de départs. Là où il se mesure, il est **grand** : pour le KPI principal, la variation d'une saison à l'autre dépasse l'écart visé par l'objectif. Aucun de nos indicateurs ne se lit donc sur une saison seule. Ce sont le plancher de 20 et les marges d'erreur qui permettent de conclure, sur des saisons cumulées
 - Les deux alertes viennent de **la saisie** (les causes renseignées en 2025) et de **la météo** (2026). Aucune ne vient d'un changement dans les feux eux-mêmes. Le plan d'attribution devra séparer ces trois causes
-- Chacun reprend la ligne de son KPI dans sa fiche (Firas, Franck, Denis). La fiche de Lawson a le détail du KPI principal
+- Une information ne s'écrit qu'une fois. La référence, le bruit et le seuil d'alerte d'un KPI qui a sa fiche vont dans sa fiche, et sa ligne ici devient un renvoi, comme pour le KPI principal. Firas, Franck et Denis déplacent la leur quand ils l'écrivent dans leur fiche, sous un titre qui porte leur question (par exemple « Référence, bruit et seuil d'alerte (Q5) ») : deux titres identiques donneraient la même ancre, et les renvois tomberaient dans la mauvaise fiche
 
 ### À trancher en groupe pour la v1
 

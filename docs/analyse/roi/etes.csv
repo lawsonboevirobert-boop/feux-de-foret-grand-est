@@ -1,0 +1,15 @@
+frequence,jours_economises_par_saison,roi,baseline
+0.0,1.111,-0.375,modéré ou plus
+0.02,1.789,0.006,modéré ou plus
+0.05,2.806,0.578,modéré ou plus
+0.1,4.5,1.531,modéré ou plus
+0.2,7.889,3.438,modéré ou plus
+0.5,18.056,9.156,modéré ou plus
+1.0,35.0,18.688,modéré ou plus
+0.0,-14.333,-0.616,élevé ou plus
+0.02,-14.327,-0.616,élevé ou plus
+0.05,-14.317,-0.615,élevé ou plus
+0.1,-14.3,-0.615,élevé ou plus
+0.2,-14.267,-0.614,élevé ou plus
+0.5,-14.167,-0.612,élevé ou plus
+1.0,-14.0,-0.608,élevé ou plus
