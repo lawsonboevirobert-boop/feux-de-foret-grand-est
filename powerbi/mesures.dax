@@ -400,3 +400,61 @@ RETURN IF ( ISBLANK ( b ), "aucun bulletin", FORMAT ( b, "0" ) & " j / " & FORMA
 
 // Colonne calculée de MeteoFrance, triée par Niveau :
 // Niveau du bulletin = SWITCH ( MeteoFrance[Niveau], 1, "1 - faible", 2, "2 - modéré", 3, "3 - élevé", "4 - très élevé" )
+
+// ---------- Retours du prof du 09/12 (#156) : à créer dans Power BI Desktop ----------
+
+// 1. Page Où, tableau des communes : la régularité des départs (table Incendies)
+Saisons avec un départ =
+-- nb de saisons (mars à octobre, depuis 2020) avec au moins un départ dans la commune, Bas-Rhin.
+-- C'est le 1er critère de classement des communes régulières (au moins 2 pour entrer dans la liste)
+VAR t = CALCULATETABLE (
+    Incendies,
+    Calendrier[Année] >= 2020, Calendrier[N° Mois] >= 3, Calendrier[N° Mois] <= 10,
+    Departements[Code département] = "67", REMOVEFILTERS ( Calendrier[Année] ) )
+RETURN COUNTROWS ( SUMMARIZE ( t, Calendrier[Année] ) )
+// format : 0. Haguenau 3 ; Plaine, Niederbronn-les-Bains, Mertzwiller, Kutzenhausen 2 ; Strasbourg 1
+// tableau : trier sur cette colonne (décroissant), puis sur Surface brûlée depuis 2020 (ha)
+
+Surface brûlée depuis 2020 (ha) =
+-- 2e critère de classement : la surface brûlée de mars à octobre depuis 2020, Bas-Rhin
+CALCULATE ( [Surface brûlée (ha)],
+    Calendrier[Année] >= 2020, Calendrier[N° Mois] >= 3, Calendrier[N° Mois] <= 10,
+    Departements[Code département] = "67", REMOVEFILTERS ( Calendrier[Année] ) )
+// format : #,0.0. Haguenau 12,4 ; Plaine 3,5 ; Niederbronn-les-Bains 2,0
+
+// 2. Page Où, graphique des causes : la surface à côté du nombre de feux (table Incendies)
+Part de la surface (causes connues) =
+-- part de la surface brûlée de chaque cause, sur la surface des feux de cause connue
+DIVIDE ( [Surface brûlée (ha)],
+    CALCULATE ( [Surface brûlée (ha)], Causes[Cause connue] = TRUE (), REMOVEFILTERS ( Causes[Cause] ) ) )
+// format : 0 %. Travaux 59 %, particuliers 32 %, malveillance 6 %, accidentelle 3 %
+// graphique : garder Nb feux en barres, mettre Surface brûlée (ha) et cette part en infobulle,
+// ou faire un 2e graphique en barres « Combien d'hectares brûlés par cause ? »
+
+Surface involontaire (texte) =
+-- pour la carte à côté de la part involontaire : « 568 ha sur 629 »
+VAR inv = CALCULATE ( [Surface brûlée (ha)], Causes[Famille] = "Involontaire", REMOVEFILTERS ( Causes ) )
+VAR connue = CALCULATE ( [Surface brûlée (ha)], Causes[Cause connue] = TRUE (), REMOVEFILTERS ( Causes ) )
+RETURN IF ( ISBLANK ( connue ), [Raison du vide], FORMAT ( inv, "#,0", "fr-FR" ) & " ha sur " & FORMAT ( connue, "#,0", "fr-FR" ) )
+// libellé de la carte : « de la surface brûlée de cause connue vient des causes involontaires »
+
+// 3. Page Quand : ce que la règle couvre et ce qu'elle laisse passer (table RegleSaisons)
+// La règle sans plafond (« seuil recalé chaque saison ») a les mêmes seuils : ses départs couverts
+// sont tous les départs des jours au-dessus du seuil. La différence avec la règle plafonnée,
+// ce sont les départs laissés passer parce que le budget était déjà épuisé.
+Départs couverts (règle) =
+CALCULATE ( SUM ( RegleSaisons[Départs couverts] ), RegleSaisons[Règle] = "seuil recalé avec plafond" )
+// 97 sur 2017-2025
+
+Départs au-dessus du seuil =
+CALCULATE ( SUM ( RegleSaisons[Départs couverts] ), RegleSaisons[Règle] = "seuil recalé chaque saison" )
+// 254 sur 2017-2025
+
+Départs laissés passer, budget épuisé = [Départs au-dessus du seuil] - [Départs couverts (règle)]
+// 157 sur 2017-2025, dont 85 en 2020 et 46 en 2022
+
+Départs laissés passer, sous le seuil =
+CALCULATE ( SUM ( RegleSaisons[Départs] ), RegleSaisons[Règle] = "seuil recalé avec plafond" ) - [Départs au-dessus du seuil]
+// 360 sur 2017-2025. Les trois mesures font 614
+// visuel : histogramme empilé, axe RegleSaisons[Saison], les trois mesures en valeurs.
+// Titre : « Combien de départs la règle couvre-t-elle, et combien laisse-t-elle passer ? »
