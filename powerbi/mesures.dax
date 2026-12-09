@@ -334,3 +334,69 @@ Part des jours avec feu, très élevé = CALCULATE ( [Part des jours avec feu], 
 
 // Versions texte, sur le modèle habituel : Part des feux de moins de 1 ha (texte),
 // Part de la surface, feux de 10 ha ou plus (texte), Part des jours avec feu, très élevé (texte)
+
+// Page France. Les mesures suivantes vont dans SISFrance (requête 17) et MeteoFrance (requête 18),
+// reliées à DepartementsFrance (requête 16) par le code département.
+
+Feux de végétation (France) = SUM ( SISFrance[Feux de végétation] )
+// format : #,0
+
+Feux de végétation, Grand Est = CALCULATE ( [Feux de végétation (France)], DepartementsFrance[Région] = "Grand Est" )
+// format : #,0
+
+Part du Grand Est =
+-- part des feux de végétation français partis dans le Grand Est, sur les années choisies
+DIVIDE ( [Feux de végétation, Grand Est], CALCULATE ( [Feux de végétation (France)], REMOVEFILTERS ( DepartementsFrance ) ) )
+// format : 0.0%
+
+Année record, France =
+-- l'année qui a le plus de feux de végétation en France, quels que soient les segments
+VAR t = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( SISFrance[Année] ), REMOVEFILTERS ( SISFrance ), REMOVEFILTERS ( DepartementsFrance ) ),
+    "@f", CALCULATE ( [Feux de végétation (France)], REMOVEFILTERS ( DepartementsFrance ) ) )
+RETURN MAXX ( TOPN ( 1, FILTER ( t, NOT ISBLANK ( [@f] ) ), [@f], DESC ), SISFrance[Année] )
+// format : 0. 2009 (67 501 feux)
+
+Année record, Grand Est =
+-- la même chose, limitée au Grand Est
+VAR t = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( SISFrance[Année] ), REMOVEFILTERS ( SISFrance ), REMOVEFILTERS ( DepartementsFrance ) ),
+    "@f", CALCULATE ( [Feux de végétation (France)], REMOVEFILTERS ( DepartementsFrance ), DepartementsFrance[Région] = "Grand Est" ) )
+RETURN MAXX ( TOPN ( 1, FILTER ( t, NOT ISBLANK ( [@f] ) ), [@f], DESC ), SISFrance[Année] )
+// format : 0. 2015 (6 512 feux)
+
+Rang du Bas-Rhin =
+-- rang du Bas-Rhin parmi les départements, par nombre de feux de végétation sur les années choisies.
+-- La BSPP et le BMPM n'ont pas de code département : ils comptent dans le total France, pas dans le classement
+VAR t = CALCULATETABLE (
+    FILTER ( ADDCOLUMNS ( VALUES ( DepartementsFrance[Code département] ), "@f", [Feux de végétation (France)] ), NOT ISBLANK ( [@f] ) && DepartementsFrance[Code département] <> "" ),
+    REMOVEFILTERS ( DepartementsFrance ) )
+VAR f67 = CALCULATE ( [Feux de végétation (France)], REMOVEFILTERS ( DepartementsFrance ), DepartementsFrance[Code département] = "67" )
+RETURN IF ( ISBLANK ( f67 ), "aucune donnée", COUNTROWS ( FILTER ( t, [@f] > f67 ) ) + 1 & "e sur " & COUNTROWS ( t ) )
+// texte. 20e sur 97
+
+Jours de bulletin = COUNTROWS ( MeteoFrance )
+// format : #,0
+
+Jours modéré ou plus =
+-- jours x départements où le bulletin du lendemain était au moins « modéré » ; 0 si le bulletin est publié mais jamais à ce niveau
+IF ( ISBLANK ( [Jours de bulletin] ), BLANK (), CALCULATE ( COUNTROWS ( MeteoFrance ), MeteoFrance[Niveau] >= 2 ) + 0 )
+// format : #,0
+
+Part des jours modéré ou plus =
+-- part des jours de bulletin au moins « modéré », pour comparer des zones de tailles différentes
+DIVIDE ( [Jours modéré ou plus], [Jours de bulletin] )
+// format : 0.0%. Grand Est : 20,9 %
+
+Part des jours (niveau) =
+-- part des jours de bulletin à ce niveau, dans la zone choisie
+DIVIDE ( [Jours de bulletin], CALCULATE ( [Jours de bulletin], REMOVEFILTERS ( MeteoFrance[Niveau], MeteoFrance[Niveau du bulletin] ) ) )
+// format : 0.0%
+
+Bas-Rhin contre la médiane =
+-- jours « modéré » ou plus : le Bas-Rhin / le département médian de France, sur les saisons choisies
+VAR b = CALCULATE ( [Jours modéré ou plus], REMOVEFILTERS ( DepartementsFrance ), MeteoFrance[Code département] = "67" )
+VAR m = CALCULATE ( MEDIANX ( VALUES ( MeteoFrance[Code département] ), [Jours modéré ou plus] ), REMOVEFILTERS ( DepartementsFrance ) )
+RETURN IF ( ISBLANK ( b ), "aucun bulletin", FORMAT ( b, "0" ) & " j / " & FORMAT ( m, "0" ) & " j" )
+// texte. 59 j / 104 j
+
+// Colonne calculée de MeteoFrance, triée par Niveau :
+// Niveau du bulletin = SWITCH ( MeteoFrance[Niveau], 1, "1 - faible", 2, "2 - modéré", 3, "3 - élevé", "4 - très élevé" )
