@@ -32,12 +32,12 @@ Modèle d'entrée :
 - **Décidé par :** Denis et Lawson, après les retours du professeur. À relire par Firas, dont c'est l'indicateur (Q1).
 - **Liens :** [réponse au SDIS](reponse-sdis.md), parties 1 et 2
 
-## 2026-12-09 - Le modèle : un flocon à deux tables de faits
+## 2026-12-09 - Le modèle : une constellation, avec des dimensions en flocon
 
-- **Décision :** on appelle notre modèle un flocon, et plus une étoile. `dim_commune` pointe vers `dim_departement` et `dim_maille`, et `dim_commune_historique` vers `dim_commune` : ce sont des sous-dimensions. Les deux tables de faits restent : `fait_feu` (un feu) et `fait_jour_departement` (un jour × un département). Elles partagent les dimensions date et département. Dans Power BI, le modèle est mis à plat en étoile (chaque dimension reliée directement aux faits). Le dossier `data/processed/etoile/` garde son nom, pour ne rien casser.
+- **Décision :** on n'appelle plus notre modèle une étoile. C'est une constellation (ou schéma en galaxie) : deux tables de faits qui partagent des dimensions. Et ses dimensions sont en flocon : `dim_commune` pointe vers `dim_departement` et `dim_maille`, et `dim_commune_historique` vers `dim_commune`. Les deux tables de faits restent : `fait_feu` (un feu) et `fait_jour_departement` (un jour × un département). Elles partagent les dimensions date et département. Dans Power BI, le modèle est mis à plat en étoile (chaque dimension reliée directement aux faits). Le dossier `data/processed/etoile/` garde son nom, pour ne rien casser.
 - **Raison :** le professeur nous a dit le 09/12 qu'une étoile n'a qu'une couche de dimensions autour des faits, et que notre schéma mélangeait étoile et flocon. Pour les deux faits : une table de feux ne peut pas contenir les jours sans feu, et notre indicateur principal compte les jours de renfort sans feu.
-- **Alternatives écartées :** une seule table de faits au grain jour × département, avec le nombre de feux et la surface (on y perd la cause et la commune de chaque feu) ; aplatir le flocon dans le pipeline (Power BI le fait déjà).
-- **Décidé par :** Denis et Lawson. À relire par Franck, responsable du modèle.
+- **Alternatives écartées :** une seule table de faits au grain jour × département, avec le nombre de feux et la surface (on y perd la cause et la commune de chaque feu) ; aplatir le flocon dans le pipeline (Power BI le fait déjà, et Franck a confirmé sur #156 que ce n'est pas utile avant le rendu).
+- **Décidé par :** Denis et Lawson ; relu par Franck sur #156, qui a proposé le mot « constellation ».
 - **Liens :** [guide du projet](guide-du-projet.md), glossaire ; `src/etoile/`
 
 ## 2026-12-09 - Problématiques datées (SMART)

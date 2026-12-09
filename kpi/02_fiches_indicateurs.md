@@ -94,7 +94,7 @@ Même méthode que tout le jeu ([journal](decisions.md), 08/12). Pour mon KPI, u
 ### Garde-fou : part du département couverte par les secteurs prioritaires
 
 - **Formule :** surface des K communes prioritaires ÷ surface du Bas-Rhin (479 427 ha)
-- **Valeur de départ :** 8,3 % (classement 2020-2023), 9,1 % sur toute la période
+- **Valeur de départ :** 4,6 % avec les communes régulières classées sur 2020-2023 (8,3 % avec l'ancien top 10, 9,1 % sur toute la période)
 - **Pourquoi lui :** il ne mesure pas les feux, il mesure le coût. Si on monte K pour faire monter le KPI, il monte aussi. Sa limite : au plus 10 %
 - **Avec lui :**
   - **volume :** le nombre de départs de la saison est toujours affiché à côté du taux
@@ -106,7 +106,7 @@ Même méthode que tout le jeu ([journal](decisions.md), 08/12). Pour mon KPI, u
 - **Par qui :** celui qui présente les résultats au SDIS (nous, ou plus tard le service qui suit le chiffre), sans mauvaise foi
 - **Comment :** classer les communes sur les mêmes années que celles où on mesure, et monter K à 20. Ou choisir les ex aequo après avoir vu les résultats
 - **Effet :** le KPI passe de 27 % à 59 %. On croit les feux très concentrés et on fige des moyens sur 20 communes, sans couvrir un seul départ de plus
-- **Garde-fou :** la surface couverte (de 8,3 % à 12,4 %, au-dessus de la limite de 10 %), la règle « classement avant la saison » et la règle des égalités écrite à l'avance
+- **Garde-fou :** la surface couverte (4,6 % avec les communes régulières ; de 8,3 % à 12,4 % avec l'ancien top 10 selon K, au-dessus de la limite de 10 %), la règle « classement avant la saison » et la règle des égalités écrite à l'avance
 - **Risque résiduel :**
   - les feux qui ne sont pas dans la BDIFF : le garde-fou ne voit pas la sous-saisie
   - un secteur prioritaire où la prévention a marché a moins de feux, puis sort du classement l'année suivante. Le chiffre baisse alors que le dispositif a fonctionné
@@ -684,13 +684,13 @@ Mise en commun des 4 fiches de ce fichier : Firas (**où** renforcer, Q1), Lawso
 | Rôle | Indicateur | Valeur de départ | Période | Pourquoi ce rôle |
 |---|---|---|---|---|
 | **KPI principal** | Taux de départs couverts à budget fixé, avec les jours de renfort utilisés | 19 % (23 sur 123, 19 jours de renfort ; marge 9,5 % à 28,8 %) ; sur 9 saisons avec la règle de Q4, 15,8 % (97 sur 614, 131 jours ; marge 11,1 % à 20,8 %), Grand Est, test 2023-2025, FWI du pipeline. Se lit sur le Grand Est : le 67 seul (13 départs sur le test) est donné pour information | année entière | répond à la question centrale de la commande : le seuil de déclenchement. C'est aussi lui qui a testé H3 : non validée (#99) |
-| KPI secondaire | Part des départs dans les communes régulières (classées avant la saison) | 27 % (3 sur 11), 67, 2024-2025, pour 8,3 % de la surface | saison mars-octobre | prépare le principal : une fois le jour décidé, où envoyer les moyens |
+| KPI secondaire | Part des départs dans les communes régulières (classées avant la saison) | 27 % (3 sur 11), 67, 2024-2025, pour 4,6 % de la surface | saison mars-octobre | prépare le principal : une fois le jour décidé, où envoyer les moyens |
 | KPI secondaire | Écart de départs couverts entre le seuil propre au 67 et le seuil régional, à jours égaux, toujours affiché avec l'écart sans 2020 et 2022 | −10 % (35 contre 39 départs sur 63, 39 et 44 jours par saison), 67, test 2017-2025 | année entière | dit si le seuil du principal vaut aussi pour le 67. Se lit avec lui : même définition d'un départ couvert, même budget |
 | KPI secondaire | Part des départs de cause involontaire parmi les causes connues | 60 % (58 sur 97), Grand Est 2006-2025 | année entière | dit sur quel levier mettre la prévention, toute l'année |
 | KPI secondaire | Feux de 1 ha ou plus couverts (jours de renfort) | 6 sur 25, Grand Est, test 2023-2025 | année entière | 10 % des feux font 85 % de la surface brûlée : ce sont eux qui coûtent |
 | Garde-fou | Jours de renfort utilisés par saison, et pour chaque règle dans le 67 | 19 jours sur 2023-2025 (6 par saison) ; dans le 67, 44 jours par saison pour le seuil régional et 40 pour le seuil propre (test 2017-2025) | année entière | mesure le coût du principal. Monte si la règle déclenche trop |
 | Garde-fou | Précision : jours de renfort avec au moins un départ | 74 % (14 jours sur 19) | année entière | baisse si on ajoute des jours peu risqués. Donne aussi les fausses alertes (5 jours sur 19) |
-| Garde-fou | Part du 67 couverte par les communes prioritaires | 8,3 %, limite 10 % | - | mesure le coût du secondaire « où ». Monte si on gonfle la liste |
+| Garde-fou | Part du 67 couverte par les communes prioritaires | 4,6 %, limite 10 % | - | mesure le coût du secondaire « où ». Monte si on gonfle la liste |
 | Garde-fou | Taux de cause renseignée | 13,2 % (97 sur 735) | année entière | sans lui, la part involontaire a l'air solide alors qu'elle porte sur 13 % des feux |
 | Garde-fou commun | Marge d'erreur de chaque KPI, à 95 % (bootstrap par jour) | Lawson 9,5 % à 28,8 % ; Firas 0 % à 50 % ; Denis 49,5 % à 69,4 % ; Franck −21 % à −2 % ([marges des KPI](../docs/analyse/marges-kpi.md)) | celle du KPI | dit si un écart entre deux règles ou deux années est plus grand que le hasard. Sans elle, 19 % et 23 % ont l'air différents |
 | Garde-fou commun | Sensibilité : la conclusion du KPI principal dans 8 variantes de calcul | 8 sur 8 battent le hasard, borne basse comprise (de × 1,3 à × 3,0) | 2017-2025 | dit si la conclusion dépend d'un choix de calcul, d'un département ou de deux étés |
@@ -746,7 +746,7 @@ Calculé le 08/12 sur la couche nettoyée (`python -m src.bruit`, #122). Résult
 | Taux de cause renseignée | garde-fou | dans la [fiche de Denis](#référence-bruit-et-seuil-dalerte-de-la-part-involontaire-séance-3) | | | | |
 | Nombre de départs (Grand Est) | garde-fou commun | 2020-2025 | non (−0,80 ; p 0,10) | 119 départs (2022 → 2023) ; 105 | plus de 119 départs d'écart : on vérifie la saisie (départements renseignés) avant de lire un taux de la saison | 2025 : 58 contre 55 en 2023 : dans le bruit |
 | Marge d'erreur, sensibilité, plancher de 20 | garde-fous communs | sans objet | - | ce sont des règles de lecture, pas des séries qui varient d'une saison à l'autre | - | - |
-| Part du 67 couverte par les communes prioritaires | garde-fou | sans objet | - | ne bouge que si la liste change (8,3 % aujourd'hui) | la limite de 10 % de l'objectif, fixée à l'avance : au-delà, on raccourcit la liste | - |
+| Part du 67 couverte par les communes prioritaires | garde-fou | sans objet | - | ne bouge que si la liste change (4,6 % aujourd'hui, 8,3 % avec l'ancien top 10) | la limite de 10 % de l'objectif, fixée à l'avance : au-delà, on raccourcit la liste | - |
 | Années non renseignées dans la BDIFF | contexte | 2006-2025 | oui (voir plus haut) | c'est la tendance de la saisie, la raison de l'historique 2020-2025 | pas de seuil : un contexte ne déclenche aucune décision | - |
 | Part des départs hors juin-septembre | contexte | 2020-2025 | non (−0,60 ; p 0,28) | 52,1 points (2021 → 2022) ; 43,7 | pas de seuil : contexte | 2025 : 29,3 % contre 23,6 % en 2023 : dans le bruit |
 | Part des causes connues venant des Ardennes | contexte | 2020-2025 | - | **non estimable** (mêmes saisons que la part involontaire) | pas de seuil : contexte | - |

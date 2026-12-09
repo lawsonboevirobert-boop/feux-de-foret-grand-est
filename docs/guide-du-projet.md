@@ -200,7 +200,8 @@ Les définitions complètes sont dans `docs/glossaire.md`.
 | Couches brute / nettoyée / métier | `data/raw` tel quel, `data/processed` nettoyé, tables prêtes pour la décision |
 | Modèle en étoile | une seule table de faits au centre, et des dimensions reliées directement à elle, sur un seul niveau |
 | Modèle en flocon | le même, mais une dimension peut avoir ses propres sous-dimensions (chez nous : commune → département, commune → maille FWI, ancien code → commune) |
-| Notre modèle | un flocon à deux tables de faits (feux, et jours × département) qui partagent les dimensions date et département. Le dossier s'appelle encore `etoile/`. Dans Power BI, il est mis à plat en étoile : chaque dimension est reliée directement aux faits |
+| Modèle en constellation | plusieurs tables de faits qui partagent des dimensions (aussi appelé schéma en galaxie) |
+| Notre modèle | une constellation : deux tables de faits (feux, et jours × département) qui partagent les dimensions date et département, avec des dimensions en flocon. Le dossier s'appelle encore `etoile/`. Dans Power BI, il est mis à plat en étoile : chaque dimension est reliée directement aux faits |
 | SMART | objectif spécifique, mesurable, atteignable, réaliste, temporel |
 | KPI | indicateur clé suivi parce qu'il est lié à un objectif et peut changer une décision |
 | RACER | critères d'un bon indicateur : relevant (lié à l'objectif), accepted, credible, easy, robust |
