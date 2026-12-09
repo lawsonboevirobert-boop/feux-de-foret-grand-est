@@ -1,6 +1,6 @@
 # Tableau de bord Power BI (UE01.C)
 
-Le tableau de bord du SDIS 67, en projet Power BI (`.pbip`) : le modèle, les requêtes, les mesures et les 5 pages sont en fichiers texte, lisibles et relus dans git comme le reste du dépôt.
+Le tableau de bord du SDIS 67, en projet Power BI (`.pbip`) : le modèle, les requêtes, les mesures et les 6 pages sont en fichiers texte, lisibles et relus dans git comme le reste du dépôt.
 
 Power BI lit le modèle en étoile du pipeline (`data/processed/etoile/`, #76) : les règles de nettoyage ne sont écrites qu'à un seul endroit, dans `src/`. Seul le nom des communes vient encore du COG brut, pour l'affichage.
 
@@ -8,7 +8,7 @@ Power BI lit le modèle en étoile du pipeline (`data/processed/etoile/`, #76) :
 |---|---|
 | `projet/TableauDeBord-SDIS67.pbip` | **le projet à ouvrir dans Power BI Desktop** |
 | `projet/TableauDeBord-SDIS67.SemanticModel/` | le modèle : tables, colonnes, mesures, relations, requêtes Power Query (format TMDL) |
-| `projet/TableauDeBord-SDIS67.Report/` | le rapport : l'accueil, les 5 pages numérotées et leurs visuels (format PBIR) |
+| `projet/TableauDeBord-SDIS67.Report/` | le rapport : l'accueil, les 6 pages numérotées et leurs visuels (format PBIR) |
 | `fiche-cadrage.md` | la fiche de cadrage du guide, remplie : décideur, décision, 3 questions, KPI, sources |
 | `requetes/`, `mesures.dax` | les mêmes requêtes et mesures en copie lisible, pour les relire ou les refaire à la main (parties 1 à 3) |
 | `theme_hetic.json` | le thème aux couleurs HETIC |
@@ -46,6 +46,9 @@ Le modèle : deux tables de faits et quatre dimensions, plus deux tables de para
 | RegleSaisons (faits) | `docs/analyse/q4/jours-par-saison.csv`, budget de 20 jours | une règle de renfort et une saison, 2017-2025 |
 | RegleResultats (faits) | `docs/analyse/q4/resultats.csv`, budget de 20 jours, Grand Est | une des 4 règles de renfort |
 | JoursFWI (faits) | `fait_jour_departement`, années où la BDIFF est renseignée, avec un niveau de danger tiré du FWI | un jour x un département, 2006-2025 (31 413) |
+| DepartementsFrance | `data/raw/cog/v_departement_2026.csv` (COG 2026 de l'INSEE) | un des 101 départements français, avec sa région |
+| SISFrance (faits) | `data/processed/interventions_sis.csv`, toute la France | un département et une année, 2008-2024 |
+| MeteoFrance (faits) | `data/processed/meteo_des_forets.csv`, toute la France, juin à septembre | un jour x un département, 2024-2026 |
 
 ```
               Communes      Causes
@@ -61,7 +64,7 @@ Le modèle : deux tables de faits et quatre dimensions, plus deux tables de para
 2. Pour chaque fichier de `requetes/`, dans l'ordre :
    - Accueil > Nouvelle source > Requête vide
    - Accueil > Éditeur avancé, tout effacer, coller le contenu du fichier
-   - renommer la requête (volet de gauche) avec le nom du fichier sans le numéro : `DossierProjet`, `LireEtoile`, `JoursDepartement`, `Incendies`, `MeteoForets`, `Communes`, `Departements`, `Causes`, `Seuil`, `Calendrier`, `SeuilFWI`, `InterventionsSIS`, `RegleSaisons`, `RegleResultats`
+   - renommer la requête (volet de gauche) avec le nom du fichier sans le numéro : `DossierProjet`, `LireEtoile`, `JoursDepartement`, `Incendies`, `MeteoForets`, `Communes`, `Departements`, `Causes`, `Seuil`, `Calendrier`, `SeuilFWI`, `InterventionsSIS`, `RegleSaisons`, `RegleResultats`, `JoursFWI`, `DepartementsFrance`, `SISFrance`, `MeteoFrance`
 3. Dans `DossierProjet`, vérifier le chemin du dépôt (avec le `\` à la fin).
 4. Clic droit sur `LireEtoile` (une fonction) puis sur `JoursDepartement` > décocher « Activer le chargement » (ce sont des étapes intermédiaires).
 5. Si Power BI demande un niveau de confidentialité : « Organisationnel » pour tous les fichiers.
@@ -84,10 +87,12 @@ Le modèle : deux tables de faits et quatre dimensions, plus deux tables de para
 | `Communes[Code commune]` | `Incendies[Code commune]` |
 | `Causes[Cause]` | `Incendies[Cause]` |
 | `Departements[Code département]` | `InterventionsSIS[Code département]` |
+| `DepartementsFrance[Code département]` | `SISFrance[Code département]` |
+| `DepartementsFrance[Code département]` | `MeteoFrance[Code département]` |
 
 Ne pas relier `Communes` à `Departements`, ni `Seuil`, `SeuilFWI`, `RegleSaisons` ou `RegleResultats` à quoi que ce soit. Power BI crée parfois des relations tout seul : supprimer celles qui ne sont pas dans le tableau.
 
-4. `Departements[Lieu]` : Outils de colonne > Catégorie de données > Département (ou Lieu). `Seuil[Niveau de déclenchement]` : Trier par colonne > `Niveau`.
+4. `Departements[Lieu]` : Outils de colonne > Catégorie de données > Département (ou Lieu). `Seuil[Niveau de déclenchement]` : Trier par colonne > `Niveau`. `DepartementsFrance[Lieu]` : Catégorie de données > État ou province. `MeteoFrance[Niveau du bulletin]` : Trier par colonne > `Niveau`.
 
 ## 3. Mesures DAX
 
@@ -115,7 +120,7 @@ Titre : **Saison des feux 2027 : où concentrer les moyens, et quand lancer le d
 - deux encadrés, « Où concentrer les moyens » à gauche et « Quand lancer le renfort » à droite : les recommandations de la réponse au SDIS (#105), dans l'ordre des deux problématiques
 - 4 chiffres, ceux de l'Où à gauche : 27,3 % des départs 2024-2025 du Bas-Rhin dans les 10 secteurs prioritaires (3 sur 11, à tester en 2027) ; 8,3 % de la surface du département ; puis ceux du Quand : 62 jours de renfort sur 69 sans aucun feu au niveau « modéré » ; 97 départs sur 614 couverts en 131 jours par la règle FWI recommandée (2017-2025). Ces mesures sont fixées sur leur périmètre (mesures « Accueil : … »)
 - deux encadrés, « Contre quoi faire de la prévention » et « Ce qu'il faut pour chiffrer en euros »
-- 5 boutons vers les pages numérotées
+- 6 boutons vers les pages numérotées
 
 Chaque page porte une question en titre et sa réponse juste en dessous ; chaque visuel a aussi une question en titre (`fiche-cadrage.md`).
 
@@ -164,7 +169,19 @@ Titre : **Quels feux, quels mois, à quel niveau de danger ?**
 - tableau du détail par niveau : seuil de FWI, jours, jours avec feu, part des jours avec feu, part des feux
 - les 4 niveaux viennent du FWI, pas du bulletin : la Météo des forêts n'a jamais été « très élevé » dans le Grand Est en 2024-2025, et ne couvre que juin à septembre. Seuils : faible sous 11,2, modéré de 11,2 à 23,0, élevé de 23,0 à 38, très élevé à partir de 38 (décidés le 09/12, fiche dans `kpi/02_fiches_indicateurs.md`, partie Lawson)
 
-### Page 5 · Annexe
+### Page 5 · France
+
+Titre : **Le Grand Est et le Bas-Rhin face au reste de la France**
+
+- segments : année (SIS), saison du bulletin, zone (Grand Est ou reste de la France)
+- 4 cartes : `Année record, France` (2009), `Année record, Grand Est` (2015), `Rang du Bas-Rhin` (20e sur 97 départements), `Bas-Rhin contre la médiane` (59 j / 104 j au niveau « modéré » ou plus)
+- carte choroplèthe, « Où partent les feux de végétation ? (par région) » : `Feux de végétation (France)` par `DepartementsFrance[Lieu]`, en dégradé de vert
+- histogramme, « En quelle année le Grand Est a-t-il eu le plus de feux de végétation ? » : `Feux de végétation, Grand Est` par `SISFrance[Année]`
+- carte choroplèthe, « Où le bulletin est-il le plus souvent « modéré » ou plus ? (par région) » : `Part des jours modéré ou plus` par `DepartementsFrance[Lieu]`. Une part et non un nombre de jours, pour comparer des régions qui n'ont pas le même nombre de départements
+- barres 100 %, « Le bulletin est-il plus souvent haut ailleurs qu'ici ? » : `Part des jours (niveau)` par `DepartementsFrance[Région]` et `MeteoFrance[Niveau du bulletin]`
+- les cartes sont cadrées sur la métropole (zoom fixe) ; les boutons + et − permettent de zoomer sur une région
+
+### Page 6 · Annexe
 
 Titre : **Combien de feux dans cette commune, cette année-là ?** (pour vérifier un cas)
 
@@ -233,6 +250,18 @@ Page Détails, sans filtre (Grand Est) :
 
 Mois le plus touché : juillet (177 feux), puis août (139) et avril (137).
 
+Page France, sans filtre :
+
+| Mesure | Valeur |
+|---|---|
+| Année record, France (feux de végétation des SIS) | 2009 (67 501) |
+| Année record, Grand Est | 2015 (6 512) |
+| Rang du Bas-Rhin, 2008-2024 | 20e sur 97 départements |
+| Jours « modéré » ou plus, juin-septembre 2024-2026 | Bas-Rhin 59, département médian 104 |
+| Bulletin « faible » / « modéré » | Grand Est 79,1 % / 17,6 % ; reste de la France 65,8 % / 25,9 % |
+
+Sur la carte des feux, le Grand Est est la 4e région (53 671 feux de végétation), derrière l'Occitanie, PACA et Auvergne-Rhône-Alpes. Sur celle du bulletin, il est 9e sur 13 (20,9 % des jours au moins « modéré »), loin de la Corse (81,2 %) et de PACA (68,7 %).
+
 La table `SeuilFWI` et les mesures « (FWI) » restent dans le modèle (elles donnent encore les chiffres de `python -m src.h3`), mais n'ont plus de page : la règle recommandée les remplace.
 
 Si un chiffre ne colle pas : vérifier d'abord les relations (page 17 du guide), puis le type des colonnes de date et de code.
@@ -248,4 +277,6 @@ Si un chiffre ne colle pas : vérifier d'abord les relations (page 17 du guide),
 - `Taux couverts (Météo des forêts)` n'est pas le taux de départs couverts de la fiche indicateur (`kpi/02`, #75) : ici c'est la Météo des forêts, juin à septembre 2024-2025 (20 %) ; dans la fiche, c'est le FWI, toute l'année : la règle recommandée de la page Quand (15,8 % sur 2017-2025)
 - `Évolution vs N-1` ne compare que les départements renseignés les deux années (règle P1). Elle est vide si aucun ne l'est
 - Power Query ne nettoie plus rien : il lit l'étoile du pipeline, qui applique les règles (B3, B9, P1). Deux calculs restent dans Power Query : le FWI moyen du Grand Est (le même que `fwi_grand_est` dans `src/h3/regle.py` : les jours de renfort de la partie 5 retombent exactement) et le niveau de la Météo des forêts du jour de chaque feu
+- page France : la BSPP (Paris et petite couronne) et le BMPM (Marseille) n'ont pas de code département dans les statistiques des SIS. Leurs feux comptent dans le total France, pas dans le rang du Bas-Rhin ni sur la carte
+- page France : les cartes sont dessinées par région. Avec les noms de départements, la carte n'en reconnaissait qu'environ la moitié (le Bas-Rhin et la Moselle manquaient). L'outre-mer n'est pas sur les cartes, mais reste dans les chiffres
 - le fichier `.pbix` contient les données (commune, date, cause) : il ne va pas sur GitHub, comme `data/`

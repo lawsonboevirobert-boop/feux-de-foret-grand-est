@@ -1,0 +1,74 @@
+table MeteoFrance
+
+	measure 'Jours de bulletin' = COUNTROWS ( MeteoFrance )
+		formatString: #,0
+
+	measure 'Jours modéré ou plus' =
+			-- jours x départements où le bulletin du lendemain était au moins « modéré » ; 0 si le bulletin est publié mais jamais à ce niveau
+			IF ( ISBLANK ( [Jours de bulletin] ), BLANK (), CALCULATE ( COUNTROWS ( MeteoFrance ), MeteoFrance[Niveau] >= 2 ) + 0 )
+		formatString: #,0
+
+	measure 'Part des jours modéré ou plus' =
+			-- part des jours de bulletin au moins « modéré », pour comparer des zones de tailles différentes
+			DIVIDE ( [Jours modéré ou plus], [Jours de bulletin] )
+		formatString: 0.0%
+
+	measure 'Part des jours (niveau)' =
+			-- part des jours de bulletin à ce niveau, dans la zone choisie
+			DIVIDE ( [Jours de bulletin], CALCULATE ( [Jours de bulletin], REMOVEFILTERS ( MeteoFrance[Niveau], MeteoFrance[Niveau du bulletin] ) ) )
+		formatString: 0.0%
+
+	measure 'Bas-Rhin contre la médiane' =
+			-- jours « modéré » ou plus : le Bas-Rhin / le département médian de France, sur les saisons choisies
+			VAR b = CALCULATE ( [Jours modéré ou plus], REMOVEFILTERS ( DepartementsFrance ), MeteoFrance[Code département] = "67" )
+			VAR m = CALCULATE ( MEDIANX ( VALUES ( MeteoFrance[Code département] ), [Jours modéré ou plus] ), REMOVEFILTERS ( DepartementsFrance ) )
+			RETURN IF ( ISBLANK ( b ), "aucun bulletin", FORMAT ( b, "0" ) & " j / " & FORMAT ( m, "0" ) & " j" )
+
+	column Date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Code département'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Code département
+
+	column Niveau
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Niveau
+
+	column Saison
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Saison
+
+	column 'Niveau du bulletin' = SWITCH ( MeteoFrance[Niveau], 1, "1 - faible", 2, "2 - modéré", 3, "3 - élevé", "4 - très élevé" )
+		dataType: string
+		summarizeBy: none
+		sortByColumn: Niveau
+
+	partition MeteoFrance = m
+		mode: import
+		source =
+				// Table de faits (chargée) : le niveau de la Météo des forêts dans les 96 départements où il est publié,
+				// un jour x un département, de juin à septembre 2024-2026 (la même période que le reste du projet).
+				// Lue dans data\processed\meteo_des_forets.csv, déjà nettoyée par le pipeline.
+				let
+				    Source = Table.PromoteHeaders(Csv.Document(
+				        File.Contents(DossierProjet & "data\processed\meteo_des_forets.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ), [PromoteAllScalars = true]),
+				    Colonnes = Table.SelectColumns(Source, {"date", "departement", "niveau"}),
+				    Types = Table.TransformColumnTypes(Colonnes, {{"date", type date}, {"departement", type text}, {"niveau", Int64.Type}}, "en-US"),
+				    JuinSeptembre = Table.SelectRows(Types, each Date.Month([date]) >= 6 and Date.Month([date]) <= 9),
+				    AjoutAnnee = Table.AddColumn(JuinSeptembre, "Saison", each Date.Year([date]), Int64.Type),
+				    Renommer = Table.RenameColumns(AjoutAnnee, {{"date", "Date"}, {"departement", "Code département"}, {"niveau", "Niveau"}})
+				in
+				    Renommer
+
+	annotation PBI_ResultType = Table

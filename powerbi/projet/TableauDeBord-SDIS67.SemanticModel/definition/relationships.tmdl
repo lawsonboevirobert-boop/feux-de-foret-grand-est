@@ -34,3 +34,11 @@ relationship 9eaee631-fa54-4dd2-b4b5-f151902f108f
 relationship b2e6cdf3-a32d-4ddc-906c-a0518b673be9
 	fromColumn: JoursFWI.'Code département'
 	toColumn: Departements.'Code département'
+
+relationship cfc9fd2c-70c3-476c-a563-ae6413a0a134
+	fromColumn: SISFrance.'Code département'
+	toColumn: DepartementsFrance.'Code département'
+
+relationship 2ee3111b-f163-4e57-95d5-dff5fe8444e4
+	fromColumn: MeteoFrance.'Code département'
+	toColumn: DepartementsFrance.'Code département'
