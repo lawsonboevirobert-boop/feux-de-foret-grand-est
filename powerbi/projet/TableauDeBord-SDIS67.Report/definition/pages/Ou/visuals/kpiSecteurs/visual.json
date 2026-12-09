@@ -5,7 +5,7 @@
     "x": 232,
     "y": 88,
     "z": 4,
-    "width": 508,
+    "width": 246,
     "height": 96,
     "tabOrder": 4
   },
@@ -28,7 +28,7 @@
               },
               "queryRef": "Incendies.Secteurs prioritaires 67, 2024-2025 (texte)",
               "nativeQueryRef": "Secteurs prioritaires 67, 2024-2025 (texte)",
-              "displayName": "Bas-Rhin, 2024-2025"
+              "displayName": "des départs 2024-2025 (3 sur 11)"
             }
           ]
         }
@@ -234,7 +234,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Les communes régulières reçoivent quelle part des départs ? (3 sur 11)'"
+                  "Value": "'Communes régulières'"
                 }
               }
             },
