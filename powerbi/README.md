@@ -1,6 +1,6 @@
 # Tableau de bord Power BI (UE01.C)
 
-Le tableau de bord du SDIS 67, en projet Power BI (`.pbip`) : le modèle, les requêtes, les mesures et les 6 pages sont en fichiers texte, lisibles et relus dans git comme le reste du dépôt.
+Le tableau de bord du SDIS 67, en projet Power BI (`.pbip`) : le modèle, les requêtes, les mesures et les 7 pages sont en fichiers texte, lisibles et relus dans git comme le reste du dépôt.
 
 Power BI lit le modèle en étoile du pipeline (`data/processed/etoile/`, #76) : les règles de nettoyage ne sont écrites qu'à un seul endroit, dans `src/`. Seul le nom des communes vient encore du COG brut, pour l'affichage.
 
@@ -8,7 +8,7 @@ Power BI lit le modèle en étoile du pipeline (`data/processed/etoile/`, #76) :
 |---|---|
 | `projet/TableauDeBord-SDIS67.pbip` | **le projet à ouvrir dans Power BI Desktop** |
 | `projet/TableauDeBord-SDIS67.SemanticModel/` | le modèle : tables, colonnes, mesures, relations, requêtes Power Query (format TMDL) |
-| `projet/TableauDeBord-SDIS67.Report/` | le rapport : l'accueil, les 6 pages numérotées et leurs visuels (format PBIR) |
+| `projet/TableauDeBord-SDIS67.Report/` | le rapport : l'accueil, les 7 pages numérotées et leurs visuels (format PBIR) |
 | `fiche-cadrage.md` | la fiche de cadrage du guide, remplie : décideur, décision, 3 questions, KPI, sources |
 | `requetes/`, `mesures.dax` | les mêmes requêtes et mesures en copie lisible, pour les relire ou les refaire à la main (parties 1 à 3) |
 | `theme_hetic.json` | le thème aux couleurs HETIC |
@@ -120,7 +120,7 @@ Titre : **Saison des feux 2027 : où concentrer les moyens, et quand lancer le d
 - deux encadrés, « Où concentrer les moyens » à gauche et « Quand lancer le renfort » à droite : les recommandations de la réponse au SDIS (#105), dans l'ordre des deux problématiques
 - 4 chiffres, ceux de l'Où à gauche : 27,3 % des départs 2024-2025 du Bas-Rhin dans les 10 secteurs prioritaires (3 sur 11, à tester en 2027) ; 8,3 % de la surface du département ; puis ceux du Quand : 62 jours de renfort sur 69 sans aucun feu au niveau « modéré » ; 97 départs sur 614 couverts en 131 jours par la règle FWI recommandée (2017-2025). Ces mesures sont fixées sur leur périmètre (mesures « Accueil : … »)
 - deux encadrés, « Contre quoi faire de la prévention » et « Ce qu'il faut pour chiffrer en euros »
-- 6 boutons vers les pages numérotées
+- 7 boutons vers les pages numérotées
 
 Chaque page porte une question en titre et sa réponse juste en dessous ; chaque visuel a aussi une question en titre (`fiche-cadrage.md`).
 
@@ -181,7 +181,17 @@ Titre : **Le Grand Est et le Bas-Rhin face au reste de la France**
 - barres 100 %, « Le bulletin est-il plus souvent haut ailleurs qu'ici ? » : `Part des jours (niveau)` par `DepartementsFrance[Région]` et `MeteoFrance[Niveau du bulletin]`
 - les cartes sont cadrées sur la métropole (zoom fixe) ; les boutons + et − permettent de zoomer sur une région
 
-### Page 6 · Annexe
+### Page 6 · Réponses 2027
+
+Titre : **Nos réponses pour la saison 2027, et ce que 2026 nous apprend**
+
+- la page reprend les réponses de `docs/reponse-sdis.md` (version du 09/12/2026) : c'est la conclusion du tableau de bord, à lire après les pages de chiffres
+- 4 chiffres clés : 97 départs couverts sur 614 en 131 jours (règle recommandée, 2017-2025), le dernier seuil de FWI calculé (20,4 en 2025), 27 % des départs 2024-2025 du Bas-Rhin dans 10 communes (3 sur 11), et le FWI moyen de mars à août 2026 (14,5, record depuis 2006)
+- 3 blocs : où concentrer les moyens en 2027 (les 10 communes à tester, la prévention sur les travaux puis les particuliers), quand lancer le dispositif renforcé (la règle en 3 étapes et le repli sur « modéré » avec plafond), ce que 2026 nous apprend
+- le calendrier jusqu'au 1er mars 2027 et ce qu'il nous faut du SDIS (coût d'une journée, budget 2027, seuil actuel, interventions 2026)
+- ce sont des zones de texte, pas des mesures : si `docs/reponse-sdis.md` change, mettre la page à jour à la main
+
+### Page 7 · Annexe
 
 Titre : **Combien de feux dans cette commune, cette année-là ?** (pour vérifier un cas)
 

@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "nav5",
   "position": {
-    "x": 1066,
+    "x": 906,
     "y": 582,
     "z": 15,
-    "width": 198,
+    "width": 166,
     "height": 56,
     "tabOrder": 15
   },
@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'6. Annexe'"
+                  "Value": "'6. Réponses 2027'"
                 }
               }
             },
@@ -181,7 +181,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'Detail'"
+                  "Value": "'Reponses'"
                 }
               }
             }
