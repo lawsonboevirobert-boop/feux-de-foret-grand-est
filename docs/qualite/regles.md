@@ -204,6 +204,20 @@ La cause "Malveillance" c'est une infraction présumée. Tant qu'elle n'est lié
 - **demande au SDIS 67 (#41)** : on demande seulement les interventions feux de végétation 2020-2026 avec date, commune et surface. Pas de centre engagé ni d'heures d'alerte / d'arrivée : ca servait aux questions mises de côté (casernes, délais), aucune de Q1 a Q5 n'en a besoin. Les causes seulement par année et par type, sans commune (suffit pour Q2). Pas d'adresse, pas de nom, rien sur les victimes. On écrit dans la demande qu'on supprime les fichiers apres la soutenance du 11/12
 - **stockage** : `data/raw/` et `data/processed/` ne sont pas versionnés (pas sur GitHub). Les fichiers du SDIS restent sur nos postes, pas dans un drive partagé
 
+### Limite connue : croiser deux pages du Power BI
+
+Aucune page ne montre la cause a coté de la commune, et sur la page Où les visuels des causes sont coupés du tableau des communes. Mais on peut croiser deux pages :
+
+- page Où : les causes, filtrées par département et par année (segments)
+- page Annexe : les communes, filtrées par département et par année
+
+Quand tous les feux d'un département une année sont dans une seule commune, ou ont tous la même cause, on retrouve la cause par commune. Compté le 09/12 sur `fait_feu` : 9 couples département x année, 12 feux de cause connue, et **aucun de malveillance** (9 travaux, 1 particulier, 1 accidentelle, 1 naturelle). Exemple : Bas-Rhin 2023, 2 feux dans la même commune, dont 1 de cause connue.
+
+La règle « pas de case avec moins de 3 feux quand on croise cause et commune » n'est donc pas appliquée entre les pages. On l'accepte pour le rendu : aucune malveillance n'est concernée, et c'est elle qui pose problème (art. 10). Si le tableau de bord sort du projet (SDIS, public), il faut :
+
+- masquer la cause quand un département une année a moins de 3 feux de cause connue
+- ou retirer le segment Année de la page Où
+
 ### Secrets
 
 - les clés d'API (Copernicus, FIRMS) vont dans `.env`, ignoré par git. Le dépôt contient seulement un `.env.example` sans valeur (#38)
