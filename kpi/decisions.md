@@ -17,6 +17,17 @@ Modèle d'entrée :
 
 ---
 
+## 2026-12-09 - Quatre niveaux de danger tirés du FWI : 11,2 / 23,0 / 38 (proposition)
+
+- **Décision :** pour lire la part des jours avec feu sur les 4 niveaux (faible, modéré, élevé, très élevé), chaque jour × département des années renseignées (2006-2025) reçoit un niveau d'après son FWI : faible sous 11,2, modéré de 11,2 à 23,0, élevé de 23,0 à 38, très élevé à partir de 38. Valeurs de départ, Grand Est : 1,1 %, 6,5 %, 9,7 % et 26,7 % des jours avec au moins un feu.
+- **Raison :** la Météo des forêts ne couvre que juin à septembre depuis 2024, et n'a jamais été « très élevé » dans le Grand Est en 2024-2025 : avec elle, le quatrième niveau reste vide. Le seuil de 23,0 est celui du KPI principal, donc « élevé » veut dire « un jour où la règle aurait renforcé ». Ces seuils donnent le même niveau que le bulletin 79 % des jours publiés de 2024-2025, et chaque niveau a assez de jours pour se lire (131 jours « très élevé »).
+- **Alternatives écartées :**
+  - les classes d'EFFIS (5,2 / 11,2 / 21,3) : trop basses pour le Grand Est, le niveau « faible » ne garde qu'un feu sur quatre, et 58 % d'accord avec le bulletin ;
+  - des seuils calés sur le bulletin (22 / 41,5 / 59,5) : 96 % d'accord, mais un seul jour « très élevé » en 19 ans ;
+  - garder les niveaux du bulletin : 2 ans de données, juin à septembre, pas de « très élevé ».
+- **Décidé par :** Lawson, à relire.
+- **Liens :** #147, #148, [fiche de l'indicateur](02_fiches_indicateurs.md) (partie Lawson), page « 4. Détails » du tableau de bord
+
 ## 2026-12-08 - Dossier de ROI : compté en jours de renfort, deux baselines, horizon de 5 saisons
 
 - **Décision :**
