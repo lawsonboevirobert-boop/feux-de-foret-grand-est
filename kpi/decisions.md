@@ -45,7 +45,7 @@ Modèle d'entrée :
 - **Alternatives écartées :**
   - mettre l'objectif 4 en tête, parce qu'il est le plus simple à expliquer (son bénéfice n'est pas mesuré) ;
   - classer l'objectif 3 sur ses 11 départs (marge de 0 % à 50 %).
-- **Décidé par :** proposé par Lawson ; relu avec le dossier des séances 3 et 4, approuvé par Denis, Franck et Firas (#128, fusionnée avec #130).
+- **Décidé par :** proposé par Lawson (#128, fusionnée sans relecture) ; relu par Franck le 09/12 (#146).
 - **Liens :** #127, [classement](04_classement.md)
 
 ## 2026-12-08 - Plan d'attribution : points de comparaison et période

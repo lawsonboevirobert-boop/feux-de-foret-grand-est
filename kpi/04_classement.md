@@ -1,6 +1,6 @@
 # Classement des objectifs (UE01.B, séance 4)
 
-Les 4 objectifs retenus en séance 1 ([diagnostic et objectifs](01_diagnostic_objectifs.md), partie 3), classés pour dire au SDIS 67 lequel mener en premier. Proposé par Lawson, relu et approuvé par Denis, Franck et Firas avec le dossier des séances 3 et 4 (#130).
+Les 4 objectifs retenus en séance 1 ([diagnostic et objectifs](01_diagnostic_objectifs.md), partie 3), classés pour dire au SDIS 67 lequel mener en premier. Proposé par Lawson, relu par Franck le 09/12 (#146).
 
 La méthode suit la consigne :
 
@@ -24,7 +24,7 @@ Termes : [glossaire](glossaire.md). Les choix sont aussi dans le [journal des d�
 
 | # | Objectif (résumé) | Question | La donnée | Suite |
 |---|---|---|---|---|
-| 1 | règle de déclenchement : le FWI seul, seuil recalé chaque hiver, plafond de 20 jours ; au moins 11 % des départs couverts en 2026 | Q3, Q4 | complète : FWI de 2006 à 2026 sans trou, 614 départs jugés sur 9 saisons | classé |
+| 1 | règle de déclenchement : le FWI seul, seuil recalé chaque hiver, plafond de 20 jours ; au moins 11 % des départs couverts en 2026 | Q3, Q4 | complète : FWI de 2006 à août 2026 sans trou, 614 départs jugés sur 9 saisons | classé |
 | 2 | seuil propre au 67, s'il couvre au moins 20 % de départs en plus que le seuil régional | Q5 | complète : 63 départs du 67 sur 2017-2025, avec la marge | classé |
 | 3 | les 10 communes prioritaires du 67 reçoivent au moins 27 % des départs en 2026 et 2027 | Q1 | **manque** : 11 départs pour la valeur de départ (marge de 0 % à 50 %), bruit non estimable, et les saisons mesurées ne seront publiées qu'en 2027 et 2028 | **reporté** avant le classement |
 | 4 | la cause involontaire reste au-dessus de 50 % des causes connues | Q2 | **partielle** : 97 causes connues sur 735 départs (13,2 %), et la saisie des causes change (41,4 % de causes renseignées en 2025, une alerte du bruit) | classé, avec cette réserve |
@@ -99,5 +99,5 @@ L'objectif 1 passe en tête parce qu'il est le seul dont l'impact est mesuré et
 
 ## 6. Ce qui suit
 
-L'objectif 1 fait l'objet du [dossier de ROI](05_roi.md). Son plan d'attribution (partie B) dit quel écart, sur quel indicateur, confirmerait le bénéfice.
+L'objectif 1 fait l'objet du [dossier de ROI](05_roi.md). Mené en premier ne veut pas dire rentable : son ROI central est négatif les étés ordinaires (−0,38), et ne devient positif que si un été sur 50 ressemble à 2026. Le classement porte sur l'impact mesuré, le choix des jours, pas sur les jours économisés. Son plan d'attribution (partie B) dit quel écart, sur quel indicateur, confirmerait le bénéfice.
 
