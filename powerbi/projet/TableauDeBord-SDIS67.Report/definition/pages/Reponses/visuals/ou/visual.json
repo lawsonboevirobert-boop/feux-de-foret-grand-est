@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Où concentrer les moyens en 2027",
+                    "value": "Où concentrer les moyens (recos 1 à 3)",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "13pt",
@@ -31,15 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Surveillez d'abord les communes où les départs reviennent, avec des moyens légers (patrouilles, guet mobile) : ",
-                    "textStyle": {
-                      "fontWeight": "normal",
-                      "fontSize": "10pt",
-                      "color": "#3A3F3C"
-                    }
-                  },
-                  {
-                    "value": "Haguenau (3 saisons), puis Plaine, Niederbronn-les-Bains, Mertzwiller et Kutzenhausen",
+                    "value": "1. ",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "10pt",
@@ -47,7 +39,7 @@
                     }
                   },
                   {
-                    "value": " (5,3 % de la surface). Attendez les feux de 2026 et 2027 avant d'y mettre des moyens lourds, et refaites la liste chaque hiver.",
+                    "value": "Faites saisir la cause dans la BDIFF après chaque intervention : elle manque pour 87 % des feux.",
                     "textStyle": {
                       "fontWeight": "normal",
                       "fontSize": "10pt",
@@ -70,6 +62,14 @@
               },
               {
                 "textRuns": [
+                  {
+                    "value": "2. ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "10pt",
+                      "color": "#3A3F3C"
+                    }
+                  },
                   {
                     "value": "Mettez la prévention sur les causes involontaires : ",
                     "textStyle": {
@@ -103,7 +103,31 @@
               {
                 "textRuns": [
                   {
-                    "value": "Faites saisir la cause dans la BDIFF après chaque intervention : elle manque pour 87 % des feux.",
+                    "value": "3. ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "10pt",
+                      "color": "#3A3F3C"
+                    }
+                  },
+                  {
+                    "value": "Surveillez d'abord les communes où les départs reviennent, avec des moyens légers (patrouilles, guet mobile) : ",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "10pt",
+                      "color": "#3A3F3C"
+                    }
+                  },
+                  {
+                    "value": "Haguenau (3 saisons), puis Plaine, Niederbronn-les-Bains, Mertzwiller et Kutzenhausen",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "10pt",
+                      "color": "#3A3F3C"
+                    }
+                  },
+                  {
+                    "value": " (5,3 % de la surface). Attendez les feux de 2026 et 2027 avant d'y mettre des moyens lourds, et refaites la liste chaque hiver.",
                     "textStyle": {
                       "fontWeight": "normal",
                       "fontSize": "10pt",
