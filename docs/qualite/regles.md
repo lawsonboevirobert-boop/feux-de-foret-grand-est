@@ -211,7 +211,7 @@ Aucune page ne montre la cause a coté de la commune, et sur la page Où les vis
 - page Où : les causes, filtrées par département et par année (segments)
 - page Annexe : les communes, filtrées par département et par année
 
-Quand tous les feux d'un département une année sont dans une seule commune, ou ont tous la même cause, on retrouve la cause par commune. Compté le 09/12 sur `fait_feu` : 9 couples département x année, 12 feux de cause connue, et **aucun de malveillance** (7 travaux, 2 particuliers... en fait : 8 travaux, 1 particulier, 1 accidentelle, 1 naturelle, plus 1 cause inconnue). Exemple : Bas-Rhin 2023, 2 feux dans la même commune, dont 1 de cause connue.
+Quand tous les feux d'un département une année sont dans une seule commune, ou ont tous la même cause, on retrouve la cause par commune. Compté le 09/12 sur `fait_feu` : 9 couples département x année, 12 feux de cause connue, et **aucun de malveillance** (9 travaux, 1 particulier, 1 accidentelle, 1 naturelle). Exemple : Bas-Rhin 2023, 2 feux dans la même commune, dont 1 de cause connue.
 
 La règle « pas de case avec moins de 3 feux quand on croise cause et commune » n'est donc pas appliquée entre les pages. On l'accepte pour le rendu : aucune malveillance n'est concernée, et c'est elle qui pose problème (art. 10). Si le tableau de bord sort du projet (SDIS, public), il faut :
 
