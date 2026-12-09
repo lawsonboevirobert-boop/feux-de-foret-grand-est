@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Testez la surveillance de 10 communes avec des moyens légers (patrouilles, guet mobile) : ",
+                    "value": "Surveillez d'abord les communes où les départs reviennent, avec des moyens légers (patrouilles, guet mobile) : ",
                     "textStyle": {
                       "fontWeight": "normal",
                       "fontSize": "10pt",
@@ -39,7 +39,7 @@
                     }
                   },
                   {
-                    "value": "Haguenau, Strasbourg, Mertzwiller, Plaine, Niederbronn-les-Bains, Kutzenhausen, Saverne, Saulxures, Albé et Wangenbourg-Engenthal",
+                    "value": "Haguenau (3 saisons), puis Plaine, Niederbronn-les-Bains, Mertzwiller et Kutzenhausen",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "10pt",
@@ -47,7 +47,7 @@
                     }
                   },
                   {
-                    "value": " (8,6 % de la surface). Attendez les feux de 2026 et 2027 avant d'y mettre des moyens lourds, et refaites la liste avant chaque saison avec la même règle.",
+                    "value": " (5,3 % de la surface). Attendez les feux de 2026 et 2027 avant d'y mettre des moyens lourds, et refaites la liste chaque hiver.",
                     "textStyle": {
                       "fontWeight": "normal",
                       "fontSize": "10pt",
@@ -79,7 +79,7 @@
                     }
                   },
                   {
-                    "value": "les travaux d'abord (34 % des causes connues), puis les particuliers (26 %).",
+                    "value": "les travaux d'abord (33 feux, 370 ha), puis les particuliers (25 feux, 199 ha) : 90 % de la surface brûlée de cause connue.",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "10pt",

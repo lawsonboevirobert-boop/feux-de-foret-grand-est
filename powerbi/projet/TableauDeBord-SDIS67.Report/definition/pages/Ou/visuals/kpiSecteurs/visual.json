@@ -234,7 +234,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Les 10 communes reçoivent quelle part des départs ? (3 sur 11)'"
+                  "Value": "'Les communes régulières reçoivent quelle part des départs ? (3 sur 11)'"
                 }
               }
             },

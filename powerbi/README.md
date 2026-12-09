@@ -30,7 +30,7 @@ Power BI lit le modèle en étoile du pipeline (`data/processed/etoile/`, #76) :
 
 Les parties 1 à 4 ci-dessous expliquent comment le même tableau de bord se monte à la main : utile pour comprendre chaque étape, ou si le projet ne s'ouvre pas.
 
-Le modèle : deux tables de faits et quatre dimensions, plus deux tables de paramètre reliées à rien.
+Le modèle : deux tables de faits et quatre dimensions, plus deux tables de paramètre reliées à rien. Le pipeline écrit un flocon (la commune pointe vers son département et sa maille FWI) ; Power BI le met à plat en étoile : chaque dimension est reliée directement aux faits, sur un seul niveau, et `Communes` n'est pas reliée à `Departements`. Deux tables de faits, parce qu'une table de feux ne peut pas contenir les jours sans feu, dont on a besoin pour compter les jours de renfort sans feu.
 
 | Table Power BI | Table de l'étoile | Une ligne = |
 |---|---|---|
@@ -118,7 +118,7 @@ Sur chaque page, la même grille (1 280 x 720, marges de 16 px, lecture en Z) :
 Titre : **Saison des feux 2027 : où concentrer les moyens, et quand lancer le dispositif renforcé**
 
 - deux encadrés, « Où concentrer les moyens » à gauche et « Quand lancer le renfort » à droite : les recommandations de la réponse au SDIS (#105), dans l'ordre des deux problématiques
-- 4 chiffres, ceux de l'Où à gauche : 27,3 % des départs 2024-2025 du Bas-Rhin dans les 10 secteurs prioritaires (3 sur 11, à tester en 2027) ; 8,3 % de la surface du département ; puis ceux du Quand : 62 jours de renfort sur 69 sans aucun feu au niveau « modéré » ; 97 départs sur 614 couverts en 131 jours par la règle FWI recommandée (2017-2025). Ces mesures sont fixées sur leur périmètre (mesures « Accueil : … »)
+- 4 chiffres, ceux de l'Où à gauche : 27,3 % des départs 2024-2025 du Bas-Rhin dans les communes régulières (3 sur 11, à tester en 2027) ; 4,6 % de la surface du département ; puis ceux du Quand : 62 jours de renfort sur 69 sans aucun feu au niveau « modéré » ; 97 départs sur 614 couverts en 131 jours par la règle FWI recommandée (2017-2025). Ces mesures sont fixées sur leur périmètre (mesures « Accueil : … »)
 - deux encadrés, « Contre quoi faire de la prévention » et « Ce qu'il faut pour chiffrer en euros »
 - 7 boutons vers les pages numérotées
 
@@ -139,7 +139,7 @@ Titre : **Où en est le Bas-Rhin par rapport au Grand Est ?**
 Titre : **Où concentrer les moyens contre les départs de feu ?**
 
 - segments : année, département. Pas de segment de cause
-- carte : `Secteurs prioritaires 67, 2024-2025` (27,3 %, toujours sur le Bas-Rhin et 2024-2025, quels que soient les segments), « Les 10 communes reçoivent quelle part des départs ? »
+- carte : `Secteurs prioritaires 67, 2024-2025` (27,3 %, toujours sur le Bas-Rhin et 2024-2025, quels que soient les segments), « Les communes régulières reçoivent quelle part des départs ? »
 - 2 cartes : `Part involontaire (causes connues)` (60 %, 58 sur 97) et `Part cause connue` (97 sur 735, 13 %)
 - tableau des communes du Bas-Rhin, « Quelles communes surveiller en premier en 2027 ? » : `Communes[Commune]`, `Secteur 2020-2023` (classés sur 2020-2023, mesurés en 2024-2025), `Dans la liste 2027` (la liste de la réponse au SDIS), `Feux saisis dans le Bas-Rhin`
 - barres triées, « Sur quelle cause mettre l'argent de la prévention ? » : `Nb causes connues` par `Causes[Cause]`, pour que les 638 feux sans cause n'écrasent pas le graphique
@@ -186,8 +186,8 @@ Titre : **Le Grand Est et le Bas-Rhin face au reste de la France**
 Titre : **Nos réponses pour la saison 2027, et ce que 2026 nous apprend**
 
 - la page reprend les réponses de `docs/reponse-sdis.md` (version du 09/12/2026) : c'est la conclusion du tableau de bord, à lire après les pages de chiffres
-- 4 chiffres clés : 97 départs couverts sur 614 en 131 jours (règle recommandée, 2017-2025), le dernier seuil de FWI calculé (20,4 en 2025), 27 % des départs 2024-2025 du Bas-Rhin dans 10 communes (3 sur 11), et le FWI moyen de mars à août 2026 (14,5, record depuis 2006)
-- 3 blocs : où concentrer les moyens en 2027 (les 10 communes à tester, la prévention sur les travaux puis les particuliers), quand lancer le dispositif renforcé (la règle en 3 étapes et le repli sur « modéré » avec plafond), ce que 2026 nous apprend
+- 4 chiffres clés : 97 départs couverts sur 614 en 131 jours (règle recommandée, 2017-2025), le dernier seuil de FWI calculé (20,4 en 2025), 27 % des départs 2024-2025 du Bas-Rhin dans les communes régulières (3 sur 11), et le FWI moyen de mars à août 2026 (14,5, le plus haut jamais enregistré dans nos données)
+- 3 blocs : où concentrer les moyens en 2027 (Haguenau puis 4 communes régulières à tester, la prévention sur les travaux puis les particuliers), quand lancer le dispositif renforcé (la règle en 3 étapes et le repli sur « modéré » avec plafond), ce que 2026 nous apprend
 - le calendrier jusqu'au 1er mars 2027 et ce qu'il nous faut du SDIS (coût d'une journée, budget 2027, seuil actuel, interventions 2026)
 - ce sont des zones de texte, pas des mesures : si `docs/reponse-sdis.md` change, mettre la page à jour à la main
 
