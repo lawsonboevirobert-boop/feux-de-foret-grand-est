@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
-  "name": "kpiCommunes",
+  "name": "carte3Num",
   "position": {
-    "x": 648,
-    "y": 88,
-    "z": 5,
-    "width": 300,
-    "height": 108,
-    "tabOrder": 5
+    "x": 660,
+    "y": 104,
+    "z": 14,
+    "width": 34,
+    "height": 34,
+    "tabOrder": 14
   },
   "visual": {
     "visualType": "textbox",
@@ -19,26 +19,15 @@
               {
                 "textRuns": [
                   {
-                    "value": "27 %",
+                    "value": "3",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "22pt",
-                      "color": "#1F4A3B"
+                      "fontSize": "13pt",
+                      "color": "#FFFFFF"
                     }
                   }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "des départs du Bas-Rhin dans les communes régulières (3 sur 11, 2024-2025), 4,6 % de la surface",
-                    "textStyle": {
-                      "fontWeight": "normal",
-                      "fontSize": "9pt",
-                      "color": "#6B726E"
-                    }
-                  }
-                ]
+                ],
+                "horizontalTextAlignment": "center"
               }
             ]
           }
@@ -61,7 +50,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#1F4A3B'"
                     }
                   }
                 }
@@ -92,7 +81,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#DDE3E0'"
+                      "Value": "'#1F4A3B'"
                     }
                   }
                 }
@@ -101,7 +90,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "17D"
                 }
               }
             }
@@ -127,28 +116,28 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "4D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "0D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "0D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "0D"
                 }
               }
             }

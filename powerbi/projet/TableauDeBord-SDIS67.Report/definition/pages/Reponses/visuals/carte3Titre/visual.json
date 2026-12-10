@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
-  "name": "kpiSeuil",
+  "name": "carte3Titre",
   "position": {
-    "x": 332,
-    "y": 88,
-    "z": 4,
-    "width": 300,
-    "height": 108,
-    "tabOrder": 4
+    "x": 700,
+    "y": 102,
+    "z": 15,
+    "width": 244,
+    "height": 46,
+    "tabOrder": 15
   },
   "visual": {
     "visualType": "textbox",
@@ -19,23 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "FWI 20,4",
+                    "value": "Surveiller les communes régulières",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "22pt",
+                      "fontSize": "11.5pt",
                       "color": "#1F4A3B"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "dernier seuil calculé (2025), recalé cet hiver sur les saisons 2016 à 2026",
-                    "textStyle": {
-                      "fontWeight": "normal",
-                      "fontSize": "9pt",
-                      "color": "#6B726E"
                     }
                   }
                 ]
@@ -52,25 +40,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
+                  "Value": "false"
                 }
               }
             }
@@ -83,25 +53,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#DDE3E0'"
-                    }
-                  }
-                }
-              }
-            },
-            "radius": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
+                  "Value": "false"
                 }
               }
             }
@@ -134,21 +86,21 @@
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "0D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "4D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "2D"
                 }
               }
             }

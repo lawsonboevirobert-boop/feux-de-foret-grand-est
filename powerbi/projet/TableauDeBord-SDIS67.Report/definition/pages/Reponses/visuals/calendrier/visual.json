@@ -3,11 +3,11 @@
   "name": "calendrier",
   "position": {
     "x": 16,
-    "y": 524,
-    "z": 10,
-    "width": 828,
-    "height": 108,
-    "tabOrder": 10
+    "y": 430,
+    "z": 23,
+    "width": 618,
+    "height": 196,
+    "tabOrder": 23
   },
   "visual": {
     "visualType": "textbox",
@@ -24,66 +24,6 @@
                       "fontWeight": "bold",
                       "fontSize": "12pt",
                       "color": "#1F4A3B"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Cet hiver : ",
-                    "textStyle": {
-                      "fontWeight": "bold",
-                      "fontSize": "10pt",
-                      "color": "#3A3F3C"
-                    }
-                  },
-                  {
-                    "value": "recaler le seuil FWI sur 2016-2026 et refaire la liste des communes régulières.",
-                    "textStyle": {
-                      "fontWeight": "normal",
-                      "fontSize": "10pt",
-                      "color": "#3A3F3C"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Avant le 1er mars 2027 : ",
-                    "textStyle": {
-                      "fontWeight": "bold",
-                      "fontSize": "10pt",
-                      "color": "#3A3F3C"
-                    }
-                  },
-                  {
-                    "value": "arrêter la règle et le budget de jours.",
-                    "textStyle": {
-                      "fontWeight": "normal",
-                      "fontSize": "10pt",
-                      "color": "#3A3F3C"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Mars à octobre 2027 : ",
-                    "textStyle": {
-                      "fontWeight": "bold",
-                      "fontSize": "10pt",
-                      "color": "#3A3F3C"
-                    }
-                  },
-                  {
-                    "value": "renfort les jours au-dessus du seuil, dans la limite du budget ; cause saisie après chaque feu.",
-                    "textStyle": {
-                      "fontWeight": "normal",
-                      "fontSize": "10pt",
-                      "color": "#3A3F3C"
                     }
                   }
                 ]
@@ -109,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E8F3ED'"
+                      "Value": "'#E8F3EE'"
                     }
                   }
                 }
@@ -140,7 +80,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#B7E0CB'"
+                      "Value": "'#CFE3D8'"
                     }
                   }
                 }
@@ -149,7 +89,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             }
@@ -175,7 +115,7 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "12D"
                 }
               }
             },
@@ -189,14 +129,14 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "16D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "16D"
                 }
               }
             }

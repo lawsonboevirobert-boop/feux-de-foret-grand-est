@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
-  "name": "kpi2026",
+  "name": "etape2",
   "position": {
-    "x": 964,
-    "y": 88,
-    "z": 6,
-    "width": 300,
-    "height": 108,
-    "tabOrder": 6
+    "x": 230,
+    "y": 506,
+    "z": 29,
+    "width": 196,
+    "height": 110,
+    "tabOrder": 29
   },
   "visual": {
     "visualType": "textbox",
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "14,5",
+                    "value": "Avant le 1er mars 2027",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "22pt",
+                      "fontSize": "11pt",
                       "color": "#1F4A3B"
                     }
                   }
@@ -31,11 +31,35 @@
               {
                 "textRuns": [
                   {
-                    "value": "FWI moyen de mars à août 2026, le plus haut jamais enregistré dans nos données (2e : 11,7 en 2020)",
+                    "value": " ",
                     "textStyle": {
                       "fontWeight": "normal",
-                      "fontSize": "9pt",
-                      "color": "#6B726E"
+                      "fontSize": "4pt",
+                      "color": "#3A3F3C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "fixer la règle",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "10pt",
+                      "color": "#3A3F3C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "et le budget de jours",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "10pt",
+                      "color": "#3A3F3C"
                     }
                   }
                 ]
@@ -52,25 +76,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
+                  "Value": "false"
                 }
               }
             }
@@ -83,25 +89,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#DDE3E0'"
-                    }
-                  }
-                }
-              }
-            },
-            "radius": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
+                  "Value": "false"
                 }
               }
             }
@@ -127,28 +115,28 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "0D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "0D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "4D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "4D"
                 }
               }
             }
