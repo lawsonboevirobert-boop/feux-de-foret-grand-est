@@ -117,10 +117,11 @@ Sur chaque page, la même grille (1 280 x 720, marges de 16 px, lecture en Z) :
 
 Titre : **Saison des feux 2027 : où concentrer les moyens, et quand lancer le dispositif renforcé**
 
-- deux encadrés, « Où concentrer les moyens » à gauche et « Quand lancer le renfort » à droite : les recommandations de la réponse au SDIS (#105), dans l'ordre des deux problématiques
-- 4 chiffres, ceux de l'Où à gauche : 27,3 % des départs 2024-2025 du Bas-Rhin dans les communes régulières (3 sur 11, à tester en 2027) ; 4,6 % de la surface du département ; puis ceux du Quand : 62 jours de renfort sur 69 sans aucun feu au niveau « modéré » ; 97 départs sur 614 couverts en 131 jours par la règle FWI recommandée (2017-2025). Ces mesures sont fixées sur leur périmètre (mesures « Accueil : … »)
-- deux encadrés, « Contre quoi faire de la prévention » et « Ce qu'il faut pour chiffrer en euros »
-- 7 boutons vers les pages numérotées
+- deux colonnes, une par question du SDIS : « Où concentrer les moyens ? » (réponse : Haguenau d'abord, puis 4 communes régulières) et « Quand lancer le renfort ? » (réponse : sur l'indice FWI, avec un seuil recalé chaque hiver)
+- 2 chiffres dans chaque colonne. Pour l'Où : 27,3 % des départs 2024-2025 du Bas-Rhin dans les communes régulières (3 sur 11, à tester en 2027) et 4,6 % de la surface du département. Pour le Quand : 97 départs sur 614 couverts en 131 jours par la règle FWI recommandée (2017-2025) et 62 jours de renfort sur 69 sans aucun feu au niveau « modéré ». Ces mesures sont fixées sur leur périmètre (mesures « Accueil : … »)
+- un bandeau « Avant tout le reste : faire saisir la cause après chaque intervention » (13 % des feux ont une cause saisie ; quand elle l'est, 60 % sont involontaires)
+- 7 tuiles vers les pages numérotées, chacune avec la question à laquelle répond la page. Le clic passe par un bouton transparent posé sur la tuile
+- le coût d'une journée de renfort et le budget ne sont plus sur l'Accueil : ils sont dans « Ce qu'il nous faut de vous », page Réponses 2027
 
 Chaque page porte une question en titre et sa réponse juste en dessous ; chaque visuel a aussi une question en titre (`fiche-cadrage.md`).
 
