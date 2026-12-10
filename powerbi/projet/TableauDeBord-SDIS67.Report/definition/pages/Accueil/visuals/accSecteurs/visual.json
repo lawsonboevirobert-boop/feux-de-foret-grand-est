@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "accSecteurs",
   "position": {
-    "x": 16,
-    "y": 280,
+    "x": 36,
+    "y": 178,
     "z": 5,
-    "width": 300,
-    "height": 104,
+    "width": 280,
+    "height": 146,
     "tabOrder": 5
   },
   "visual": {
@@ -28,7 +28,7 @@
               },
               "queryRef": "Incendies.Secteurs prioritaires 67, 2024-2025 (texte)",
               "nativeQueryRef": "Secteurs prioritaires 67, 2024-2025 (texte)",
-              "displayName": "des départs 2024-2025 du Bas-Rhin (3 sur 11)"
+              "displayName": "des départs 2024-2025 (3 sur 11)"
             }
           ]
         }
@@ -65,7 +65,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "30D"
                 }
               }
             },
@@ -94,7 +94,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B726E'"
+                      "Value": "'#3A3F3C'"
                     }
                   }
                 }
@@ -127,7 +127,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#E8F3EE'"
                     }
                   }
                 }
@@ -158,7 +158,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#DDE3E0'"
+                      "Value": "'#E8F3EE'"
                     }
                   }
                 }
@@ -227,46 +227,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Dans les communes régulières'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1F4A3B'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold'"
+                  "Value": "false"
                 }
               }
             }

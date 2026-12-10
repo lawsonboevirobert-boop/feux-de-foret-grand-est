@@ -3,11 +3,11 @@
   "name": "explorer",
   "position": {
     "x": 16,
-    "y": 548,
-    "z": 9,
-    "width": 1248,
-    "height": 30,
-    "tabOrder": 9
+    "y": 464,
+    "z": 11,
+    "width": 400,
+    "height": 34,
+    "tabOrder": 11
   },
   "visual": {
     "visualType": "textbox",

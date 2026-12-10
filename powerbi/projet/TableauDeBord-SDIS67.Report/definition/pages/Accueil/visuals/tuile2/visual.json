@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
-  "name": "manque",
+  "name": "tuile2",
   "position": {
-    "x": 648,
-    "y": 400,
-    "z": 8,
-    "width": 616,
-    "height": 132,
-    "tabOrder": 8
+    "x": 374,
+    "y": 500,
+    "z": 16,
+    "width": 171,
+    "height": 100,
+    "tabOrder": 16
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Ce qu'il faut pour chiffrer en euros",
+                    "value": "3. Quand",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "13pt",
-                      "color": "#1F4A3B"
+                      "fontSize": "11pt",
+                      "color": "#FFFFFF"
                     }
                   }
                 ]
@@ -31,11 +31,35 @@
               {
                 "textRuns": [
                   {
-                    "value": "Le coût d'une journée de dispositif renforcé et le budget 2027 du SDIS. En attendant, tout est exprimé en jours, avec un budget supposé de 20 jours par saison, et donné pour 10, 20 et 30 jours.",
+                    "value": " ",
                     "textStyle": {
                       "fontWeight": "normal",
-                      "fontSize": "10.5pt",
+                      "fontSize": "3pt",
                       "color": "#3A3F3C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Quel seuil FWI,",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "9pt",
+                      "color": "#CFE3D8"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "combien de jours ?",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "9pt",
+                      "color": "#CFE3D8"
                     }
                   }
                 ]
@@ -61,7 +85,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#1F4A3B'"
                     }
                   }
                 }
@@ -92,7 +116,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#DDE3E0'"
+                      "Value": "'#1F4A3B'"
                     }
                   }
                 }
@@ -134,7 +158,7 @@
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "2D"
                 }
               }
             },
@@ -148,7 +172,7 @@
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "6D"
                 }
               }
             }
