@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "demandes",
   "position": {
-    "x": 856,
-    "y": 524,
-    "z": 11,
-    "width": 408,
-    "height": 108,
-    "tabOrder": 11
+    "x": 954,
+    "y": 430,
+    "z": 36,
+    "width": 310,
+    "height": 196,
+    "tabOrder": 36
   },
   "visual": {
     "visualType": "textbox",
@@ -31,10 +31,138 @@
               {
                 "textRuns": [
                   {
-                    "value": "Le coût d'une journée de renfort et le budget 2027, le seuil que vous utilisez aujourd'hui, et vos interventions 2026 sur des feux de végétation (la BDIFF 2026 ne sort qu'en 2027).",
+                    "value": " ",
                     "textStyle": {
                       "fontWeight": "normal",
-                      "fontSize": "10pt",
+                      "fontSize": "4pt",
+                      "color": "#3A3F3C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "9pt",
+                      "color": "#1F4A3B"
+                    }
+                  },
+                  {
+                    "value": "le coût d'une journée de renfort",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "10.5pt",
+                      "color": "#3A3F3C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "3pt",
+                      "color": "#3A3F3C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "9pt",
+                      "color": "#1F4A3B"
+                    }
+                  },
+                  {
+                    "value": "le budget 2027",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "10.5pt",
+                      "color": "#3A3F3C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "3pt",
+                      "color": "#3A3F3C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "9pt",
+                      "color": "#1F4A3B"
+                    }
+                  },
+                  {
+                    "value": "le seuil utilisé aujourd'hui",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "10.5pt",
+                      "color": "#3A3F3C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "3pt",
+                      "color": "#3A3F3C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "9pt",
+                      "color": "#1F4A3B"
+                    }
+                  },
+                  {
+                    "value": "vos interventions 2026",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "10.5pt",
+                      "color": "#3A3F3C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "3pt",
                       "color": "#3A3F3C"
                     }
                   }
@@ -101,7 +229,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             }
@@ -127,28 +255,28 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "12D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "4D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "16D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "16D"
                 }
               }
             }
