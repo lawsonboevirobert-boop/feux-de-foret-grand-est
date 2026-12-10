@@ -1,4 +1,4 @@
-# Rapport de qualité - BDIFF (v1)
+# Rapport de qualité - BDIFF (v2)
 
 Livrable de la séance qualité du 18/11 (#48). Source : l'export BDIFF Grand Est 2006-2025 (736 feux), c'est la base de Q1 a Q5.
 
@@ -33,12 +33,26 @@ La barrière passe (pas d'échec bloquant), avec une alerte sur P1.
 - **la surface forêt vaut 0 pour 155 feux** (21 %) : feux de végétation hors forêt. Ce n'est pas une erreur, mais un indicateur sur "la surface de forêt brûlée" ne les voit pas
 - deux colonnes sont vides a 100 % (type de peuplement, surface maquis) : on ne les garde pas (minimisation)
 
-## Ce qui reste a coder
+## Ce qui a été codé depuis la v1
 
-- G2 : les codes commune contre le COG 2026 (enregistrements orphelins), quand le COG sera récupéré par le script (#45)
-- B3 (doublons probables : meme commune, date et surface), B5 (heure a 00:00 = inconnue), B6-B7 (surfaces)
-- P1 croisé avec les interventions SIS : pour l'instant tout trou est marqué "non renseigné", meme si le département n'a peut-etre vraiment pas eu de feu
-- les memes tests sur Météo des forêts et Copernicus (M1-M6, F1-F5)
-- brancher la barrière sur le nettoyage (#37) pour qu'elle tourne a chaque chargement
+Les règles qui restaient sont passées dans le nettoyage (`python -m src.nettoyage`). La barrière tourne a chaque chargement : si une règle bloquante échoue, rien n'est écrit. Chaque source sort son rapport dans `data/processed/` (`rapport_qualite_bdiff.csv`, `_cog`, `_mdf`, `_sis`).
+
+| Source | Règles codées |
+|---|---|
+| BDIFF | B1 a B9, G2, G3, P1 |
+| COG | G1, G4, G5 |
+| Météo des forêts | M1 a M6 |
+| Copernicus (FWI) | F1 a F4 |
+| Interventions SIS | S1 a S4 |
+| BD Forêt | D1 a D5 |
+| FIRMS | N1 a N4, N8, N9 |
+| Calendrier et tables finales | C1 a C4, T1 a T7 |
+
+Le 11/12 : les 204 tests passent (`python -m unittest discover -s tests -t .`) et la barrière BDIFF donne le meme résultat qu'en v1 (B2 et B4 ok, alerte P1).
+
+## Limites connues
+
+- P1 n'est pas croisé avec les interventions SIS. Les totaux SIS sont chargés, mais un département-année sans feu reste "non renseigné", meme si le département n'a peut-etre vraiment eu aucun feu. On préfère ça a un faux 0.
+- B10 et F5 ne sont pas des tests, ce sont des consignes : on compare seulement les deux colonnes de surface avant et après 2023, et on note la version du FWI téléchargée.
 
 La "source commune de la région avec le script fourni" de la consigne : on n'a pas eu de script, on a pris la BDIFF parce que c'est la source que toutes nos questions utilisent. A confirmer avec la prof.
