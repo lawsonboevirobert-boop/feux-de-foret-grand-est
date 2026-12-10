@@ -103,7 +103,7 @@ Données :
 Travail :
 - `kpi/` : les 4 fiches, le jeu v0, les objectifs retenus et le diagnostic sont faits (#95), ainsi que les marges d'erreur (#115). Les décisions et le glossaire (partie H) sont fusionnés (#123). Les parties D à G (bruit et seuil d'alerte, attribution, classement, ROI) et la correction des doublons sont fusionnées (#124 à #141). Le sommaire `kpi/README.md` renvoie chaque partie de la consigne à son fichier
 - le nettoyage (#37) et la table commune → maille (#89) sont faits
-- le modèle est fait (#90) : une constellation, deux tables de faits avec des dimensions en flocon (#156). Le Power BI le lit (#108) et a 8 pages : Accueil, Contexte, Où, Quand, Détails, France, Réponses 2027, Annexe (#144, #148, #151, #153, #156). Tout est fusionné et vérifié dans Power BI Desktop. Limite RGPD connue entre Où et Annexe, acceptée pour le rendu (#157)
+- le modèle est fait (#90) : une constellation, deux tables de faits avec des dimensions en flocon (#156). Le Power BI le lit (#108) et a 8 pages : Accueil, Contexte, Où, Quand, Détails, France, Réponses 2027, Annexe (#144, #148, #151, #153, #156). L'Accueil et la page Réponses 2027 ont été allégés pour l'oral : une colonne par question, un grand chiffre par recommandation (#161, #162). Tout est fusionné et vérifié dans Power BI Desktop. Limite RGPD connue entre Où et Annexe, acceptée pour le rendu (#157)
 - H3 est testée et n'est pas validée (#99) ; la règle de Q4 qui tient le budget est faite (#103)
 - la réponse au SDIS du 11/12 : fusionnée (#142), puis revue après les retours de la prof du 09/12 : recommandations dans l'ordre de la matrice impact / effort, communes classées sur la régularité, surface par cause (#156)
 - les données manquantes sont classées en MCAR, MAR ou MNAR dans `docs/qualite/regles.md` (#155)
@@ -130,7 +130,7 @@ Travail :
 | fin de semaine | | premier squelette du pipeline + tests (V1) | fait : récupération, qualité et nettoyage de toutes les sources |
 | décembre | UE01.B S3, FOAD, S4 | bruit et seuil d'alerte, plan d'attribution, classement, ROI | fait : tout est fusionné (#123 à #141) |
 | mar 8/12 | UE01.A S4 | | |
-| mer 9/12 | UE01.A S5 + FOAD 2 | modèle en étoile historisé et testé | fait (#90) ; Power BI complet, 8 pages (#144 à #156) ; retours de la prof intégrés (#156) |
+| mer 9/12 | UE01.A S5 + FOAD 2 | modèle en étoile historisé et testé | fait (#90) ; Power BI complet, 8 pages (#144 à #156) ; retours de la prof intégrés (#156) ; Accueil et Réponses 2027 allégés (#161, #162) |
 | jeu 10/12 | UE01.A S6 | finalisation | demander à la prof la forme du rendu |
 | ven 11/12 | | réponse au SDIS, et rendu du dossier `kpi/` à 23h59 | prêt : réponse revue (#156), dossier KPI fusionné |
 
