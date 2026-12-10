@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "nav1",
   "position": {
-    "x": 194,
-    "y": 582,
-    "z": 11,
-    "width": 166,
-    "height": 56,
-    "tabOrder": 11
+    "x": 195,
+    "y": 500,
+    "z": 15,
+    "width": 171,
+    "height": 100,
+    "tabOrder": 15
   },
   "visual": {
     "visualType": "actionButton",
@@ -31,7 +31,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -105,7 +105,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "100D"
                 }
               }
             }

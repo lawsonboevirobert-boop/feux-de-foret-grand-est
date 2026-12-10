@@ -3,11 +3,11 @@
   "name": "limite",
   "position": {
     "x": 16,
-    "y": 644,
-    "z": 12,
+    "y": 640,
+    "z": 37,
     "width": 1248,
-    "height": 60,
-    "tabOrder": 12
+    "height": 64,
+    "tabOrder": 37
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Même bien réglé, le renfort couvrira environ un départ sur six : le reste se joue dans la prévention. Jours de renfort simulés, comptés en jours et non en euros. Calculs : pages Où, Quand, Détails, France.",
+                    "value": "Un départ couvert n'est pas un départ évité. Même bien réglé, le renfort couvre environ un départ sur six : le reste se joue dans la prévention.",
                     "textStyle": {
-                      "fontWeight": "normal",
-                      "fontSize": "9pt",
-                      "color": "#6B726E"
+                      "fontWeight": "bold",
+                      "fontSize": "10.5pt",
+                      "color": "#3A3F3C"
                     }
                   }
                 ]
@@ -31,10 +31,22 @@
               {
                 "textRuns": [
                   {
-                    "value": "Sources : BDIFF 2006-2025, FWI de Copernicus 2006 à août 2026, Météo des forêts 2024-2026, statistiques des SIS, BD Forêt de l'IGN.",
+                    "value": " ",
                     "textStyle": {
                       "fontWeight": "normal",
-                      "fontSize": "8pt",
+                      "fontSize": "3pt",
+                      "color": "#3A3F3C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Sources : BDIFF 2006-2025, FWI Copernicus 2006 à août 2026, Météo des forêts 2024-2026, statistiques des SIS, BD Forêt de l'IGN. Détail : docs/reponse-sdis.md",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "8.5pt",
                       "color": "#6B726E"
                     }
                   }
@@ -52,25 +64,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#F2F4F3'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
+                  "Value": "false"
                 }
               }
             }
@@ -83,25 +77,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#F2F4F3'"
-                    }
-                  }
-                }
-              }
-            },
-            "radius": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
+                  "Value": "false"
                 }
               }
             }
@@ -127,28 +103,28 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "4D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "4D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "4D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "4D"
                 }
               }
             }

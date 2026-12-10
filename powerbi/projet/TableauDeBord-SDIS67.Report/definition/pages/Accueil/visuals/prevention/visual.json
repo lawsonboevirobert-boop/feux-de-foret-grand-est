@@ -3,11 +3,11 @@
   "name": "prevention",
   "position": {
     "x": 16,
-    "y": 400,
-    "z": 7,
-    "width": 616,
-    "height": 132,
-    "tabOrder": 7
+    "y": 392,
+    "z": 9,
+    "width": 1248,
+    "height": 58,
+    "tabOrder": 9
   },
   "visual": {
     "visualType": "textbox",
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Contre quoi faire de la prévention",
+                    "value": "Avant tout le reste : faire saisir la cause après chaque intervention",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "13pt",
+                      "fontSize": "12pt",
                       "color": "#1F4A3B"
                     }
                   }
@@ -31,10 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Quand la cause d'un feu est connue, elle est involontaire dans 60 % des cas : d'abord les travaux (34 %), puis les particuliers (26 %). Mais la cause n'est saisie que pour 13 % des feux : la faire renseigner après chaque intervention est la première mesure.",
+                    "value": "Elle n'est connue que pour 13 % des feux. Quand on la connaît, c'est involontaire dans 60 % des cas : les travaux d'abord (34 %), puis les particuliers (26 %).",
                     "textStyle": {
                       "fontWeight": "normal",
-                      "fontSize": "10.5pt",
+                      "fontSize": "10pt",
                       "color": "#3A3F3C"
                     }
                   }
@@ -101,7 +101,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             }
@@ -127,28 +127,28 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "22D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "16D"
                 }
               }
             }

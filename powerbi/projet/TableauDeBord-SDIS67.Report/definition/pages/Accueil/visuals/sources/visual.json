@@ -3,11 +3,11 @@
   "name": "sources",
   "position": {
     "x": 16,
-    "y": 652,
-    "z": 15,
+    "y": 618,
+    "z": 26,
     "width": 1248,
-    "height": 52,
-    "tabOrder": 15
+    "height": 48,
+    "tabOrder": 26
   },
   "visual": {
     "visualType": "textbox",

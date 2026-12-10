@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "quand",
   "position": {
-    "x": 648,
+    "x": 646,
     "y": 88,
-    "z": 1,
-    "width": 616,
-    "height": 176,
-    "tabOrder": 1
+    "z": 2,
+    "width": 618,
+    "height": 292,
+    "tabOrder": 2
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Quand lancer le renfort",
+                    "value": "Quand lancer le renfort ?",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "13pt",
-                      "color": "#1F4A3B"
+                      "fontSize": "12pt",
+                      "color": "#6B726E"
                     }
                   }
                 ]
@@ -31,11 +31,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Le niveau « modéré » de la Météo des forêts déclenche surtout des jours sans feu, et le niveau « élevé » presque aucun. Nous recommandons de déclencher sur l'indice FWI, avec un seuil recalé chaque hiver et un plafond de jours par saison. Testée sur 2017-2025, elle ne dépasse jamais le budget et couvre 97 départs sur 614 ; 157 autres tombent un jour au-dessus du seuil, mais après l'épuisement du budget. D'une année à l'autre, le FWI suit les feux de végétation des SIS (corrélation de rang de 0,87 sur 13 ans), et 2026 est la saison la plus dangereuse jamais enregistrée dans nos données (2006-2026).",
+                    "value": "Sur l'indice FWI, avec un seuil recalé chaque hiver",
                     "textStyle": {
-                      "fontWeight": "normal",
-                      "fontSize": "10.5pt",
-                      "color": "#3A3F3C"
+                      "fontWeight": "bold",
+                      "fontSize": "17pt",
+                      "color": "#1F4A3B"
                     }
                   }
                 ]
@@ -101,7 +101,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             }
@@ -127,7 +127,7 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "14D"
                 }
               }
             },
@@ -141,14 +141,14 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "20D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "20D"
                 }
               }
             }

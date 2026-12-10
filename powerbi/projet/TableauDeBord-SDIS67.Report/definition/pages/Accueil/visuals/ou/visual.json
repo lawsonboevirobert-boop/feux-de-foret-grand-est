@@ -4,10 +4,10 @@
   "position": {
     "x": 16,
     "y": 88,
-    "z": 2,
-    "width": 616,
-    "height": 176,
-    "tabOrder": 2
+    "z": 1,
+    "width": 618,
+    "height": 292,
+    "tabOrder": 1
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Où concentrer les moyens",
+                    "value": "Où concentrer les moyens ?",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "13pt",
-                      "color": "#1F4A3B"
+                      "fontSize": "12pt",
+                      "color": "#6B726E"
                     }
                   }
                 ]
@@ -31,11 +31,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Haguenau d'abord : la seule commune du Bas-Rhin avec des départs sur 3 saisons depuis 2020. Puis Plaine, Niederbronn-les-Bains, Mertzwiller et Kutzenhausen (2 saisons chacune), soit 5,3 % de la surface du département. À tester en 2027 avec des moyens légers (patrouilles, guet mobile) : en 2024-2025, ces communes régulières ont reçu 3 départs sur 11. La liste se refait chaque hiver.",
+                    "value": "Haguenau d'abord, puis 4 communes régulières",
                     "textStyle": {
-                      "fontWeight": "normal",
-                      "fontSize": "10.5pt",
-                      "color": "#3A3F3C"
+                      "fontWeight": "bold",
+                      "fontSize": "17pt",
+                      "color": "#1F4A3B"
                     }
                   }
                 ]
@@ -101,7 +101,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             }
@@ -127,7 +127,7 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "14D"
                 }
               }
             },
@@ -141,14 +141,14 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "20D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "20D"
                 }
               }
             }

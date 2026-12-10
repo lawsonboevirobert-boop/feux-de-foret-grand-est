@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "annee2026",
   "position": {
-    "x": 856,
-    "y": 208,
-    "z": 9,
-    "width": 408,
-    "height": 300,
-    "tabOrder": 9
+    "x": 644,
+    "y": 430,
+    "z": 32,
+    "width": 300,
+    "height": 196,
+    "tabOrder": 32
   },
   "visual": {
     "visualType": "textbox",
@@ -19,87 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "2026 : ce qu'elle nous apprend pour 2027",
+                    "value": "2026 : la saison record",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "13pt",
+                      "fontSize": "12pt",
                       "color": "#1F4A3B"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "50 jours au-dessus d'un FWI de 23 ",
-                    "textStyle": {
-                      "fontWeight": "bold",
-                      "fontSize": "10pt",
-                      "color": "#3A3F3C"
-                    }
-                  },
-                  {
-                    "value": "de mars à août, contre 32 en 2020. Avec 20 jours de budget, le 20e jour serait tombé le 13 juillet.",
-                    "textStyle": {
-                      "fontWeight": "normal",
-                      "fontSize": "10pt",
-                      "color": "#3A3F3C"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": " ",
-                    "textStyle": {
-                      "fontWeight": "normal",
-                      "fontSize": "6pt",
-                      "color": "#3A3F3C"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Dans le Bas-Rhin, 54 jours « modéré » ou plus ",
-                    "textStyle": {
-                      "fontWeight": "bold",
-                      "fontSize": "10pt",
-                      "color": "#3A3F3C"
-                    }
-                  },
-                  {
-                    "value": "de juin à septembre, contre 5 en 2025. « Très élevé » est apparu pour la première fois dans le Grand Est le 30 juillet (Meurthe-et-Moselle, Moselle).",
-                    "textStyle": {
-                      "fontWeight": "normal",
-                      "fontSize": "10pt",
-                      "color": "#3A3F3C"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": " ",
-                    "textStyle": {
-                      "fontWeight": "normal",
-                      "fontSize": "6pt",
-                      "color": "#3A3F3C"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Préparez 2027 en supposant qu'une saison de ce type peut revenir : c'est votre budget réel qui changera le plus le résultat.",
-                    "textStyle": {
-                      "fontWeight": "normal",
-                      "fontSize": "10pt",
-                      "color": "#3A3F3C"
                     }
                   }
                 ]
@@ -165,7 +89,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             }
@@ -191,7 +115,7 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "12D"
                 }
               }
             },
@@ -205,14 +129,14 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "16D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "16D"
                 }
               }
             }

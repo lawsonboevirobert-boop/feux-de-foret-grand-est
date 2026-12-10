@@ -24,7 +24,7 @@ Chaque page porte une question en titre et sa réponse juste en dessous. Chaque 
 | 3. Quand | À partir de quel niveau de danger lancer le renfort ? | le FWI, avec un seuil recalé chaque hiver et un plafond de jours ; en repli, « modéré » avec un plafond (non testé) |
 | 4. Détails | Quels feux, quels mois, à quel niveau de danger ? | juillet, août et avril concentrent les départs ; 33 feux de 10 ha ou plus font 73 % de la surface brûlée ; un jour « très élevé » (FWI) sur quatre a eu un feu |
 | 5. France | Le Grand Est et le Bas-Rhin face au reste de la France | le Bas-Rhin a beaucoup de feux de végétation (20e sur 97 départements, 2008-2024), mais un bulletin moins souvent « modéré » ou plus que le département médian (59 jours contre 104, juin à septembre 2024-2026) |
-| 6. Réponses 2027 | Nos réponses pour la saison 2027, et ce que 2026 nous apprend | les réponses de `docs/reponse-sdis.md` : où concentrer les moyens, quand lancer le renfort, le calendrier jusqu'au 1er mars 2027 |
+| 6. Réponses 2027 | Nos réponses pour la saison 2027 | les 4 recommandations de `docs/reponse-sdis.md` en cartes (un grand chiffre par recommandation), le calendrier jusqu'au 1er mars 2027, la saison 2026 et ce qu'il nous faut du SDIS |
 | 7. Annexe | Combien de feux dans cette commune, cette année-là ? | pour vérifier un cas |
 
 Les visuels des pages 2 à 5 :

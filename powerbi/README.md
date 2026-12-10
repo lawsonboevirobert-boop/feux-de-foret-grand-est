@@ -117,10 +117,11 @@ Sur chaque page, la même grille (1 280 x 720, marges de 16 px, lecture en Z) :
 
 Titre : **Saison des feux 2027 : où concentrer les moyens, et quand lancer le dispositif renforcé**
 
-- deux encadrés, « Où concentrer les moyens » à gauche et « Quand lancer le renfort » à droite : les recommandations de la réponse au SDIS (#105), dans l'ordre des deux problématiques
-- 4 chiffres, ceux de l'Où à gauche : 27,3 % des départs 2024-2025 du Bas-Rhin dans les communes régulières (3 sur 11, à tester en 2027) ; 4,6 % de la surface du département ; puis ceux du Quand : 62 jours de renfort sur 69 sans aucun feu au niveau « modéré » ; 97 départs sur 614 couverts en 131 jours par la règle FWI recommandée (2017-2025). Ces mesures sont fixées sur leur périmètre (mesures « Accueil : … »)
-- deux encadrés, « Contre quoi faire de la prévention » et « Ce qu'il faut pour chiffrer en euros »
-- 7 boutons vers les pages numérotées
+- deux colonnes, une par question du SDIS : « Où concentrer les moyens ? » (réponse : Haguenau d'abord, puis 4 communes régulières) et « Quand lancer le renfort ? » (réponse : sur l'indice FWI, avec un seuil recalé chaque hiver)
+- 2 chiffres dans chaque colonne. Pour l'Où : 27,3 % des départs 2024-2025 du Bas-Rhin dans les communes régulières (3 sur 11, à tester en 2027) et 4,6 % de la surface du département. Pour le Quand : 97 départs sur 614 couverts en 131 jours par la règle FWI recommandée (2017-2025) et 62 jours de renfort sur 69 sans aucun feu au niveau « modéré ». Ces mesures sont fixées sur leur périmètre (mesures « Accueil : … »)
+- un bandeau « Avant tout le reste : faire saisir la cause après chaque intervention » (13 % des feux ont une cause saisie ; quand elle l'est, 60 % sont involontaires)
+- 7 tuiles vers les pages numérotées, chacune avec la question à laquelle répond la page. Le clic passe par un bouton transparent posé sur la tuile
+- le coût d'une journée de renfort et le budget ne sont plus sur l'Accueil : ils sont dans « Ce qu'il nous faut de vous », page Réponses 2027
 
 Chaque page porte une question en titre et sa réponse juste en dessous ; chaque visuel a aussi une question en titre (`fiche-cadrage.md`).
 
@@ -184,12 +185,15 @@ Titre : **Le Grand Est et le Bas-Rhin face au reste de la France**
 
 ### Page 6 · Réponses 2027
 
-Titre : **Nos réponses pour la saison 2027, et ce que 2026 nous apprend**
+Titre : **Nos réponses pour la saison 2027**
 
 - la page reprend les réponses de `docs/reponse-sdis.md` (version du 09/12/2026) : c'est la conclusion du tableau de bord, à lire après les pages de chiffres
-- 4 chiffres clés : 97 départs couverts sur 614 en 131 jours (règle recommandée, 2017-2025), le dernier seuil de FWI calculé (20,4 en 2025), 27 % des départs 2024-2025 du Bas-Rhin dans les communes régulières (3 sur 11), et le FWI moyen de mars à août 2026 (14,5, le plus haut jamais enregistré dans nos données)
-- 3 blocs : les recommandations 1 à 3 dans l'ordre de la matrice impact / effort (saisir la cause, la prévention sur les travaux puis les particuliers, Haguenau puis 4 communes régulières), la recommandation 4 (la règle FWI en 3 étapes et le repli sur « modéré » avec plafond), ce que 2026 nous apprend
-- le calendrier jusqu'au 1er mars 2027 et ce qu'il nous faut du SDIS (coût d'une journée, budget 2027, seuil actuel, interventions 2026)
+- une carte par recommandation, de la plus simple à lancer à la plus lourde, avec un grand chiffre et une ligne d'explication (l'effort et l'impact se présentent à l'oral) :
+  1. saisir la cause : 13 % des feux ont une cause saisie (97 sur 735)
+  2. la prévention, sur les travaux puis les particuliers : 90 % de la surface brûlée de cause connue (568 ha sur 629 viennent des causes involontaires)
+  3. les communes régulières : 27 % des départs 2024-2025 du Bas-Rhin (3 sur 11), à Haguenau, Plaine, Niederbronn, Mertzwiller et Kutzenhausen
+  4. le renfort sur le FWI : 97 départs couverts sur 614 en 131 jours (2017-2025), seuil recalé chaque hiver (20,4 en 2025)
+- en bas : le calendrier en 3 étapes (cet hiver, avant le 1er mars 2027, de mars à octobre 2027), la saison 2026 (FWI moyen de 14,5, 50 jours au-dessus du seuil) et ce qu'il nous faut du SDIS (coût d'une journée, budget 2027, seuil actuel, interventions 2026)
 - ce sont des zones de texte, pas des mesures : si `docs/reponse-sdis.md` change, mettre la page à jour à la main
 
 ### Page 7 · Annexe
