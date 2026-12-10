@@ -48,7 +48,7 @@ Les visuels des pages 2 à 5 :
 | France | carte de la part des jours « modéré » ou plus, par région | Où le bulletin est-il le plus souvent « modéré » ou plus ? |
 | France | niveaux du bulletin, Grand Est et reste de la France | Le bulletin est-il plus souvent haut ailleurs qu'ici ? |
 
-La page Réponses 2027 n'a que du texte et 4 chiffres clés, repris de `docs/reponse-sdis.md` : si la réponse change, elle se corrige à la main.
+La page Réponses 2027 n'a que des zones de texte, avec un grand chiffre par recommandation, repris de `docs/reponse-sdis.md` : si la réponse change, elle se corrige à la main.
 
 **La règle recommandée** (seuil de FWI recalé chaque hiver, plafond de 20 jours) est dans le rapport depuis #144. Power BI ne la recalcule pas, il lit deux fichiers :
 
